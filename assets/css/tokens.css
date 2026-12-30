@@ -26,3 +26,4 @@ body{font-family:var(--font);background:
  padding:10px 18px;border-radius:12px;transition:top .25s var(--ease-out)}
 .skip:focus{top:12px}
 .en,[dir=ltr]{font-family:var(--font-en)}
+:root{--muted:#5c5785;--text:#14102e;--surface2:#f5f0ff}

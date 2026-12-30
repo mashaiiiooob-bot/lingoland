@@ -46,3 +46,8 @@ th{background:#f5f0ff}
 .reportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .judgestat{background:#f5f0ff;border-radius:16px;padding:16px;text-align:center}
 .srclinks a{color:var(--sky)}
+.tile.used{opacity:.32;transform:scale(.92);pointer-events:none}
+.mcard.open{background:#ede9fe;border-color:var(--vio2);transform:rotateY(8deg) scale(1.03)}
+.mcard.matched{background:#dcfce7;border-color:var(--green);animation:pop .45s var(--ease-spring)}
+.flash:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:26px}
+.scorebig.grad{background:linear-gradient(90deg,var(--vio),var(--pink),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}

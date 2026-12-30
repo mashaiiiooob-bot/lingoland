@@ -51,3 +51,24 @@ main{margin-left:264px;padding:34px clamp(16px,4vw,54px) 70px;max-width:1280px}
 .marquee-track{display:flex;gap:34px;width:max-content;animation:mq 46s linear infinite;
  font:600 13px var(--font-en);color:var(--mut);white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* v7.1 visible-effects fix */
+.hero{background-size:180% 180%;animation:heroShift 9s ease-in-out infinite alternate}
+@keyframes heroShift{from{background-position:0% 40%}to{background-position:100% 60%}}
+#llAurora{opacity:1;mix-blend-mode:screen}
+.eyebrow .split span{animation:rise .7s var(--ease-spring) both,letterWave 2.8s ease-in-out infinite}
+@keyframes letterWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero h1 .grad{background-size:200% 100%;animation:gradMove 4s linear infinite}
+@keyframes gradMove{to{background-position:200% 0}}
+.hero-cta{overflow:hidden;animation:pulse 1.8s ease-out infinite}
+.hero-cta::after{content:"";position:absolute;inset:-40% auto -40% -30%;width:45%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:ctaShine 2.6s ease-in-out infinite}
+@keyframes ctaShine{0%,35%{left:-35%}75%,100%{left:125%}}
+@keyframes ctaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hero-stats div{transition:transform .35s var(--ease-spring),background .35s}
+.hero-stats div:hover,.hero-stats div:active{transform:translateY(-6px) scale(1.03);background:rgba(255,255,255,.24)}
+.logo .mark{animation:markGlow 4s ease-in-out infinite}
+@keyframes markGlow{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
+.marquee-track{animation-duration:26s}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.navgroup{margin:8px 0}.navgroup>span{display:block;padding:8px 14px 3px;color:var(--mut);font-size:12px;font-weight:800}
+.view.on .district{animation:districtIn .65s var(--ease-spring) both}
+@keyframes districtIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}

@@ -32,3 +32,14 @@
 .sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sheetgrid button{min-height:52px;border-radius:16px;border:1px solid var(--line);background:#fff;
  font:700 14.5px var(--font);cursor:pointer}
+.plan-chip:active{transform:scale(.96)}
+.plan-chip.drag{box-shadow:var(--shadow);z-index:3}
+.chart .col i{height:0;transition:height 1.1s var(--ease-spring)}
+.chart.play .col i{height:var(--h)}
+.chart .col b{font-size:12px;color:var(--vio)}
+.eco-item{transition:transform .3s var(--ease-spring),border-color .3s,box-shadow .3s}
+.eco-item:hover,.eco-item:active{transform:translateY(-5px) rotate(-.5deg);border-color:var(--vio2);box-shadow:var(--shadow)}
+#toast{opacity:0;pointer-events:none}
+#toast.show{opacity:1}
+
+.plan-chip{touch-action:pan-y;user-select:none;-webkit-user-select:none}
