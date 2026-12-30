@@ -2,743 +2,729 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LingoLand 🏝️ | جزیره آموزش زبان انگلیسی</title>
-<meta name="description" content="LingoLand - وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم - جشنواره خوارزمی">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LingoLand — پلتفرم تعاملی آموزش زبان انگلیسی | پایه هشتم</title>
+<meta name="description" content="LingoLand: وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم — جشنواره خوارزمی">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--sea:#0ea5e9;--sea2:#0369a1;--sand:#fef3c7;--green:#22c55e;--pink:#ec4899;--purple:#8b5cf6;--orange:#f97316;--ink:#0f172a;--card:#fff}
-body{font-family:Tahoma,'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 30%,#fef9c3 100%);color:var(--ink);min-height:100vh;overflow-x:hidden}
-.en{direction:ltr;font-family:'Segoe UI',Tahoma,sans-serif}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 16px rgba(0,0,0,.12);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;background:linear-gradient(90deg,var(--sea2),var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo small{display:block;font-size:11px;color:#64748b;-webkit-text-fill-color:#64748b;font-weight:600}
+:root{--bg:#0b1220;--bg2:#0f1b2d;--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.07);--line:rgba(148,163,184,.18);--text:#e6edf7;--muted:#94a3b8;--teal:#2dd4bf;--cyan:#38bdf8;--violet:#a78bfa;--amber:#fbbf24;--rose:#fb7185;--green:#34d399;--radius:18px}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(45,212,191,.18),transparent 60%),radial-gradient(800px 500px at 0% 0%,rgba(167,139,250,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+.en{direction:ltr;font-family:"Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(11,18,32,.85);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--cyan) 55%,var(--violet));display:grid;place-items:center;font-weight:900;font-size:20px;color:#06202a;box-shadow:0 8px 24px rgba(45,212,191,.35)}
+.logo b{font-size:21px}
+.logo small{display:block;color:var(--muted);font-size:11px;font-weight:600}
 .hud{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pill{background:#fff;border:2px solid #e2e8f0;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;box-shadow:0 2px 0 #e2e8f0}
-.pill b{color:var(--orange)}
-main{max-width:980px;margin:0 auto;padding:16px 14px 90px}
-.hero{text-align:center;padding:26px 10px 8px;position:relative}
-.hero h1{font-size:clamp(34px,8vw,58px);font-weight:900;line-height:1.15}
-.hero h1 .grad{background:linear-gradient(90deg,#0284c7,#db2777,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:10px auto;max-width:620px;color:#334155;font-size:16px;line-height:1.9}
-.sun{position:absolute;top:-6px;inset-inline-start:4%;font-size:54px;animation:spin 24s linear infinite}
-.cloud{position:absolute;font-size:40px;opacity:.9;animation:drift 9s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(34px)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
-@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
-@keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
-.mascot{font-size:76px;display:inline-block;animation:floaty 3s ease-in-out infinite}
-.mascot .hand{display:inline-block;animation:wave 1.4s ease-in-out infinite;transform-origin:bottom center}
-/* Island map */
-.mapwrap{position:relative;margin:18px auto;background:linear-gradient(180deg,#38bdf8,#0284c7);border-radius:28px;padding:14px;box-shadow:0 18px 40px rgba(2,132,199,.35);overflow:hidden}
-.mapwrap:before{content:"🌊 🌊 🌊 🌊 🌊 🌊 🌊 🌊";position:absolute;bottom:4px;left:0;right:0;text-align:center;opacity:.5;letter-spacing:8px}
-.island{position:relative;background:radial-gradient(ellipse at 50% 42%,#fef9c3 0%,#fde68a 38%,#86efac 62%,#22c55e 100%);border-radius:48% 52% 55% 45%/58% 55% 45% 42%;min-height:430px;padding:26px 10px 40px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.08)}
-.island h2{text-align:center;font-size:20px;margin-bottom:6px}
-.island .sub{text-align:center;color:#365314;font-size:13px;margin-bottom:14px}
-.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;max-width:640px;margin:0 auto;position:relative}
-.node{background:transparent;border:0;cursor:pointer;text-align:center;font-family:inherit;transition:transform .2s}
-.node:hover{transform:translateY(-5px) scale(1.05)}
-.node .bubble{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;border:4px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.15),0 14px 24px rgba(0,0,0,.18);animation:floaty 3.4s ease-in-out infinite}
-.node:nth-child(2n) .bubble{animation-delay:.7s}.node:nth-child(3n) .bubble{animation-delay:1.3s}
-.node span{display:inline-block;margin-top:7px;background:rgba(255,255,255,.95);padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
-.node.done .bubble{outline:4px solid var(--green)}
-.node.done span:after{content:" ✅"}
-.progressbox{background:rgba(255,255,255,.95);border-radius:20px;padding:14px 16px;margin:16px 0;box-shadow:0 8px 24px rgba(0,0,0,.1)}
-.bar{height:16px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#84cc16,#facc15);border-radius:999px;transition:width .8s cubic-bezier(.2,.9,.3,1.2)}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.badge{background:#f1f5f9;border:2px dashed #cbd5e1;border-radius:14px;padding:7px 10px;font-size:13px;font-weight:700;filter:grayscale(1);opacity:.55}
-.badge.on{filter:none;opacity:1;background:#fffbeb;border:2px solid #facc15;animation:pop .5s}
-section.panel{display:none;background:var(--card);border-radius:26px;padding:20px 16px;margin:16px 0;box-shadow:0 14px 34px rgba(15,23,42,.13);animation:pop .35s}
-section.panel.active{display:block}
-section.panel h2{font-size:24px;margin-bottom:6px}
-section.panel .lead{color:#475569;line-height:1.9;margin-bottom:14px}
-.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:16px;padding:12px 20px;font-size:15px;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 5px 0 #075985;transition:.15s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #075985}
-.btn.pink{background:linear-gradient(180deg,#f472b6,#db2777);box-shadow:0 5px 0 #9d174d}
-.btn.green{background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 5px 0 #166534}
-.btn.orange{background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 5px 0 #9a3412}
-.btn.ghost{background:#f1f5f9;color:#334155;box-shadow:0 5px 0 #cbd5e1}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{border:2px solid #e2e8f0;background:#fff;border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:800;cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.word{background:linear-gradient(180deg,#fff,#f0f9ff);border:2px solid #bae6fd;border-radius:20px;padding:14px;text-align:center;transition:.2s}
-.word:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 12px 22px rgba(2,132,199,.2)}
-.word .emo{font-size:40px}.word .w{font-size:20px;font-weight:900;direction:ltr}
-.word .ph{color:#64748b;font-size:13px;direction:ltr}
-.word .fa{font-weight:800;color:#0369a1;margin:4px 0}
-.word .ex{font-size:12px;color:#475569;direction:ltr;line-height:1.6}
-.speak{border:0;background:#fef08a;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 3px 0 #eab308;margin-top:8px}
-.speak:active{transform:scale(.92)}
-/* flashcard */
-.flashwrap{perspective:900px;max-width:420px;margin:10px auto}
-.flash{position:relative;height:260px;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}
-.flash.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;color:#fff}
-.face.front{background:linear-gradient(140deg,#8b5cf6,#ec4899)}
-.face.back{background:linear-gradient(140deg,#0284c7,#22c55e);transform:rotateY(180deg)}
-.face .big{font-size:42px;font-weight:900}.face .emo{font-size:56px}
-.center{text-align:center}.muted{color:#64748b;font-size:14px;line-height:1.9}
-/* matching */
-.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto}
-.mcard{border:3px solid #e2e8f0;background:#fff;border-radius:16px;padding:14px 8px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
-.mcard.sel{border-color:var(--purple);background:#f5f3ff;transform:scale(1.04)}
-.mcard.ok{border-color:var(--green);background:#f0fdf4;opacity:.75;pointer-events:none}
-.mcard.bad{border-color:#ef4444;background:#fef2f2;animation:shake .35s}
-@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
-/* quiz */
-.qbox{background:#f8fafc;border:2px solid #e2e8f0;border-radius:20px;padding:16px;margin:12px 0}
-.qbox .q{font-weight:800;font-size:17px;line-height:1.9;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:15px;font-weight:700;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;transition:.15s}
-.opt:hover{border-color:var(--sea)}
-.opt.right{border-color:var(--green);background:#f0fdf4}
-.opt.wrong{border-color:#ef4444;background:#fef2f2}
-.explain{display:none;background:#fffbeb;border:2px dashed #facc15;border-radius:14px;padding:10px 14px;line-height:1.9;font-size:14px;margin-top:8px}
-.lesson{background:linear-gradient(180deg,#fff,#fdf4ff);border:2px solid #f5d0fe;border-radius:20px;padding:16px;margin:12px 0;line-height:2}
-.lesson h3{font-size:19px}.lesson .formula{direction:ltr;text-align:center;background:#0f172a;color:#fde68a;border-radius:14px;padding:10px;font-weight:800;margin:8px 0;font-size:16px}
-.lesson table{width:100%;border-collapse:collapse;margin:8px 0;background:#fff;border-radius:12px;overflow:hidden}
-.lesson td,.lesson th{border:1px solid #e2e8f0;padding:8px;text-align:center}
-input[type=text]{font-family:inherit;font-size:17px;padding:13px 16px;border:3px solid #bae6fd;border-radius:16px;width:100%;max-width:380px;text-align:center;font-weight:800}
-input[type=text]:focus{outline:none;border-color:var(--pink)}
-.storyscene{font-size:86px;text-align:center;animation:floaty 3s ease-in-out infinite;padding:8px}
-.storytext{background:#fffbeb;border:2px solid #fde68a;border-radius:20px;padding:16px;line-height:2.1;font-size:16px}
-.storytext .en{display:block;margin-top:8px;background:#fff;border-radius:12px;padding:10px 14px;line-height:1.8}
-.choice{display:block;width:100%;text-align:right;font-family:inherit;font-weight:800;font-size:16px;background:#fff;border:3px solid #bae6fd;border-radius:18px;padding:15px;margin:10px 0;cursor:pointer;transition:.15s}
-.choice:hover{border-color:var(--pink);transform:translateX(-4px);background:#fdf2f8}
-.mission{display:flex;gap:12px;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:13px;margin:10px 0}
-.mission .ic{font-size:34px}.mission.done{border-color:var(--green);background:#f0fdf4}
-.mission .pts{margin-inline-start:auto;font-weight:900;color:var(--orange);white-space:nowrap}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;z-index:99;transition:.4s;box-shadow:0 14px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-.confetti{position:fixed;top:-20px;z-index:98;font-size:22px;pointer-events:none;animation:confettiFall 2.6s ease-in forwards}
-footer{text-align:center;color:#475569;padding:24px;line-height:2;font-size:14px}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.12)}
-.bottomnav button{border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:800;color:#64748b;cursor:pointer;padding:4px 6px;border-radius:12px}
-.bottomnav button b{display:block;font-size:22px}
-.bottomnav button.on{color:#db2777;background:#fdf2f8}
-.resultbig{font-size:64px;text-align:center}
-@media(max-width:560px){.nodes{gap:14px 4px}.node .bubble{width:64px;height:64px;font-size:30px}.island{min-height:390px}.matchgrid{grid-template-columns:1fr 1fr}.face .big{font-size:34px}}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+.pill b{color:var(--amber)}
+nav{max-width:1180px;margin:auto;padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+nav button:hover{color:var(--text);border-color:rgba(45,212,191,.5)}
+nav button.on{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#052630;border-color:transparent}
+main{max-width:1180px;margin:auto;padding:26px 16px 70px}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:34px 6px 10px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.kicker{color:var(--teal);font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.3;font-weight:900;margin:10px 0}
+.grad{background:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:2;font-size:16px;max-width:620px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#052630;border:0;padding:12px 22px;border-radius:12px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:.2s;box-shadow:0 10px 26px rgba(45,212,191,.25)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 15px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:27px;display:block}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:700}
+.bar{height:10px;background:rgba(148,163,184,.18);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet));border-radius:99px;transition:width .6s ease}
+h2.sec{font-size:26px;font-weight:900;margin:8px 0 6px}
+.sub{color:var(--muted);line-height:1.9;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.45)}
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.9}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:var(--teal);border:1px solid rgba(45,212,191,.4);padding:2px 9px;border-radius:99px;margin-bottom:9px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:99px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px}
+.chip.on{background:var(--teal);color:#052630;border-color:transparent}
+.word{font-size:23px;font-weight:900}
+.phon{color:var(--cyan);font-size:13px;direction:ltr;text-align:left}
+.mean{font-size:16px;font-weight:700;margin:5px 0}
+.ex{color:var(--muted);font-size:13.5px;line-height:1.8;direction:ltr;text-align:left;margin-top:7px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 13px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px}
+.iconbtn:hover{border-color:var(--teal)}
+.iconbtn.done{background:rgba(52,211,153,.18);border-color:var(--green);color:var(--green)}
+.flash{perspective:1200px;max-width:520px;margin:18px auto}
+.flashin{position:relative;min-height:250px;transform-style:preserve-3d;transition:transform .55s}
+.flash.flip .flashin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:linear-gradient(150deg,rgba(45,212,191,.14),rgba(167,139,250,.12));border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:40px;font-weight:900}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:right;padding:13px 16px;border-radius:12px;font-family:inherit;font-size:15px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--cyan)}
+.opt.right{background:rgba(52,211,153,.18);border-color:var(--green)}
+.opt.wrong{background:rgba(251,113,133,.16);border-color:var(--rose)}
+.feedback{margin-top:13px;line-height:1.9;font-size:14.5px;min-height:26px}
+.feedback.ok{color:var(--green)} .feedback.no{color:var(--rose)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;direction:ltr}
+th{background:var(--panel2);color:var(--teal)}
+input[type=text]{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 15px;font-family:inherit;font-size:15px;width:100%}
+input:focus{outline:2px solid rgba(45,212,191,.55)}
+.storybox{max-width:760px;margin:auto}
+.scene{font-size:17px;line-height:2.15}
+.scene .en{display:block;margin:12px 0;padding:14px 16px;background:var(--panel2);border-inline-start:3px solid var(--teal);border-radius:10px;line-height:1.9}
+.choice{display:block;width:100%;text-align:right;margin-top:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:12px;font-family:inherit;font-size:15px;cursor:pointer}
+.choice:hover{border-color:var(--teal)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:16px auto}
+@media(max-width:520px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mcard{aspect-ratio:1.15;border-radius:14px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(56,189,248,.16),rgba(167,139,250,.14));color:var(--text);font-family:inherit;font-weight:800;cursor:pointer;font-size:15px;padding:6px}
+.mcard.open{background:var(--panel2)}
+.mcard.matched{background:rgba(52,211,153,.2);border-color:var(--green);cursor:default}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tile{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 15px;border-radius:10px;font-family:inherit;font-weight:800;cursor:pointer}
+.tile.used{opacity:.3;pointer-events:none}
+.answerline{min-height:52px;border:1.5px dashed rgba(45,212,191,.5);border-radius:12px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{text-align:center;padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:var(--panel);opacity:.42;filter:grayscale(.7)}
+.badge.got{opacity:1;filter:none;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.07)}
+.badge .ic{font-size:30px}
+.badge b{display:block;margin:7px 0 3px;font-size:14px}
+.badge span{color:var(--muted);font-size:12px;line-height:1.7;display:block}
+.mission{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
+.mission:last-child{border:0}
+.check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:0 0 auto;font-weight:900;color:#052630}
+.mission.done .check{background:var(--green);border-color:var(--green)}
+.mission small{color:var(--muted);display:block}
+.mission .pts{margin-inline-start:auto;color:var(--amber);font-weight:800;white-space:nowrap}
+#toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0f2436;border:1px solid rgba(45,212,191,.5);color:var(--text);padding:12px 20px;border-radius:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:center}
+#toast.show{opacity:1;transform:translateY(-4px)}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:26px 16px;font-size:13px;line-height:2}
+.scorebig{font-size:52px;font-weight:900;text-align:center}
+.center{text-align:center}
+.mut{color:var(--muted);line-height:1.9}
+@media(max-width:640px){.hud{display:none}main{padding-top:16px}.hero{padding-top:14px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">LingoLand 🏝️<small>جزیره آموزش زبان انگلیسی • پایه هشتم</small></div>
-  <div class="hud">
-    <div class="pill">⭐ امتیاز: <b id="hudPoints">0</b></div>
-    <div class="pill">🏅 نشان: <b id="hudBadges">0</b></div>
-    <div class="pill">🔥 مأموریت: <b id="hudMissions">0/8</b></div>
-  </div>
+<div class="hwrap">
+<div class="logo"><div class="mark">L</div><div><b class="en">LingoLand</b><small>آموزش تعاملی زبان انگلیسی · پایه هشتم</small></div></div>
+<div class="hud">
+<span class="pill">امتیاز <b id="hudPoints">0</b></span>
+<span class="pill">سطح <b id="hudLevel">1</b></span>
+<span class="pill">نشان <b id="hudBadges">0</b></span>
+</div>
+</div>
+<nav id="nav"></nav>
 </header>
-
 <main>
-  <div class="hero">
-    <div class="sun">☀️</div><div class="cloud" style="top:8px;inset-inline-end:6%">☁️</div>
-    <div class="mascot">🦜<span class="hand">👋</span></div>
-    <h1>به <span class="grad">LingoLand</span> خوش اومدی!</h1>
-    <p>سلام قهرمان! 👋 من «لینگو» طوطی سخنگوی جزیره‌ام. اینجا زبان انگلیسی رو با بازی، داستان، آهنگ و مأموریت یاد می‌گیری. روی هر بخش نقشه بزن و سفرت رو شروع کن! 🚀</p>
-    <div class="row" style="justify-content:center">
-      <button class="btn pink" onclick="showPanel('pretest')">📝 اول آزمون ورودی بده</button>
-      <button class="btn green" onclick="showPanel('story')">📖 برو توی داستان</button>
-    </div>
-  </div>
-
-  <div class="mapwrap">
-    <div class="island">
-      <h2>🗺️ نقشه جزیره LingoLand</h2>
-      <p class="sub">هر ایستگاه یک مأموریته؛ کاملش کن، امتیاز و نشان بگیر!</p>
-      <div class="nodes" id="mapNodes"></div>
-    </div>
-  </div>
-
-  <div class="progressbox">
-    <div class="row" style="justify-content:space-between"><b>📈 پیشرفت تو در جزیره</b><b id="progressPct">۰٪</b></div>
-    <div class="bar" style="margin-top:8px"><i id="progressBar"></i></div>
-    <div class="badges" id="badgeBox"></div>
-    <p class="muted" id="progressMsg">هنوز سفرت شروع نشده؛ اولین مأموریت رو انتخاب کن! 🌴</p>
-  </div>
-
-  <!-- VOCAB -->
-  <section class="panel" id="panel-vocab">
-    <h2>📚 جنگل لغت‌ها</h2>
-    <p class="lead">لغت‌های مهم پایه هشتم با معنی فارسی، تلفظ صوتی 🔊 و جمله مثال. روی بلندگو بزن و با صدای بلند تکرار کن!</p>
-    <div class="tabs">
-      <button class="on" onclick="vocabTab(this,'words')">📖 لغت‌ها</button>
-      <button onclick="vocabTab(this,'flash')">🃏 فلش‌کارت</button>
-      <button onclick="vocabTab(this,'match')">🎮 بازی تطبیق</button>
-    </div>
-    <div id="vocab-words"><div class="grid" id="wordGrid"></div></div>
-    <div id="vocab-flash" style="display:none">
-      <p class="center muted">روی کارت بزن تا برگرده 👆 <span id="flashCount"></span></p>
-      <div class="flashwrap"><div class="flash" id="flashCard" onclick="this.classList.toggle('flipped')">
-        <div class="face front"><div class="emo" id="flashEmo">🍎</div><div class="big en" id="flashWord">apple</div><div>معنیش چیه؟ 🤔</div></div>
-        <div class="face back"><div class="big" id="flashFa">سیب</div><div class="en" id="flashEx"></div></div>
-      </div></div>
-      <div class="row" style="justify-content:center">
-        <button class="btn ghost" onclick="flashMove(-1)">➡️ قبلی</button>
-        <button class="btn orange" onclick="speak(WORDS[flashIdx].w)">🔊 تلفظ</button>
-        <button class="btn" onclick="flashMove(1)">بعدی ⬅️</button>
-      </div>
-      <div class="row" style="justify-content:center;margin-top:12px">
-        <button class="btn green" onclick="flashJudge(true)">✅ بلد بودم</button>
-        <button class="btn pink" onclick="flashJudge(false)">❌ بلد نبودم</button>
-      </div>
-    </div>
-    <div id="vocab-match" style="display:none">
-      <p class="center muted">هر لغت انگلیسی رو به معنیش وصل کن! ⏱️ زمان: <b id="matchTime">۰</b> ثانیه | جفت درست: <b id="matchScore">۰</b>/۸</p>
-      <div class="matchgrid" id="matchGrid"></div>
-      <div class="center" style="margin-top:14px"><button class="btn pink" onclick="startMatch()">🔄 بازی جدید</button></div>
-    </div>
-  </section>
-
-  <!-- GRAMMAR -->
-  <section class="panel" id="panel-grammar">
-    <h2>✍️ قلعه گرامر</h2>
-    <p class="lead">درس‌های کوتاه و رنگی گرامر پایه هشتم + تست فوری با توضیح جواب درست. اشتباه کردی؟ نگران نباش؛ سایت یادش می‌مونه و بعداً دوباره تمرینش می‌کنی! 🧠</p>
-    <div id="grammarBox"></div>
-  </section>
-
-  <!-- LISTEN SPEAK -->
-  <section class="panel" id="panel-listen">
-    <h2>🎧 غار شنیداری و مکالمه</h2>
-    <p class="lead">گوش کن، جواب بده، بعد خودت با صدای بلند بگو! برای مکالمه می‌تونی از دکمه میکروفون استفاده کنی (اگه مرورگرت اجازه بده) یا جمله رو تکرار کنی و خودت به خودت امتیاز بدی. 🎤</p>
-    <div class="qbox">
-      <div class="q">🎧 گوش کن و گزینه درست رو انتخاب کن: <span id="listenNum"></span></div>
-      <div class="row"><button class="btn orange" onclick="playListen()">🔊 پخش جمله</button>
-      <button class="btn ghost" onclick="playListen(true)">🐢 آهسته‌تر</button></div>
-      <div id="listenOpts"></div>
-      <div class="explain" id="listenExplain"></div>
-      <div class="row" style="margin-top:10px"><button class="btn" onclick="nextListen()">جمله بعدی ⬅️</button></div>
-    </div>
-    <div class="qbox">
-      <div class="q">🗣️ حالا نوبت توئه! این جمله رو با صدای بلند بگو:</div>
-      <div class="en" style="font-size:22px;font-weight:900;text-align:center;background:#fff;border:2px dashed #f9a8d4;border-radius:16px;padding:16px" id="speakSentence"></div>
-      <p class="center muted" id="speakFa"></p>
-      <div class="row" style="justify-content:center;margin-top:10px">
-        <button class="btn ghost" onclick="speak(SPEAK[speakIdx].en)">🔊 اول گوش کن</button>
-        <button class="btn pink" id="micBtn" onclick="startMic()">🎤 بگو ببینم</button>
-        <button class="btn" onclick="nextSpeak()">جمله بعدی ⬅️</button>
-      </div>
-      <p class="center" id="micResult" style="font-weight:800;margin-top:10px"></p>
-      <div class="row" style="justify-content:center">
-        <button class="btn green" onclick="selfScore(true)">😎 خوب گفتم</button>
-        <button class="btn ghost" onclick="selfScore(false)">🙈 دوباره تمرین می‌کنم</button>
-      </div>
-    </div>
-    <div class="qbox">
-      <div class="q">💬 مکالمه روزمره: جواب درست رو انتخاب کن</div>
-      <div id="dialogBox"></div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section class="panel" id="panel-story">
-    <h2>📖 داستان تعاملی: گنج جزیره</h2>
-    <p class="lead">اینجا <b>خودت</b> شخصیت اصلی داستانی! اسمت رو بنویس، وارد داستان شو و با انتخاب‌هات پایانش رو عوض کن. وسط داستان لغت و سؤال هم یاد می‌گیری. 🏴‍☠️</p>
-    <div id="storyStart" class="center">
-      <div class="storyscene">🏝️🗺️💎</div>
-      <p style="font-weight:800;margin-bottom:10px">اسمت چیه قهرمان؟ (به انگلیسی یا فارسی)</p>
-      <input type="text" id="heroName" placeholder="مثلاً: Kasra / کسری" maxlength="24">
-      <div style="margin-top:14px"><button class="btn pink" onclick="startStory()">🚀 شروع ماجراجویی</button></div>
-    </div>
-    <div id="storyPlay" style="display:none">
-      <div class="storyscene" id="storyEmo">🌴</div>
-      <div class="storytext" id="storyText"></div>
-      <div id="storyChoices"></div>
-      <p class="muted center" id="storyStep"></p>
-    </div>
-  </section>
-
-  <!-- MISTAKES -->
-  <section class="panel" id="panel-mistakes">
-    <h2>🧠 باشگاه اشتباه‌های من</h2>
-    <p class="lead">هر سؤالی رو اشتباه بزنی، اینجا ذخیره می‌شه تا دوباره تمرینش کنی. وقتی درست جوابش بدی، از لیست پاک می‌شه. اشتباه کردن یعنی داری یاد می‌گیری! 💪</p>
-    <div id="mistakeBox"></div>
-  </section>
-
-  <!-- MISSIONS -->
-  <section class="panel" id="panel-missions">
-    <h2>🏆 مأموریت‌ها و نشان‌ها</h2>
-    <p class="lead">مأموریت‌ها رو کامل کن، امتیاز جمع کن و نشان‌های جزیره رو بگیر!</p>
-    <div id="missionBox"></div>
-    <div class="center" style="margin-top:16px">
-      <button class="btn ghost" onclick="resetAll()">🗑️ شروع دوباره از صفر</button>
-    </div>
-  </section>
-
-  <!-- PRETEST -->
-  <section class="panel" id="panel-pretest">
-    <h2>📝 آزمون ورودی (قبل از آموزش)</h2>
-    <p class="lead">قبل از شروع سفر، این آزمون کوتاه رو بده تا سطحت مشخص بشه. بعد از کامل کردن مأموریت‌ها، آزمون پایانی رو بده و پیشرفنت رو ببین! 📊</p>
-    <div id="pretestBox"></div>
-  </section>
-
-  <!-- POSTTEST -->
-  <section class="panel" id="panel-posttest">
-    <h2>🎓 آزمون پایانی (بعد از آموزش)</h2>
-    <p class="lead">حالا که توی جزیره گشتی، دوباره خودت رو بسنج و ببین چقدر پیشرفت کردی!</p>
-    <div id="posttestBox"></div>
-  </section>
-
-  <footer>
-    🌴 LingoLand — پروژه جشنواره خوارزمی 🌴<br>
-    طراحی و ساخت وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم<br>
-    <span class="en">Learn English by playing! 🎮📚</span>
-  </footer>
+<section class="view on" id="view-home">
+<div class="hero">
+<div>
+<div class="kicker">پروژه جشنواره خوارزمی · طراحی و ساخت وب‌سایت تعاملی آموزش زبان</div>
+<h1>یادگیری زبان،<br><span class="grad">مثل یک مأموریت واقعی</span></h1>
+<p>LingoLand یک محیط تعاملی برای دانش‌آموزان پایه هشتم است: لغت با تلفظ صوتی، گرامر قدم‌به‌قدم، شنیداری و مکالمه، بازی‌های آموزشی، داستان تعاملی که خودت شخصیت اصلی آن هستی، و تمرین هوشمند بر اساس اشتباه‌های خودت.</p>
+<div class="cta">
+<button class="btn" onclick="show('story')">شروع داستان تعاملی</button>
+<button class="btn ghost" onclick="show('test')">آزمون ورودی</button>
+<button class="btn ghost" onclick="show('vocab')">یادگیری لغت‌ها</button>
+</div>
+</div>
+<div class="panel">
+<div class="stats">
+<div class="stat"><b>72</b><span>لغت با تلفظ و مثال</span></div>
+<div class="stat"><b>6</b><span>درس گرامر با تست</span></div>
+<div class="stat"><b>5</b><span>بازی آموزشی</span></div>
+<div class="stat"><b id="stProg">0٪</b><span>پیشرفت تو</span></div>
+</div>
+<div style="margin-top:16px"><div class="mut" style="font-size:13px">پیشرفت کلی مأموریت‌ها</div><div class="bar"><i id="homeBar"></i></div></div>
+</div>
+</div>
+<h2 class="sec" style="margin-top:34px">بخش‌های LingoLand</h2>
+<p class="sub">هر بخش یک مهارت را تقویت می‌کند و با کامل‌کردن آن، امتیاز و نشان می‌گیری.</p>
+<div class="grid" id="homeCards"></div>
+<div class="panel" style="margin-top:22px">
+<h3 style="margin-bottom:8px">مسئله و راه‌حل پروژه</h3>
+<p class="mut">بسیاری از دانش‌آموزان در حفظ لغت، تمرین مکالمه و یکنواختی روش‌های آموزشی مشکل دارند. LingoLand با ترکیب آموزش و بازی، داستان تعاملی، تمرین متناسب با اشتباه‌های هر دانش‌آموز و سنجش پیشرفت با آزمون قبل و بعد، یادگیری را جذاب‌تر و ماندگارتر می‌کند.</p>
+</div>
+</section>
+<section class="view" id="view-vocab">
+<h2 class="sec">واژگان</h2>
+<p class="sub">۷۲ لغت مهم پایه هشتم در ۶ موضوع. روی دکمه پخش بزن تا تلفظ را بشنوی و لغت‌هایی را که یاد گرفتی علامت بزن.</p>
+<div class="chips" id="vocabChips"></div>
+<div class="row"><button class="btn small" onclick="startFlash()">فلش‌کارت</button><button class="btn small ghost" onclick="vocabQuiz()">تست لغت</button><span class="mut" id="knownCount"></span></div>
+<div id="flashArea"></div>
+<div id="vocabQuizArea"></div>
+<div class="grid" id="wordGrid" style="margin-top:18px"></div>
+</section>
+<section class="view" id="view-grammar">
+<h2 class="sec">گرامر</h2>
+<p class="sub">شش درس کلیدی پایه هشتم با قاعده، جدول مثال، تلفظ و تست فوری با توضیح پاسخ.</p>
+<div id="grammarList"></div>
+</section>
+<section class="view" id="view-listen">
+<h2 class="sec">شنیداری</h2>
+<p class="sub">جمله را گوش کن (عادی یا آهسته) و به سؤال پاسخ بده. متن جمله بعد از پاسخ نمایش داده می‌شود.</p>
+<div id="listenArea"></div>
+</section>
+<section class="view" id="view-speak">
+<h2 class="sec">مکالمه و تلفظ</h2>
+<p class="sub">جمله را گوش کن، بعد با میکروفون تکرارش کن تا دقت تلفظت سنجیده شود. اگر مرورگر میکروفون را پشتیبانی نکند، خودارزیابی کن.</p>
+<div id="speakArea"></div>
+<h3 style="margin:26px 0 10px">مکالمه‌های روزمره</h3>
+<div class="grid" id="dialogGrid"></div>
+</section>
+<section class="view" id="view-story">
+<h2 class="sec">داستان تعاملی: «سیگنال گمشده»</h2>
+<p class="sub">تو شخصیت اصلی داستانی. اسمت را وارد کن، در هر صحنه انتخاب کن و مسیر داستان را خودت بساز. وسط داستان سؤال‌های لغت و گرامر هم هست.</p>
+<div class="storybox panel" id="storyArea"></div>
+</section>
+<section class="view" id="view-games">
+<h2 class="sec">بازی‌های آموزشی</h2>
+<p class="sub">پنج بازی برای تثبیت لغت و جمله‌سازی. هر برد امتیاز دارد.</p>
+<div class="chips" id="gameChips"></div>
+<div id="gameArea"></div>
+</section>
+<section class="view" id="view-mistakes">
+<h2 class="sec">باشگاه اشتباه‌ها</h2>
+<p class="sub">هر سؤالی را اشتباه بزنی اینجا ذخیره می‌شود و دوباره برای تمرین جلویت می‌آید. با پاسخ درست، از فهرست حذف می‌شود.</p>
+<div id="mistakeArea"></div>
+</section>
+<section class="view" id="view-test">
+<h2 class="sec">آزمون قبل و بعد</h2>
+<p class="sub">آزمون ورودی سطح شروع تو را مشخص می‌کند؛ بعد از یادگیری، آزمون پایانی پیشرفتت را نشان می‌دهد.</p>
+<div class="row">
+<button class="btn" onclick="startTest('pre')">آزمون ورودی (۱۵ سؤال)</button>
+<button class="btn ghost" onclick="startTest('post')">آزمون پایانی (۱۵ سؤال)</button>
+</div>
+<div id="testArea" style="margin-top:18px"></div>
+<div class="panel" id="testSummary" style="margin-top:18px"></div>
+</section>
+<section class="view" id="view-progress">
+<h2 class="sec">پیشرفت من</h2>
+<p class="sub">امتیاز، سطح، مأموریت‌ها و نشان‌های تو. همه‌چیز در همین مرورگر ذخیره می‌شود.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<div class="panel"><h3 style="margin-bottom:12px">مأموریت‌ها</h3><div id="missionList"></div></div>
+<div class="panel"><h3 style="margin-bottom:12px">خلاصه عملکرد</h3><div id="perfSummary"></div>
+<div class="row"><button class="btn small ghost" onclick="resetAll()">شروع دوباره (پاک‌کردن پیشرفت)</button></div></div>
+</div>
+<h3 style="margin:26px 0 12px">نشان‌ها</h3>
+<div class="badgegrid" id="badgeGrid"></div>
+</section>
 </main>
-
-<nav class="bottomnav" id="bottomNav"></nav>
-<div class="toast" id="toast"></div>
-
+<footer>LingoLand — وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم · پروژه جشنواره خوارزمی<br><span class="en">Learn English by playing, listening, speaking and choosing your own story.</span></footer>
+<div id="toast"></div>
 <script>
-/* ================= DATA ================= */
+"use strict";
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS=["همه","مدرسه","روزمره","سفر و شهر","طبیعت و سلامت","فناوری","احساس و شخصیت"];
 const WORDS=[
-{w:"apple",ph:"/ˈæp.əl/",fa:"سیب",emo:"🍎",ex:"I eat an apple every day."},
-{w:"book",ph:"/bʊk/",fa:"کتاب",emo:"📚",ex:"This book is interesting."},
-{w:"friend",ph:"/frend/",fa:"دوست",emo:"🧑‍🤝‍🧑",ex:"Ali is my best friend."},
-{w:"school",ph:"/skuːl/",fa:"مدرسه",emo:"🏫",ex:"Our school is big."},
-{w:"happy",ph:"/ˈhæp.i/",fa:"خوشحال",emo:"😊",ex:"I am happy today."},
-{w:"water",ph:"/ˈwɔː.tər/",fa:"آب",emo:"💧",ex:"Drink some water."},
-{w:"house",ph:"/haʊs/",fa:"خانه",emo:"🏠",ex:"Their house is near the park."},
-{w:"play",ph:"/pleɪ/",fa:"بازی کردن",emo:"⚽",ex:"We play football on Fridays."},
-{w:"read",ph:"/riːd/",fa:"خواندن",emo:"📖",ex:"She reads a story every night."},
-{w:"write",ph:"/raɪt/",fa:"نوشتن",emo:"✏️",ex:"Write your name here."},
-{w:"listen",ph:"/ˈlɪs.ən/",fa:"گوش دادن",emo:"🎧",ex:"Listen to the teacher."},
-{w:"speak",ph:"/spiːk/",fa:"صحبت کردن",emo:"🗣️",ex:"Can you speak English?"},
-{w:"beautiful",ph:"/ˈbjuː.tɪ.fəl/",fa:"زیبا",emo:"🌸",ex:"What a beautiful garden!"},
-{w:"morning",ph:"/ˈmɔː.nɪŋ/",fa:"صبح",emo:"🌅",ex:"Good morning, teacher!"},
-{w:"family",ph:"/ˈfæm.əl.i/",fa:"خانواده",emo:"👨‍👩‍👧",ex:"I love my family."},
-{w:"travel",ph:"/ˈtræv.əl/",fa:"سفر کردن",emo:"✈️",ex:"We travel to Isfahan in summer."},
-{w:"weather",ph:"/ˈweð.ər/",fa:"آب‌وهوا",emo:"🌤️",ex:"The weather is sunny today."},
-{w:"healthy",ph:"/ˈhel.θi/",fa:"سالم",emo:"🥗",ex:"Fruit is healthy food."},
-{w:"library",ph:"/ˈlaɪ.brər.i/",fa:"کتابخانه",emo:"🏛️",ex:"The library is quiet."},
-{w:"tomorrow",ph:"/təˈmɒr.əʊ/",fa:"فردا",emo:"📅",ex:"See you tomorrow!"}
+["library","کتابخانه","/ˈlaɪbrəri/","I study in the library every day.","مدرسه"],["subject","درس / موضوع","/ˈsʌbdʒɪkt/","English is my favourite subject.","مدرسه"],["homework","تکلیف","/ˈhoʊmwɜːrk/","I do my homework after school.","مدرسه"],["exam","امتحان","/ɪɡˈzæm/","We have an English exam tomorrow.","مدرسه"],["question","سؤال","/ˈkwestʃən/","Can I ask a question?","مدرسه"],["answer","پاسخ","/ˈænsər/","Please answer the question.","مدرسه"],["dictionary","فرهنگ لغت","/ˈdɪkʃəneri/","Use a dictionary to find new words.","مدرسه"],["notebook","دفتر","/ˈnoʊtbʊk/","Write it in your notebook.","مدرسه"],["teacher","معلم","/ˈtiːtʃər/","Our teacher is very kind.","مدرسه"],["student","دانش‌آموز","/ˈstuːdənt/","She is a hard-working student.","مدرسه"],["lesson","درس (جلسه آموزشی)","/ˈlesn/","Today's lesson is about animals.","مدرسه"],["practice","تمرین کردن","/ˈpræktɪs/","Practice English every day.","مدرسه"],
+["usually","معمولاً","/ˈjuːʒuəli/","I usually get up at six.","روزمره"],["always","همیشه","/ˈɔːlweɪz/","He always helps his friends.","روزمره"],["sometimes","گاهی","/ˈsʌmtaɪmz/","We sometimes play football.","روزمره"],["never","هرگز","/ˈnevər/","I never drink coffee.","روزمره"],["breakfast","صبحانه","/ˈbrekfəst/","I eat breakfast at seven.","روزمره"],["dinner","شام","/ˈdɪnər/","We have dinner together.","روزمره"],["busy","مشغول","/ˈbɪzi/","I am busy today.","روزمره"],["free","آزاد / رایگان","/friː/","Are you free this afternoon?","روزمره"],["early","زود","/ˈɜːrli/","She arrives early.","روزمره"],["late","دیر","/leɪt/","Don't be late for school.","روزمره"],["together","با هم","/təˈɡeðər/","Let's study together.","روزمره"],["every day","هر روز","/ˈevri deɪ/","I read English every day.","روزمره"],
+["travel","سفر کردن","/ˈtrævəl/","I love to travel by train.","سفر و شهر"],["ticket","بلیت","/ˈtɪkɪt/","Buy a ticket for the bus.","سفر و شهر"],["station","ایستگاه","/ˈsteɪʃn/","The station is near my house.","سفر و شهر"],["airport","فرودگاه","/ˈeərpɔːrt/","We went to the airport early.","سفر و شهر"],["map","نقشه","/mæp/","Look at the map carefully.","سفر و شهر"],["street","خیابان","/striːt/","Our school is on this street.","سفر و شهر"],["museum","موزه","/mjuˈziːəm/","The museum opens at nine.","سفر و شهر"],["hotel","هتل","/hoʊˈtel/","They stayed in a big hotel.","سفر و شهر"],["visit","بازدید کردن","/ˈvɪzɪt/","We visit our grandparents on Friday.","سفر و شهر"],["journey","سفر / مسیر","/ˈdʒɜːrni/","It was a long journey.","سفر و شهر"],["bridge","پل","/brɪdʒ/","The bridge is over the river.","سفر و شهر"],["market","بازار","/ˈmɑːrkɪt/","Mother buys fruit at the market.","سفر و شهر"],
+["healthy","سالم","/ˈhelθi/","Fruit is healthy food.","طبیعت و سلامت"],["exercise","ورزش / تمرین","/ˈeksərsaɪz/","Exercise keeps you strong.","طبیعت و سلامت"],["weather","هوا / آب‌وهوا","/ˈweðər/","The weather is sunny today.","طبیعت و سلامت"],["rainy","بارانی","/ˈreɪni/","It is rainy in spring.","طبیعت و سلامت"],["mountain","کوه","/ˈmaʊntn/","We climbed the mountain.","طبیعت و سلامت"],["river","رودخانه","/ˈrɪvər/","The river is clean and blue.","طبیعت و سلامت"],["forest","جنگل","/ˈfɔːrɪst/","Many animals live in the forest.","طبیعت و سلامت"],["animal","حیوان","/ˈænɪml/","The cat is a lovely animal.","طبیعت و سلامت"],["strong","قوی","/strɔːŋ/","He is strong and fast.","طبیعت و سلامت"],["tired","خسته","/ˈtaɪərd/","I am tired after the game.","طبیعت و سلامت"],["doctor","پزشک","/ˈdɑːktər/","The doctor helped my father.","طبیعت و سلامت"],["water","آب","/ˈwɔːtər/","Drink water every day.","طبیعت و سلامت"],
+["computer","رایانه","/kəmˈpjuːtər/","I use a computer for homework.","فناوری"],["phone","تلفن","/foʊn/","My phone is on the desk.","فناوری"],["internet","اینترنت","/ˈɪntərnet/","We learn English on the internet.","فناوری"],["website","وب‌سایت","/ˈwebsaɪt/","This website is for students.","فناوری"],["video","ویدیو","/ˈvɪdioʊ/","Watch this English video.","فناوری"],["message","پیام","/ˈmesɪdʒ/","Send me a message tonight.","فناوری"],["online","آنلاین / برخط","/ˌɑːnˈlaɪn/","Our class is online today.","فناوری"],["game","بازی","/ɡeɪm/","This game teaches new words.","فناوری"],["download","دانلود کردن","/ˌdaʊnˈloʊd/","Download the lesson file.","فناوری"],["screen","صفحه نمایش","/skriːn/","Look at the screen, please.","فناوری"],["keyboard","صفحه‌کلید","/ˈkiːbɔːrd/","Type with the keyboard.","فناوری"],["camera","دوربین","/ˈkæmərə/","Take a photo with the camera.","فناوری"],
+["happy","خوشحال","/ˈhæpi/","I am happy today.","احساس و شخصیت"],["kind","مهربان","/kaɪnd/","Be kind to everyone.","احساس و شخصیت"],["brave","شجاع","/breɪv/","The brave boy helped his friend.","احساس و شخصیت"],["clever","باهوش","/ˈklevər/","She is a clever student.","احساس و شخصیت"],["friendly","دوستانه","/ˈfrendli/","Our neighbours are friendly.","احساس و شخصیت"],["careful","مراقب / دقیق","/ˈkeərfl/","Be careful on the street.","احساس و شخصیت"],["important","مهم","/ɪmˈpɔːrtnt/","English is important for my future.","احساس و شخصیت"],["interesting","جالب","/ˈɪntrəstɪŋ/","This story is interesting.","احساس و شخصیت"],["difficult","دشوار","/ˈdɪfɪkəlt/","The exam was difficult.","احساس و شخصیت"],["easy","آسان","/ˈiːzi/","This question is easy.","احساس و شخصیت"],["ready","آماده","/ˈredi/","Are you ready to start?","احساس و شخصیت"],["proud","مفتخر","/praʊd/","I am proud of my school.","احساس و شخصیت"]
 ];
 const GRAMMAR=[
-{icon:"☀️",title:"زمان حال ساده (Present Simple)",body:"برای کارهای همیشگی و عادت‌ها استفاده می‌شه. نکته طلایی: برای <b>he / she / it</b> آخر فعل <b>s</b> میاد!",formula:"I / You / We / They + verb &nbsp;|&nbsp; He / She / It + verb + s",
-rows:[["I play football.","من فوتبال بازی می‌کنم."],["She plays football.","او فوتبال بازی می‌کند."],["They don't watch TV.","آن‌ها تلویزیون نمی‌بینند."]],
-quiz:{q:"کدام جمله درست است؟",opts:["He play tennis every day.","He plays tennis every day.","He playing tennis every day.","He playes tennis every day."],a:1,why:"برای he آخر فعل s میاد: plays ✅"}},
-{icon:"⏰",title:"زمان گذشته ساده (Past Simple)",body:"برای کارهایی که در گذشته تموم شدن. بیشتر فعل‌ها <b>ed</b> می‌گیرن، ولی بعضی‌ها بی‌قاعده‌ان: go→went ، see→saw ، eat→ate",formula:"Subject + verb-ed &nbsp;|&nbsp; yesterday / last night",
-rows:[["We visited Shiraz last year.","پارسال شیراز را دیدیم."],["I saw a good film yesterday.","دیروز یک فیلم خوب دیدم."],["She didn't come to school.","او به مدرسه نیامد."]],
-quiz:{q:"گذشته فعل go کدام است؟",opts:["goed","went","gone to","goes"],a:1,why:"go بی‌قاعده است: go → went ✅"}},
-{icon:"🐘",title:"صفت تفضیلی و عالی (Comparative)",body:"برای مقایسه دو چیز از <b>er + than</b> و برای «ترین» از <b>the + est</b> استفاده می‌کنیم. صفت‌های بلند: more / the most",formula:"big → bigger than → the biggest",
-rows:[["An elephant is bigger than a cat.","فیل از گربه بزرگ‌تر است."],["This is the tallest building.","این بلندترین ساختمان است."],["English is more interesting than math.","انگلیسی جالب‌تر از ریاضی است."]],
-quiz:{q:"جمله درست کدام است؟",opts:["Ali is taller than Reza.","Ali is more tall than Reza.","Ali is tallest than Reza.","Ali is tall than Reza."],a:0,why:"tall صفت کوتاه است: taller than ✅"}},
-{icon:"💪",title:"can / must / should",body:"<b>can</b> = توانستن، <b>must</b> = باید (اجبار)، <b>should</b> = بهتر است (توصیه). بعد از هر سه، فعل ساده بدون to میاد.",formula:"can / must / should + verb",
-rows:[["I can swim very well.","من خیلی خوب شنا می‌کنم."],["You must wear a uniform.","باید لباس فرم بپوشی."],["You should drink water.","بهتر است آب بنوشی."]],
-quiz:{q:"برای توصیه به دوست مریض کدام درست است؟",opts:["You should rest.","You should to rest.","You should rests.","You should resting."],a:0,why:"بعد از should فعل ساده می‌آید: should rest ✅"}}
+{title:"حال ساده (Present Simple)",rule:"برای عادت‌ها و کارهای همیشگی. با he/she/it به فعل s یا es اضافه می‌شود.",rows:[["I / You / We / They","play, study, go"],["He / She / It","plays, studies, goes"],["قیدهای تکرار","always, usually, sometimes, never"]],ex:["I usually get up at six.","She studies English every day.","They never play in class."],quiz:[
+{q:"She ___ to school by bus.",o:["go","goes","going","gone"],a:1,why:"با She به فعل es اضافه می‌شود: goes."},
+{q:"I ___ football on Fridays.",o:["plays","play","playing","played"],a:1,why:"با I فعل بدون s می‌آید: play."},
+{q:"He ___ TV every night.",o:["watch","watchs","watches","watching"],a:2,why:"فعل‌های پایان‌یافته به ch با he/she/it، es می‌گیرند: watches."}]},
+{title:"گذشته ساده (Past Simple)",rule:"برای کاری که در گذشته تمام شده. بیشتر فعل‌ها ed می‌گیرند؛ بعضی فعل‌ها بی‌قاعده‌اند.",rows:[["play → played","watch → watched"],["go → went","see → saw"],["buy → bought","have → had"]],ex:["We visited the museum yesterday.","He bought a new notebook.","They saw a good film last night."],quiz:[
+{q:"Yesterday we ___ to the park.",o:["go","goes","went","gone"],a:2,why:"گذشته go می‌شود went."},
+{q:"She ___ a cake last week.",o:["make","makes","made","making"],a:2,why:"گذشته make می‌شود made."},
+{q:"They ___ football yesterday.",o:["play","played","plays","playing"],a:1,why:"برای گذشته ساده played درست است."}]},
+{title:"صفت تفضیلی و عالی (Comparative / Superlative)",rule:"برای مقایسه دو چیز er + than و برای بهترین/بزرگ‌ترین the + est. صفت‌های بلند: more / the most.",rows:[["tall → taller → the tallest","big → bigger → the biggest"],["happy → happier → the happiest","interesting → more interesting → the most interesting"]],ex:["Ali is taller than Reza.","This is the biggest city in Iran.","English is more interesting than history for me."],quiz:[
+{q:"My bag is ___ than yours.",o:["big","bigger","biggest","more big"],a:1,why:"مقایسه دو چیز: bigger than."},
+{q:"She is the ___ student in class.",o:["clever","cleverer","cleverest","more clever"],a:2,why:"با the صفت عالی می‌آید: the cleverest."},
+{q:"This book is ___ than that one.",o:["interesting","more interesting","most interesting","interestinger"],a:1,why:"صفت بلند با more مقایسه می‌شود."}]},
+{title:"توانایی و الزام (can / must / should)",rule:"can = توانستن، must = باید (الزام)، should = بهتر است (توصیه). بعد از هر سه، فعل ساده می‌آید.",rows:[["can swim","می‌توانم شنا کنم"],["must study","باید درس بخوانم"],["should rest","بهتر است استراحت کنی"]],ex:["I can speak English a little.","You must be careful.","You should practice every day."],quiz:[
+{q:"You ___ wear a seat belt in the car.",o:["can","must","should to","musts"],a:1,why:"الزام و قانون: must."},
+{q:"She ___ play the piano very well.",o:["can","musts","should to","cans"],a:0,why:"توانایی: can."},
+{q:"You look tired. You ___ rest.",o:["should","musts","cans","should to"],a:0,why:"توصیه: should."}]},
+{title:"حال استمراری (Present Continuous)",rule:"برای کاری که همین الان در حال انجام است: am/is/are + فعل + ing.",rows:[["I am studying","She is reading"],["They are playing","We are learning"]],ex:["Look! The baby is sleeping.","I am learning English now.","They are playing football at the moment."],quiz:[
+{q:"Look! It ___ now.",o:["rain","rains","is raining","rained"],a:2,why:"همین الان: is raining."},
+{q:"They ___ English at the moment.",o:["study","are studying","studies","studied"],a:1,why:"با They فعل are + ing می‌آید."},
+{q:"I ___ my homework now.",o:["do","does","am doing","did"],a:2,why:"با I فعل am + ing می‌آید."}]},
+{title:"آینده با going to و will",rule:"going to برای برنامه و قصد نزدیک؛ will برای تصمیم لحظه‌ای و پیش‌بینی.",rows:[["I am going to travel","قصد دارم سفر کنم"],["I will help you","کمکت می‌کنم (تصمیم الان)"]],ex:["We are going to visit Isfahan next week.","Don't worry, I will help you.","It will rain tomorrow."],quiz:[
+{q:"We ___ visit our grandparents tomorrow. (برنامه داریم)",o:["are going to","goes to","will to","going"],a:0,why:"برنامه از قبل: are going to."},
+{q:"The phone is ringing. I ___ answer it.",o:["am going","will","goes","answering"],a:1,why:"تصمیم لحظه‌ای: will."},
+{q:"She ___ study medicine in the future.",o:["is going to","go","goes to study to","will to"],a:0,why:"قصد و برنامه: is going to."}]}
 ];
 const LISTEN=[
-{en:"The cat is under the table.",fa:"گربه زیر میز است.",opts:["گربه روی میز است.","گربه زیر میز است.","گربه کنار در است.","سگ زیر میز است."],a:1},
-{en:"I go to school by bus every day.",fa:"من هر روز با اتوبوس به مدرسه می‌روم.",opts:["با تاکسی می‌روم.","پیاده می‌روم.","با اتوبوس می‌روم.","با دوچرخه می‌روم."],a:2},
-{en:"She is reading a book in the library.",fa:"او در کتابخانه کتاب می‌خواند.",opts:["در کتابخانه کتاب می‌خواند.","در پارک بازی می‌کند.","در خانه تلویزیون می‌بیند.","در مدرسه می‌نویسد."],a:0},
-{en:"We visited our grandparents last Friday.",fa:"جمعه گذشته به دیدن پدربزرگ و مادربزرگ رفتیم.",opts:["فردا می‌رویم.","جمعه گذشته رفتیم.","هر جمعه می‌رویم.","امروز رفتیم."],a:1},
-{en:"It is raining. Take an umbrella!",fa:"باران می‌بارد. چتر بردار!",opts:["برف می‌بارد.","هوا آفتابی است.","باران می‌بارد، چتر بردار.","هوا گرم است."],a:2},
-{en:"My brother is taller than me.",fa:"برادرم از من بلندتر است.",opts:["برادرم از من کوتاه‌تر است.","من از برادرم بلندترم.","برادرم هم‌قد من است.","برادرم از من بلندتر است."],a:3}
+{t:"Sara usually gets up at six thirty and eats breakfast with her family.",q:"سارا معمولاً ساعت چند بیدار می‌شود؟",o:["شش","شش و نیم","هفت","هفت و نیم"],a:1},
+{t:"The library is next to the science lab, on the second floor.",q:"کتابخانه کجاست؟",o:["کنار آزمایشگاه علوم","داخل حیاط","طبقه اول","کنار دفتر"],a:0},
+{t:"We visited a museum last Friday and saw old maps and photos.",q:"آن‌ها جمعه گذشته کجا رفتند؟",o:["پارک","موزه","بازار","کتابخانه"],a:1},
+{t:"Ali is taller than his brother, but his brother is faster.",q:"چه کسی سریع‌تر است؟",o:["علی","برادر علی","هر دو برابر","مشخص نیست"],a:1},
+{t:"You should drink water and rest when you feel tired.",q:"توصیه جمله چیست؟",o:["ورزش کن","آب بنوش و استراحت کن","درس بخوان","زود بخواب"],a:1},
+{t:"The train to Mashhad leaves at nine fifteen from platform three.",q:"قطار ساعت چند حرکت می‌کند؟",o:["نه","نه و ربع","سه","ده و ربع"],a:1},
+{t:"My favourite subject is English because I love stories and songs.",q:"چرا انگلیسی درس مورد علاقه اوست؟",o:["آسان است","داستان و آهنگ دوست دارد","معلمش مهربان است","امتحان ندارد"],a:1},
+{t:"It is raining now, so the students are playing in the hall.",q:"دانش‌آموزان کجا بازی می‌کنند؟",o:["حیاط","سالن","کلاس","پارک"],a:1},
+{t:"We are going to travel to Shiraz next month by plane.",q:"آن‌ها چطور به شیراز می‌روند؟",o:["قطار","اتوبوس","هواپیما","ماشین"],a:2},
+{t:"The doctor said exercise and healthy food keep you strong.",q:"پزشک چه گفت؟",o:["فقط استراحت کن","ورزش و غذای سالم قوی‌ات می‌کند","دارو بخور","کم آب بنوش"],a:1},
+{t:"Reza bought a blue notebook and a black pen from the market.",q:"رضا چه خرید؟",o:["دفتر آبی و خودکار مشکی","کتاب و مداد","کیف آبی","دفتر مشکی"],a:0},
+{t:"English class starts at eight and finishes at nine thirty.",q:"کلاس انگلیسی کی تمام می‌شود؟",o:["هشت","نه","نه و نیم","ده"],a:2}
 ];
 const SPEAK=[
-{en:"Hello! My name is a student of LingoLand.",fa:"سلام! من دانش‌آموز LingoLand هستم."},
-{en:"I can speak English very well.",fa:"من می‌توانم خیلی خوب انگلیسی صحبت کنم."},
-{en:"Learning English is fun and easy.",fa:"یادگیری انگلیسی سرگرم‌کننده و آسان است."},
-{en:"I read English books every night.",fa:"من هر شب کتاب انگلیسی می‌خوانم."},
-{en:"Practice makes perfect!",fa:"تمرین، آدم را کامل می‌کند!"}
+["Hello! Nice to meet you.","سلام! از آشنایی با تو خوشحالم."],
+["I am a student at this school.","من دانش‌آموز این مدرسه هستم."],
+["English is my favourite subject.","انگلیسی درس مورد علاقه من است."],
+["Can you help me, please?","می‌توانی لطفاً کمکم کنی؟"],
+["I usually study in the evening.","معمولاً عصرها درس می‌خوانم."],
+["We visited a museum last week.","هفته گذشته از یک موزه بازدید کردیم."],
+["I can speak English a little.","می‌توانم کمی انگلیسی صحبت کنم."],
+["You should practice every day.","باید هر روز تمرین کنی."],
+["Where is the library, please?","ببخشید، کتابخانه کجاست؟"],
+["I am going to travel next month.","ماه آینده قصد سفر دارم."],
+["This story is very interesting.","این داستان خیلی جالب است."],
+["Thank you very much for your help.","از کمکت خیلی ممنونم."]
 ];
 const DIALOGS=[
-{q:"A: How are you today? &nbsp; B: ______",opts:["I am fine, thanks!","I am a student.","It is a book.","Yes, I do."],a:0,why:"جواب احوال‌پرسی: I am fine, thanks!"},
-{q:"A: Where do you live? &nbsp; B: ______",opts:["I live in Tehran.","I am twelve.","I like pizza.","At seven o'clock."],a:0,why:"سؤال درباره محل زندگی است."},
-{q:"A: Can you help me, please? &nbsp; B: ______",opts:["No, I am not.","Of course!","It is red.","Yesterday."],a:1,why:"Of course یعنی حتماً!"}
+{title:"در مدرسه",lines:[["A","Excuse me, where is the library?"],["B","It is on the second floor, next to the lab."],["A","Thank you very much."],["B","You're welcome."]]},
+{title:"معرفی خود",lines:[["A","Hi! What is your name?"],["B","I am Sara. I am in grade eight."],["A","Nice to meet you, Sara."],["B","Nice to meet you too."]]},
+{title:"خرید بلیت",lines:[["A","A ticket to Tehran, please."],["B","The train leaves at nine fifteen."],["A","How much is it?"],["B","Two hundred thousand tomans."]]},
+{title:"برنامه آخر هفته",lines:[["A","What are you going to do on Friday?"],["B","I am going to visit my grandparents."],["A","That sounds nice!"],["B","Yes, we always have lunch together."]]}
 ];
-const TEST=[
-{q:"معنی «library» چیست؟",opts:["کتابخانه","مدرسه","بیمارستان","بازار"],a:0},
-{q:"She ___ to school every day.",opts:["go","goes","going","gone"],a:1},
-{q:"گذشته فعل see چیست؟",opts:["seed","saw","sees","seen to"],a:1},
-{q:"کدام جمله درست است؟",opts:["He is more tall than me.","He is taller than me.","He is tallest than me.","He tall than me."],a:1},
-{q:"معنی «healthy» چیست؟",opts:["بیمار","سالم","خسته","گرسنه"],a:1},
-{q:"You ___ wear a seat belt in the car.",opts:["must","musts","must to","musting"],a:0},
-{q:"جواب درست: How old are you?",opts:["I am fine.","I am fourteen.","I live here.","I am a book."],a:1},
-{q:"معنی «tomorrow» چیست؟",opts:["دیروز","امروز","فردا","امشب"],a:2},
-{q:"They ___ football yesterday.",opts:["play","plays","played","playing"],a:2},
-{q:"کدام کلمه با بقیه فرق دارد؟",opts:["apple","banana","orange","table"],a:3}
+const STORY={
+start:{fa:"صبح یک روز بارانی، گوشی‌ات یک پیام عجیب دریافت می‌کند: «{name}، سیگنال LingoLand گم شده است. فقط تو می‌توانی آن را پیدا کنی.» سه مسیر پیش رویت است.",en:"{name}, the LingoLand signal is lost. Only you can find it.",choices:[["به کتابخانه مدرسه بروم","library"],["به ایستگاه قطار بروم","station"],["اول با دوستم تماس بگیرم","friend"]]},
+library:{fa:"در کتابخانه، خانم کتابدار می‌گوید آخرین سیگنال از یک کتاب قدیمی آمده. روی میز سه کتاب است.",en:"The last signal came from an old book on this table.",choices:[["کتاب نقشه‌ها را باز کنم","mapbook"],["کتاب داستان‌ها را باز کنم","storybook"],["از کتابدار راهنمایی بخواهم","librarian"]]},
+station:{fa:"در ایستگاه، تابلوی قطارها خاموش و روشن می‌شود. یک مأمور ایستگاه به تو نگاه می‌کند.",en:"The train to the Signal Tower leaves in ten minutes.",choices:[["بلیت بخرم و سوار شوم","train"],["از مأمور درباره سیگنال بپرسم","officer"],["تابلو را دقیق بررسی کنم","board"]]},
+friend:{fa:"دوستت سارا می‌گوید: «من دیشب یک نور آبی بالای برج مدرسه دیدم!»",en:"I saw a blue light above the school tower last night!",choices:[["با سارا به برج مدرسه برویم","tower"],["اول در اینترنت جست‌وجو کنیم","search"],["به کتابخانه برویم","library"]]},
+mapbook:{fa:"داخل کتاب نقشه‌ها، یک نقشه از شهر با یک نقطه نورانی پیدا می‌کنی: برج سیگنال.",en:"The Signal Tower is behind the old museum.",quiz:{q:"معنی «museum» چیست؟",o:["موزه","بازار","ایستگاه","پل"],a:0},next:"museum"},
+storybook:{fa:"داستان کتاب درباره دختری است که با کلمات انگلیسی درها را باز می‌کرد. یک جمله ناتمام می‌بینی.",en:"She ___ the door with a magic word yesterday.",quiz:{q:"جای خالی را کامل کن:",o:["open","opens","opened","opening"],a:2},next:"door"},
+librarian:{fa:"کتابدار لبخند می‌زند: «اگر سه سؤال را درست جواب بدهی، کلید برج را می‌دهم.»",en:"Answer my question and take the tower key.",quiz:{q:"She ___ English every day.",o:["study","studies","studying","studied"],a:1},next:"tower"},
+train:{fa:"قطار حرکت می‌کند. کنار پنجره، پیرمردی می‌گوید سیگنال وقتی گم شد که مردم تمرین‌کردن را کنار گذاشتند.",en:"People stopped practicing, so the signal became weak.",choices:[["از او راه حل بپرسم","oldman"],["از پنجره شهر را نگاه کنم","window"]]},
+officer:{fa:"مأمور می‌گوید قطار بعدی ده دقیقه دیگر می‌رود و برج سیگنال پشت موزه قدیمی است.",en:"The Signal Tower is behind the old museum.",choices:[["سوار قطار شوم","train"],["پیاده به سمت موزه بروم","museum"]]},
+board:{fa:"روی تابلو با حروف انگلیسی نوشته شده: PRACTICE EVERY DAY. ناگهان تابلو روشن می‌شود.",en:"PRACTICE EVERY DAY",quiz:{q:"معنی این جمله چیست؟",o:["هر روز تمرین کن","هر روز بخواب","زود بیدار شو","بازی کن"],a:0},next:"train"},
+tower:{fa:"در برج مدرسه، یک دستگاه قدیمی با صفحه خاموش پیدا می‌کنی. روی آن نوشته: برای روشن‌شدن، جمله درست را انتخاب کن.",en:"Choose the correct sentence to start the machine.",quiz:{q:"کدام جمله درست است؟",o:["I am student.","I am a student.","I is a student.","I are student."],a:1},next:"machine"},
+search:{fa:"در اینترنت می‌خوانی: «سیگنال LingoLand با تمرین روزانه قوی می‌شود.» یک ویدیو هم هست.",en:"The signal becomes strong with daily practice.",choices:[["ویدیو را ببینم","video"],["به برج مدرسه برویم","tower"]]},
+museum:{fa:"پشت موزه، برج سیگنال را می‌بینی. در برج قفل است و روی در یک معمای لغت نوشته شده.",en:"I am a place where you read and borrow books. What am I?",quiz:{q:"پاسخ معما چیست؟",o:["market","library","station","hotel"],a:1},next:"tower"},
+door:{fa:"درِ مخفی کتابخانه باز می‌شود و راه‌پله‌ای به سمت برج می‌بینی.",en:"A secret door opens behind the bookshelf.",choices:[["از راه‌پله بالا بروم","tower"],["سارا را صدا کنم","friend2"]]},
+oldman:{fa:"پیرمرد می‌گوید: «هر لغتی که یاد بگیری، سیگنال قوی‌تر می‌شود.» قطار به ایستگاه برج می‌رسد.",en:"Every word you learn makes the signal stronger.",choices:[["به سمت برج بروم","museum"]]},
+window:{fa:"از پنجره، نور آبی برج را می‌بینی که کم‌کم ضعیف می‌شود. باید عجله کنی!",en:"Hurry! The blue light is getting weaker.",choices:[["در ایستگاه بعدی پیاده شوم","museum"]]},
+video:{fa:"ویدیو نشان می‌دهد دستگاه برج با پاسخ درست سؤال‌ها روشن می‌شود.",en:"Answer the questions and the machine will start.",choices:[["به برج برویم","tower"]]},
+friend2:{fa:"سارا می‌آید و با هم از راه‌پله بالا می‌روید. کار تیمی همیشه بهتر است!",en:"Teamwork makes everything easier.",choices:[["با هم وارد برج شویم","tower"]]},
+machine:{fa:"دستگاه روشن می‌شود اما سیگنال هنوز ضعیف است. صفحه نمایش می‌گوید: «یک مأموریت دیگر مانده.»",en:"One more mission: choose the best advice for learners.",quiz:{q:"بهترین توصیه برای یادگیری زبان چیست؟",o:["You should practice every day.","You should never practice.","You must sleep in class.","You can forget new words."],a:0},next:"final"},
+final:{fa:"سیگنال برگشت! نور آبی روی کل شهر پخش می‌شود و گوشی‌ات پیام می‌دهد: «{name}، تو قهرمان LingoLand هستی. یادت باشد: تمرین روزانه، راز موفقیت است.»",en:"{name}, you are the hero of LingoLand. Daily practice is the secret of success.",end:true}
+};
+const TESTBANK=[
+{q:"معنی «library» چیست؟",o:["کتابخانه","بازار","ایستگاه","موزه"],a:0},
+{q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1},
+{q:"معنی «usually» چیست؟",o:["هرگز","همیشه","معمولاً","گاهی"],a:2},
+{q:"Yesterday we ___ a museum.",o:["visit","visits","visited","visiting"],a:2},
+{q:"Ali is ___ than Reza.",o:["tall","taller","tallest","more tall"],a:1},
+{q:"معنی «ticket» چیست؟",o:["نقشه","بلیت","پل","خیابان"],a:1},
+{q:"You ___ be careful on the street.",o:["must","musts","must to","musting"],a:0},
+{q:"Look! It ___ now.",o:["rain","rains","is raining","rained"],a:2},
+{q:"معنی «healthy» چیست؟",o:["خسته","قوی","سالم","مشغول"],a:2},
+{q:"We ___ travel next month. (برنامه داریم)",o:["are going to","goes to","will to","going"],a:0},
+{q:"معنی «question» چیست؟",o:["پاسخ","سؤال","درس","امتحان"],a:1},
+{q:"He ___ TV every night.",o:["watch","watches","watching","watched yesterday"],a:1},
+{q:"معنی «brave» چیست؟",o:["مهربان","باهوش","شجاع","دوستانه"],a:2},
+{q:"This is the ___ city in Iran.",o:["big","bigger","biggest","more big"],a:2},
+{q:"معنی «practice» چیست؟",o:["تمرین کردن","سفر کردن","خریدن","خوابیدن"],a:0},
+{q:"I ___ English now.",o:["study","am studying","studies","studied yesterday"],a:1},
+{q:"معنی «journey» چیست؟",o:["ایستگاه","سفر","هتل","بازار"],a:1},
+{q:"She ___ play the piano.",o:["can","cans","can to","canning"],a:0},
+{q:"معنی «important» چیست؟",o:["جالب","دشوار","مهم","آسان"],a:2},
+{q:"They ___ football yesterday.",o:["play","plays","played","playing"],a:2},
+{q:"معنی «dictionary» چیست؟",o:["دفتر","فرهنگ لغت","کتاب داستان","نقشه"],a:1},
+{q:"You look tired. You ___ rest.",o:["should","shoulds","should to","shoulding"],a:0},
+{q:"معنی «weather» چیست؟",o:["باران","کوه","آب‌وهوا","جنگل"],a:2},
+{q:"My bag is ___ than yours.",o:["heavy","heavier","heaviest","more heavy"],a:1},
+{q:"معنی «message» چیست؟",o:["پیام","ویدیو","صفحه نمایش","دوربین"],a:0},
+{q:"We ___ our grandparents on Fridays.",o:["visit","visits","visiting now","visited tomorrow"],a:0},
+{q:"معنی «careful» چیست؟",o:["مراقب","خوشحال","آماده","مفتخر"],a:0},
+{q:"The phone is ringing. I ___ answer it.",o:["will","wills","will to","willing"],a:0},
+{q:"معنی «forest» چیست؟",o:["رودخانه","جنگل","کوه","دریا"],a:1},
+{q:"She is the ___ student in class.",o:["clever","cleverer","cleverest","more clever"],a:2}
 ];
 const MISSIONS=[
-{id:"pretest",icon:"📝",title:"آزمون ورودی رو بده",pts:20},
-{id:"vocab",icon:"📚",title:"بازی تطبیق لغت رو کامل کن",pts:30},
-{id:"flash",icon:"🃏",title:"۱۰ فلش‌کارت رو بلد باش",pts:30},
-{id:"grammar",icon:"✍️",title:"هر ۴ تست گرامر رو درست بزن",pts:40},
-{id:"listen",icon:"🎧",title:"۴ جمله شنیداری رو درست جواب بده",pts:30},
-{id:"speak",icon:"🗣️",title:"۳ جمله رو با صدای بلند بگو",pts:30},
-{id:"story",icon:"📖",title:"داستان گنج جزیره رو تا آخر برو",pts:50},
-{id:"posttest",icon:"🎓",title:"آزمون پایانی رو بده",pts:20}
+{id:"pre",t:"آزمون ورودی را کامل کن",d:"سطح شروع خودت را مشخص کن",pts:30},
+{id:"words10",t:"۱۰ لغت را یاد بگیر",d:"در بخش واژگان علامت «یاد گرفتم» بزن",pts:30},
+{id:"grammar3",t:"۳ درس گرامر را کامل کن",d:"تست هر درس را درست بزن",pts:40},
+{id:"listen5",t:"۵ تمرین شنیداری",d:"به سؤال‌های شنیداری پاسخ بده",pts:30},
+{id:"speak5",t:"۵ جمله مکالمه تمرین کن",d:"با میکروفون یا خودارزیابی",pts:30},
+{id:"story",t:"داستان تعاملی را تمام کن",d:"سیگنال گمشده را پیدا کن",pts:50},
+{id:"game3",t:"در ۳ بازی برنده شو",d:"بازی‌های آموزشی",pts:40},
+{id:"mistake",t:"۵ اشتباه را اصلاح کن",d:"در باشگاه اشتباه‌ها",pts:30},
+{id:"post",t:"آزمون پایانی را کامل کن",d:"پیشرفت خودت را ببین",pts:30}
 ];
 const BADGES=[
-{id:"starter",icon:"🌱",title:"تازه‌وارد جزیره"},
-{id:"wordhunter",icon:"🔤",title:"شکارچی لغت"},
-{id:"grammarhero",icon:"🦸",title:"قهرمان گرامر"},
-{id:"goodlistener",icon:"👂",title:"گوش طلایی"},
-{id:"storyteller",icon:"🏴‍☠️",title:"داستان‌نویس"},
-{id:"champion",icon:"👑",title:"پادشاه LingoLand"}
+{id:"start",ic:"◆",t:"شروع قدرتمند",d:"آزمون ورودی کامل شد"},
+{id:"words",ic:"▲",t:"واژه‌دان",d:"۱۰ لغت یاد گرفته شد"},
+{id:"grammar",ic:"⬣",t:"استاد گرامر",d:"۳ درس گرامر کامل شد"},
+{id:"ear",ic:"●",t:"گوش تیز",d:"۵ تمرین شنیداری"},
+{id:"voice",ic:"★",t:"صدای مطمئن",d:"۵ جمله مکالمه"},
+{id:"hero",ic:"♛",t:"قهرمان داستان",d:"داستان تعاملی تمام شد"},
+{id:"gamer",ic:"✦",t:"بازیکن حرفه‌ای",d:"۳ برد در بازی‌ها"},
+{id:"fixer",ic:"⬢",t:"اصلاح‌گر",d:"۵ اشتباه اصلاح شد"},
+{id:"finish",ic:"♜",t:"پایان درخشان",d:"آزمون پایانی کامل شد"}
 ];
-const STATIONS=[
-{id:"vocab",icon:"📚",label:"جنگل لغت‌ها",color:"#dcfce7"},
-{id:"grammar",icon:"🏰",label:"قلعه گرامر",color:"#fae8ff"},
-{id:"listen",icon:"🎧",label:"غار شنیداری",color:"#ffedd5"},
-{id:"story",icon:"🗺️",label:"داستان گنج",color:"#fef9c3"},
-{id:"mistakes",icon:"🧠",label:"باشگاه اشتباه‌ها",color:"#ffe4e6"},
-{id:"missions",icon:"🏆",label:"مأموریت‌ها",color:"#e0e7ff"}
-];
-
-/* ================= STATE ================= */
-let S=JSON.parse(localStorage.getItem("lingoland")||"null")||{points:0,done:{},badges:{},mistakes:[],flashKnown:0,grammarRight:{},listenRight:0,speakDone:0,pre:null,post:null,hero:""};
-function save(){localStorage.setItem("lingoland",JSON.stringify(S));renderHUD()}
-function faNum(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
-function confetti(){const em=["🎉","⭐","🎊","🌟","💎","🏆"];for(let i=0;i<36;i++){const s=document.createElement("span");s.className="confetti";s.textContent=em[i%em.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=(Math.random()*.7)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
-function addPoints(n,why){S.points+=n;save();if(why)toast("⭐ +"+faNum(n)+" امتیاز! "+why)}
-function completeMission(id){
-  if(S.done[id])return;
-  const m=MISSIONS.find(x=>x.id===id);S.done[id]=true;S.points+=m.pts;save();
-  toast("🏆 مأموریت کامل شد: "+m.title+" (+"+faNum(m.pts)+"⭐)");confetti();renderMissions();renderMap();
-  if(id==="vocab"||id==="flash")earnBadge("wordhunter");
-  if(id==="grammar")earnBadge("grammarhero");
-  if(id==="listen")earnBadge("goodlistener");
-  if(id==="story")earnBadge("storyteller");
-  if(Object.keys(S.done).length>=6)earnBadge("champion");
-}
-function earnBadge(id){if(S.badges[id])return;S.badges[id]=true;save();const b=BADGES.find(x=>x.id===id);setTimeout(()=>toast("🏅 نشان جدید گرفتی: "+b.icon+" "+b.title),600);renderBadges()}
-function addMistake(q,correct,why){
-  if(!S.mistakes.find(m=>m.q===q))S.mistakes.push({q,correct,why});
-  save();renderMistakes();
-}
-
-/* ================= SPEECH ================= */
-function speak(text,slow){
-  try{
-    const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=slow?0.55:0.85;
-    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));
-    if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);
-  }catch(e){toast("🔇 مرورگرت پخش صدا رو پشتیبانی نمی‌کنه")}
-}
-if("speechSynthesis" in window)speechSynthesis.getVoices();
-
-/* ================= NAV / MAP ================= */
-function showPanel(id){
-  document.querySelectorAll("section.panel").forEach(p=>p.classList.remove("active"));
-  const el=document.getElementById("panel-"+id);if(el){el.classList.add("active");el.scrollIntoView({behavior:"smooth",block:"start"})}
-  document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-  if(id==="mistakes")renderMistakes();
-  if(id==="missions")renderMissions();
-}
-function renderMap(){
-  document.getElementById("mapNodes").innerHTML=STATIONS.map(st=>{
-    const done=(st.id==="vocab"&&S.done.vocab)||(st.id==="grammar"&&S.done.grammar)||(st.id==="listen"&&S.done.listen)||(st.id==="story"&&S.done.story);
-    return `<button class="node ${done?"done":""}" onclick="showPanel('${st.id}')"><div class="bubble" style="background:${st.color}">${st.icon}</div><span>${st.label}</span></button>`;
-  }).join("");
-}
-function renderHUD(){
-  document.getElementById("hudPoints").textContent=faNum(S.points);
-  document.getElementById("hudBadges").textContent=faNum(Object.keys(S.badges).length);
-  const md=Object.keys(S.done).length;
-  document.getElementById("hudMissions").textContent=faNum(md)+"/"+faNum(MISSIONS.length);
-  const pct=Math.round(md/MISSIONS.length*100);
-  document.getElementById("progressBar").style.width=pct+"%";
-  document.getElementById("progressPct").textContent=faNum(pct)+"٪";
-  document.getElementById("progressMsg").textContent=
-    pct===0?"هنوز سفرت شروع نشده؛ اولین مأموریت رو انتخاب کن! 🌴":
-    pct<50?"آفرین! داری جزیره رو فتح می‌کنی، ادامه بده! 🚀":
-    pct<100?"نزدیک قله‌ای قهرمان! فقط چند مأموریت دیگه مونده! 🔥":
-    "تو پادشاه LingoLand شدی! 👑🎉";
-  renderBadges();
-}
-function renderBadges(){
-  document.getElementById("badgeBox").innerHTML=BADGES.map(b=>`<span class="badge ${S.badges[b.id]?"on":""}">${b.icon} ${b.title}</span>`).join("");
-}
-
-/* ================= VOCAB ================= */
-function renderWords(){
-  document.getElementById("wordGrid").innerHTML=WORDS.map((x,i)=>`
-  <div class="word"><div class="emo">${x.emo}</div><div class="w">${x.w}</div><div class="ph">${x.ph}</div>
-  <div class="fa">${x.fa}</div><div class="ex">${x.ex}</div>
-  <button class="speak" onclick="speak('${x.w}. ${x.ex.replace(/'/g,"")}')" aria-label="تلفظ">🔊</button></div>`).join("");
-}
-function vocabTab(btn,which){
-  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
-  ["words","flash","match"].forEach(k=>document.getElementById("vocab-"+k).style.display=k===which?"block":"none");
-  if(which==="match"&&!matchStarted)startMatch();
-}
-let flashIdx=0;
-function renderFlash(){
-  const x=WORDS[flashIdx];
-  document.getElementById("flashCard").classList.remove("flipped");
-  document.getElementById("flashEmo").textContent=x.emo;
-  document.getElementById("flashWord").textContent=x.w;
-  document.getElementById("flashFa").textContent=x.fa;
-  document.getElementById("flashEx").textContent=x.ex;
-  document.getElementById("flashCount").textContent="کارت "+faNum(flashIdx+1)+" از "+faNum(WORDS.length)+" | بلد بودی: "+faNum(Math.min(S.flashKnown,10))+"/۱۰";
-}
-function flashMove(d){flashIdx=(flashIdx+d+WORDS.length)%WORDS.length;renderFlash()}
-function flashJudge(known){
-  const x=WORDS[flashIdx];
-  if(known){S.flashKnown++;addPoints(2);if(S.flashKnown>=10)completeMission("flash")}
-  else addMistake("معنی لغت «"+x.w+"» چیست؟",x.fa,"لغت "+x.w+" یعنی "+x.fa+" — مثال: "+x.ex);
-  save();flashMove(1);
-}
-/* matching game */
-let matchStarted=false,matchSel=null,matchPairs=0,matchTimer=null,matchSec=0;
-function startMatch(){
-  matchStarted=true;matchSel=null;matchPairs=0;matchSec=0;
-  document.getElementById("matchScore").textContent="۰";
-  clearInterval(matchTimer);
-  matchTimer=setInterval(()=>{matchSec++;document.getElementById("matchTime").textContent=faNum(matchSec)},1000);
-  const pick=[...WORDS].sort(()=>Math.random()-.5).slice(0,8);
-  const left=pick.map(x=>({t:x.w,k:x.w,side:"en"})).sort(()=>Math.random()-.5);
-  const right=pick.map(x=>({t:x.fa,k:x.w,side:"fa"})).sort(()=>Math.random()-.5);
-  let html="";
-  for(let i=0;i<8;i++){
-    html+=`<button class="mcard en" data-k="${left[i].k}" data-side="en" onclick="matchClick(this)">${left[i].t}</button>`;
-    html+=`<button class="mcard" data-k="${right[i].k}" data-side="fa" onclick="matchClick(this)">${right[i].t}</button>`;
-  }
-  document.getElementById("matchGrid").innerHTML=html;
-}
-function matchClick(el){
-  if(el.classList.contains("ok"))return;
-  if(!matchSel){matchSel=el;el.classList.add("sel");speak(el.dataset.k);return}
-  if(matchSel===el){el.classList.remove("sel");matchSel=null;return}
-  if(matchSel.dataset.side===el.dataset.side){matchSel.classList.remove("sel");matchSel=el;el.classList.add("sel");return}
-  if(matchSel.dataset.k===el.dataset.k){
-    matchSel.classList.remove("sel");matchSel.classList.add("ok");el.classList.add("ok");
-    matchSel=null;matchPairs++;addPoints(5);
-    document.getElementById("matchScore").textContent=faNum(matchPairs);
-    if(matchPairs===8){clearInterval(matchTimer);toast("🎉 آفرین! همه جفت‌ها رو در "+faNum(matchSec)+" ثانیه پیدا کردی!");confetti();completeMission("vocab")}
-  }else{
-    const a=matchSel;a.classList.add("bad");el.classList.add("bad");
-    const word=WORDS.find(x=>x.w===a.dataset.k)||WORDS.find(x=>x.w===el.dataset.k);
-    if(word)addMistake("معنی لغت «"+word.w+"» چیست؟",word.fa,"لغت "+word.w+" یعنی "+word.fa);
-    setTimeout(()=>{a.classList.remove("bad","sel");el.classList.remove("bad")},450);
-    matchSel=null;
-  }
-}
-
-/* ================= GRAMMAR ================= */
-function renderGrammar(){
-  document.getElementById("grammarBox").innerHTML=GRAMMAR.map((g,gi)=>`
-  <div class="lesson"><h3>${g.icon} ${g.title}</h3><p>${g.body}</p>
-  <div class="formula">${g.formula}</div>
-  <table>${g.rows.map(r=>`<tr><td class="en" style="text-align:left">${r[0]} <button class="speak" style="width:30px;height:30px;font-size:14px" onclick="speak('${r[0].replace(/'/g,"")}')">🔊</button></td><td>${r[1]}</td></tr>`).join("")}</table>
-  <div class="qbox" style="margin:0"><div class="q">🎯 تست فوری: ${g.quiz.q}</div>
-  ${g.quiz.opts.map((o,oi)=>`<button class="opt en" style="text-align:left" onclick="answerQuiz(this,${oi},${g.quiz.a},'grammar',${gi})">${o}</button>`).join("")}
-  <div class="explain" id="gexp-${gi}">💡 ${g.quiz.why}</div></div></div>`).join("");
-}
-function answerQuiz(btn,chosen,correct,kind,idx){
-  const box=btn.parentElement;
-  box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
-  const opts=box.querySelectorAll(".opt");
-  opts[correct].classList.add("right");
-  let qText,correctText,why;
-  if(kind==="grammar"){const g=GRAMMAR[idx];qText=g.title+": "+g.quiz.q;correctText=g.quiz.opts[correct];why=g.quiz.why;
-    document.getElementById("gexp-"+idx).style.display="block";}
-  else{const d=DIALOGS[idx];qText="مکالمه: "+d.q.replace(/&nbsp;/g," ");correctText=d.opts[correct];why=d.why;}
-  if(chosen===correct){
-    addPoints(10,"جواب درست! 🎯");
-    if(kind==="grammar"){S.grammarRight[idx]=true;save();
-      if(Object.keys(S.grammarRight).length>=GRAMMAR.length)completeMission("grammar");}
-  }else{
-    btn.classList.add("wrong");addMistake(qText,correctText,why);
-    toast("🙈 اشتباه شد؛ رفت توی باشگاه اشتباه‌ها تا دوباره تمرینش کنی");
-  }
-}
-
-/* ================= LISTEN / SPEAK / DIALOG ================= */
-let listenIdx=0,speakIdx=0;
-function renderListen(){
-  const L=LISTEN[listenIdx];
-  document.getElementById("listenNum").textContent="("+faNum(listenIdx+1)+" از "+faNum(LISTEN.length)+")";
-  document.getElementById("listenExplain").style.display="none";
-  document.getElementById("listenOpts").innerHTML=L.opts.map((o,i)=>`<button class="opt" onclick="answerListen(this,${i})">${o}</button>`).join("");
-}
-function playListen(slow){speak(LISTEN[listenIdx].en,slow)}
-function answerListen(btn,chosen){
-  const L=LISTEN[listenIdx],box=document.getElementById("listenOpts");
-  box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
-  box.querySelectorAll(".opt")[L.a].classList.add("right");
-  const ex=document.getElementById("listenExplain");
-  ex.innerHTML="🎧 جمله این بود: <b class='en'>"+L.en+"</b><br>معنی: "+L.fa;ex.style.display="block";
-  if(chosen===L.a){addPoints(10,"گوشت طلاییه! 👂");S.listenRight++;save();
-    if(S.listenRight>=4)completeMission("listen");}
-  else{btn.classList.add("wrong");addMistake("شنیداری: معنی جمله «"+L.en+"» چیست؟",L.fa,L.en+" یعنی: "+L.fa)}
-}
-function nextListen(){listenIdx=(listenIdx+1)%LISTEN.length;renderListen()}
-function renderSpeak(){
-  document.getElementById("speakSentence").textContent=SPEAK[speakIdx].en;
-  document.getElementById("speakFa").textContent=SPEAK[speakIdx].fa;
-  document.getElementById("micResult").textContent="";
-}
-function nextSpeak(){speakIdx=(speakIdx+1)%SPEAK.length;renderSpeak()}
-function selfScore(ok){
-  if(ok){addPoints(10,"آفرین! 🗣️");S.speakDone++;save();if(S.speakDone>=3)completeMission("speak");nextSpeak()}
-  else toast("💪 اشکالی نداره؛ اول گوش کن، بعد آهسته تکرار کن");
-}
-function startMic(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const res=document.getElementById("micResult");
-  if(!SR){res.textContent="🎤 مرورگرت تشخیص صدا نداره؛ جمله رو با صدای بلند بگو و خودت امتیاز بده 👇";return}
-  const r=new SR();r.lang="en-US";r.interimResults=false;
-  res.textContent="🔴 دارم گوش می‌دم... بگو!";
-  r.onresult=e=>{
-    const said=e.results[0][0].transcript;
-    const target=SPEAK[speakIdx].en.toLowerCase().replace(/[^a-z ]/g,"").split(" ").filter(Boolean);
-    const got=said.toLowerCase().replace(/[^a-z ]/g,"").split(" ").filter(Boolean);
-    const hit=target.filter(w=>got.includes(w)).length;
-    const pct=Math.round(hit/target.length*100);
-    res.innerHTML="شنیدم: <span class='en'>“"+said+"”</span><br>دقت تو: "+faNum(pct)+"٪ "+(pct>=70?"🎉 عالیه!":"💪 دوباره تلاش کن");
-    if(pct>=70){addPoints(15,"تلفظت عالی بود! 🎤");S.speakDone++;save();if(S.speakDone>=3)completeMission("speak")}
-  };
-  r.onerror=()=>{res.textContent="🎤 نشد صدات رو بگیرم؛ اجازه میکروفون رو بده یا خودت امتیاز بده 👇"};
-  try{r.start()}catch(e){res.textContent="🎤 میکروفون شروع نشد؛ خودت امتیاز بده 👇"}
-}
-function renderDialogs(){
-  document.getElementById("dialogBox").innerHTML=DIALOGS.map((d,di)=>`
-  <div class="qbox"><div class="q en" style="text-align:left">${d.q}</div>
-  ${d.opts.map((o,oi)=>`<button class="opt en" style="text-align:left" onclick="answerQuiz(this,${oi},${d.a},'dialog',${di})">${o}</button>`).join("")}
-  <div class="explain" style="display:block">💡 ${d.why}</div></div>`).join("");
-}
-
-/* ================= STORY ================= */
-let heroName="",storyNode="start",storySteps=0;
-const STORY={
-start:{emo:"⛵🌊🏝️",fa:"{name} با یک قایق کوچک به جزیره LingoLand رسید. روی شن‌ها یک نقشه قدیمی پیدا کرد: «گنج در قلب جزیره است!» طوطی لینگو گفت: «برای رسیدن به گنج باید سه کلید پیدا کنی!»",
-en:"{name} arrived at LingoLand by boat and found an old map: “The treasure is in the heart of the island!”",
-choices:[{t:"🌴 وارد جنگل لغت‌ها شو",go:"jungle"},{t:"🏖️ اول کنار ساحل استراحت کن",go:"beach"}]},
-beach:{emo:"🏖️🦀☀️",fa:"{name} کنار ساحل نشست. یک خرچنگ کوچک آمد و گفت: «اگه به سؤالم جواب بدی، یک صدف جادویی بهت می‌دم!» سؤال: معنی «beautiful» چیست؟",
-en:"A little crab asked: “What does ‘beautiful’ mean?”",
-choices:[{t:"🌸 زیبا",go:"jungle",good:true,word:"beautiful = زیبا"},{t:"😴 خسته",go:"beachWrong"}]},
-beachWrong:{emo:"🦀💦",fa:"خرچنگ خندید و آب پاشید! «نه! beautiful یعنی زیبا. حالا برو جنگل، کلید اول اونجاست.»",
-en:"“No! Beautiful means زیبا. Go to the jungle now.”",
-choices:[{t:"🌴 برو جنگل لغت‌ها",go:"jungle"}]},
-jungle:{emo:"🌴🦜🔑",fa:"در جنگل، لینگو روی شاخه نشسته بود: «کلید اول پیش منه! جمله درست رو انتخاب کن: She ___ English every day.»",
-en:"Lingo said: “Choose the correct sentence: She ___ English every day.”",
-choices:[{t:"✅ She speaks English every day.",go:"river",good:true,word:"برای she آخر فعل s میاد"},{t:"❌ She speak English every day.",go:"jungleWrong"}]},
-jungleWrong:{emo:"🦜😄",fa:"لینگو قهقهه زد: «برای he و she آخر فعل s میاد: speaks! کلید رو بگیر و برو کنار رودخانه.»",
-en:"“For she, add s: speaks! Take the key and go to the river.”",
-choices:[{t:"🔑 کلید رو بگیر و ادامه بده",go:"river"}]},
-river:{emo:"🌊🐊🌉",fa:"{name} به رودخانه رسید. یک تمساح مهربان گفت: «من دیروز یک ماهی بزرگ خوردم. گذشته eat چیست؟ جواب درست رو بگو تا از پشتم رد بشی!»",
-en:"The crocodile asked: “What is the past of ‘eat’?”",
-choices:[{t:"🐟 ate",go:"cave",good:true,word:"eat → ate"},{t:"🐟 eated",go:"riverWrong"}]},
-riverWrong:{emo:"🐊😅",fa:"تمساح گفت: «eated نداریم! eat بی‌قاعده‌ست: ate. حالا سوار شو، می‌رسونمت اون طرف.»",
-en:"“Eat is irregular: ate. Hop on, I will take you across.”",
-choices:[{t:"🐊 سوار تمساح شو",go:"cave"}]},
-cave:{emo:"🕳️🦇💎",fa:"{name} وارد غار شد. روی دیوار نوشته بود: «کلید سوم برای کسی است که مهربان است. دوستت مریض است؛ چه می‌گویی؟»",
-en:"On the cave wall: “Your friend is sick. What do you say?”",
-choices:[{t:"💚 You should rest and drink water.",go:"treasure",good:true,word:"should = بهتر است (توصیه)"},{t:"😈 You must run ten kilometers!",go:"caveWrong"}]},
-caveWrong:{emo:"🦇🌀",fa:"خفاش‌ها دور سرت چرخیدن! «برای مریض باید بگی: You should rest. مهربانی کلید گنجه!» در غار باز شد...",
-en:"“Say: You should rest. Kindness is the key!” The cave door opened...",
-choices:[{t:"✨ وارد اتاق گنج شو",go:"treasure"}]},
-treasure:{emo:"💎👑🎉",fa:"هورااا! {name} صندوق گنج رو باز کرد. داخلش طلا نبود؛ یک کتاب جادویی بود که روش نوشته بود: «بزرگ‌ترین گنج، زبان انگلیسیه که یاد گرفتی!» لینگو گفت: «تو حالا قهرمان LingoLand هستی!» 🏆",
-en:"The treasure was a magic book: “The greatest treasure is the English you learned!” You are the hero of LingoLand!",
-choices:[{t:"🔄 دوباره داستان رو بازی کن",go:"restart"}]}
-};
-function startStory(){
-  heroName=document.getElementById("heroName").value.trim()||"قهرمان";
-  S.hero=heroName;save();
-  document.getElementById("storyStart").style.display="none";
-  document.getElementById("storyPlay").style.display="block";
-  storySteps=0;goStory("start");
-  toast("🏴‍☠️ ماجراجویی شروع شد، "+heroName+"!");
-}
-function goStory(node){
-  if(node==="restart"){document.getElementById("storyStart").style.display="block";document.getElementById("storyPlay").style.display="none";return}
-  storyNode=node;storySteps++;
-  const n=STORY[node];
-  document.getElementById("storyEmo").textContent=n.emo;
-  document.getElementById("storyText").innerHTML=n.fa.replaceAll("{name}","<b>"+heroName+"</b>")+
-    `<span class="en">${n.en.replaceAll("{name}",heroName)} <button class="speak" style="width:32px;height:32px;font-size:15px" onclick="speak(\`${n.en.replaceAll("{name}",heroName).replace(/`/g,"")}\`)">🔊</button></span>`;
-  document.getElementById("storyChoices").innerHTML=n.choices.map((c,i)=>
-    `<button class="choice" onclick="chooseStory(${i})">${c.t}</button>`).join("");
-  document.getElementById("storyStep").textContent="مرحله "+faNum(storySteps)+" از ماجراجویی "+heroName;
-  if(node==="treasure"){confetti();completeMission("story")}
-}
-function chooseStory(i){
-  const c=STORY[storyNode].choices[i];
-  if(c.good){addPoints(15,"جواب درست توی داستان! "+(c.word||""))}
-  goStory(c.go);
-}
-
-/* ================= MISTAKES ================= */
-function renderMistakes(){
-  const box=document.getElementById("mistakeBox");
-  if(!S.mistakes.length){box.innerHTML="<div class='center' style='font-size:60px'>🎉</div><p class='center' style='font-weight:800'>هیچ اشتباهی نداری! یا هنوز بازی نکردی یا خیلی خفنی! 😎</p>";return}
-  box.innerHTML=S.mistakes.map((m,i)=>`
-  <div class="qbox"><div class="q">❓ ${m.q}</div>
-  <div class="row"><input type="text" id="mistake-${i}" placeholder="جواب درست رو بنویس..." style="max-width:300px">
-  <button class="btn green" onclick="checkMistake(${i})">بررسی ✅</button>
-  <button class="btn ghost" onclick="document.getElementById('mhint-${i}').style.display='block'">راهنمایی 💡</button></div>
-  <div class="explain" id="mhint-${i}">💡 ${m.why}</div></div>`).join("");
-}
-function checkMistake(i){
-  const val=document.getElementById("mistake-"+i).value.trim().toLowerCase();
-  const correct=S.mistakes[i].correct.trim().toLowerCase();
-  if(val&&correct.includes(val)||val===correct){
-    S.mistakes.splice(i,1);save();addPoints(10,"اشتباهت رو جبران کردی! 💪");confetti();renderMistakes();
-  }else toast("🙈 هنوز درست نیست؛ راهنمایی رو ببین و دوباره تلاش کن");
-}
-
-/* ================= MISSIONS ================= */
-function renderMissions(){
-  document.getElementById("missionBox").innerHTML=MISSIONS.map(m=>`
-  <div class="mission ${S.done[m.id]?"done":""}"><div class="ic">${m.icon}</div>
-  <div><b>${m.title}</b><br><span class="muted">${S.done[m.id]?"✅ کامل شده! آفرین قهرمان":"⏳ هنوز کامل نشده"}</span></div>
-  <div class="pts">+${faNum(m.pts)} ⭐</div></div>`).join("")+
-  `<p class="center" style="font-weight:900;margin-top:14px">⭐ مجموع امتیاز: ${faNum(S.points)} | 🏅 نشان‌ها: ${faNum(Object.keys(S.badges).length)} از ${faNum(BADGES.length)}</p>`+
-  (S.pre!==null||S.post!==null?`<p class="center muted">📝 آزمون ورودی: ${S.pre===null?"—":faNum(S.pre)+" از "+faNum(TEST.length)} &nbsp;|&nbsp; 🎓 آزمون پایانی: ${S.post===null?"—":faNum(S.post)+" از "+faNum(TEST.length)}${S.pre!==null&&S.post!==null?"<br><b>📈 پیشرفت تو: "+faNum(S.post-S.pre)+" نمره "+(S.post>S.pre?"🎉":"")+"</b>":""}</p>`:"");
-}
-function resetAll(){
-  if(!confirm("مطمئنی؟ همه امتیازها و پیشرفتت پاک می‌شه!"))return;
-  localStorage.removeItem("lingoland");location.reload();
-}
-
-/* ================= TESTS ================= */
-function renderTest(kind){
-  const box=document.getElementById(kind+"Box");
-  const doneVal=kind==="pretest"?S.pre:S.post;
-  box.innerHTML=(doneVal!==null?`<p class="center" style="font-weight:900">نمره قبلی تو: ${faNum(doneVal)} از ${faNum(TEST.length)} — می‌تونی دوباره بدی!</p>`:"")+
-  TEST.map((t,i)=>`<div class="qbox"><div class="q">${faNum(i+1)}. ${t.q}</div>
-  ${t.opts.map((o,oi)=>`<label class="opt" style="cursor:pointer"><input type="radio" name="${kind}-${i}" value="${oi}"> ${o}</label>`).join("")}</div>`).join("")+
-  `<div class="center"><button class="btn pink" onclick="submitTest('${kind}')">✅ ثبت جواب‌ها و دیدن نتیجه</button></div>
-  <div id="${kind}Result"></div>`;
-}
-function submitTest(kind){
-  let score=0,answered=0;
-  TEST.forEach((t,i)=>{
-    const sel=document.querySelector(`input[name="${kind}-${i}"]:checked`);
-    if(sel){answered++;if(+sel.value===t.a)score++;
-      else addMistake("آزمون: "+t.q,t.opts[t.a],"جواب درست: "+t.opts[t.a]);}
-  });
-  if(answered<TEST.length){toast("⚠️ اول به همه سؤال‌ها جواب بده ("+faNum(answered)+" از "+faNum(TEST.length)+")");return}
-  if(kind==="pretest"){S.pre=score;save();completeMission("pretest");earnBadge("starter")}
-  else{S.post=score;save();completeMission("posttest")}
-  const emo=score>=9?"👑":score>=7?"🎉":score>=5?"💪":"🌱";
-  const msg=score>=9?"فوق‌العاده‌ای! سطحت عالیه!":score>=7?"آفرین! خیلی خوبی!":score>=5?"خوبه! با تمرین جزیره بهتر هم می‌شی!":"شروع خوبیه! جزیره منتظرته تا قوی بشی!";
-  let extra="";
-  if(kind==="posttest"&&S.pre!==null)extra=`<p>📈 آزمون ورودی: ${faNum(S.pre)} ← آزمون پایانی: ${faNum(S.post)}<br><b>پیشرفت تو: ${faNum(S.post-S.pre)} نمره ${S.post>S.pre?"🎉 آفرین!":""}</b></p>`;
-  document.getElementById(kind+"Result").innerHTML=
-  `<div class="qbox center"><div class="resultbig">${emo}</div><h3>نمره تو: ${faNum(score)} از ${faNum(TEST.length)}</h3><p style="line-height:2">${msg}</p>${extra}
-  <div class="row" style="justify-content:center;margin-top:10px">
-  <button class="btn green" onclick="showPanel('vocab')">📚 برو جنگل لغت‌ها</button>
-  <button class="btn" onclick="showPanel('missions')">🏆 مأموریت‌ها رو ببین</button></div></div>`;
-  confetti();renderMissions();
-}
-
-/* ================= INIT ================= */
-document.getElementById("bottomNav").innerHTML=
-[["vocab","📚","لغت"],["grammar","🏰","گرامر"],["listen","🎧","شنیداری"],["story","🗺️","داستان"],["mistakes","🧠","اشتباه‌ها"],["missions","🏆","مأموریت"]].map(x=>
-`<button data-id="${x[0]}" onclick="showPanel('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join("");
-renderWords();renderFlash();renderGrammar();renderListen();renderSpeak();renderDialogs();
-renderMistakes();renderMissions();renderTest("pretest");renderTest("posttest");
-renderMap();renderHUD();
-if(S.hero)document.getElementById("heroName").value=S.hero;
+let S;
+try{S=JSON.parse(localStorage.getItem("lingoland2"))||null}catch(e){S=null}
+if(!S)S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false};
+function save(){try{localStorage.setItem("lingoland2",JSON.stringify(S))}catch(e){}}
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",2600)}
+function level(){return Math.floor(S.points/100)+1}
+function hud(){$("hudPoints").textContent=S.points;$("hudLevel").textContent=level();$("hudBadges").textContent=S.badges.length;
+const done=MISSIONS.filter(m=>S.missions[m.id]).length,pct=Math.round(done/MISSIONS.length*100);
+$("stProg").textContent=pct+"٪";$("homeBar").style.width=pct+"%";renderProgress()}
+function addPoints(n){S.points+=n;save();hud()}
+function completeMission(id){if(S.missions[id])return;const m=MISSIONS.find(x=>x.id===id);if(!m)return;S.missions[id]=true;S.points+=m.pts;
+const b=BADGES.find(x=>x.id===({pre:"start",words10:"words",grammar3:"grammar",listen5:"ear",speak5:"voice",story:"hero",game3:"gamer",mistake:"fixer",post:"finish"})[id]);
+if(b&&!S.badges.includes(b.id))S.badges.push(b.id);
+save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+m.pts+" امتیاز)")}
+function speak(text,rate){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}
+const VIEWS=[["home","خانه"],["vocab","واژگان"],["grammar","گرامر"],["listen","شنیداری"],["speak","مکالمه"],["story","داستان تعاملی"],["games","بازی‌ها"],["mistakes","باشگاه اشتباه‌ها"],["test","آزمون"],["progress","پیشرفت من"]];
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");
+document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+window.scrollTo({top:0,behavior:"smooth"});
+if(v==="mistakes")renderMistakes();if(v==="progress")renderProgress();if(v==="test")renderTestSummary()}
+$("nav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join("");
+document.querySelector('#nav button[data-v="home"]').classList.add("on");
+const CARDS=[["vocab","واژگان","۷۲ لغت در ۶ موضوع با معنی، فونتیک، جمله مثال و تلفظ صوتی + فلش‌کارت و تست."],
+["grammar","گرامر","۶ درس کلیدی پایه هشتم با قاعده، جدول، مثال صوتی و تست با توضیح."],
+["listen","شنیداری","۱۲ تمرین شنیداری با پخش عادی و آهسته و سؤال درک مطلب."],
+["speak","مکالمه و تلفظ","تمرین تلفظ با میکروفون و سنجش دقت + مکالمه‌های روزمره."],
+["story","داستان تعاملی","تو شخصیت اصلی هستی؛ انتخاب‌هایت مسیر و پایان داستان را می‌سازد."],
+["games","بازی‌های آموزشی","تطبیق، حافظه، حدس لغت، جمله‌سازی و چالش زمان‌دار."],
+["mistakes","باشگاه اشتباه‌ها","تمرین هوشمند بر اساس اشتباه‌های خودت تا وقتی کامل یاد بگیری."],
+["test","آزمون قبل و بعد","سنجش سطح شروع و نمایش پیشرفت واقعی تو."],
+["progress","پیشرفت من","امتیاز، سطح، مأموریت‌ها و نشان‌ها."]];
+$("homeCards").innerHTML=CARDS.map(c=>`<div class="card"><span class="tag">بخش آموزشی</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="row"><button class="btn small" onclick="show('${c[0]}')">ورود به بخش</button></div></div>`).join("");
+/* ---------- Vocabulary ---------- */
+let curCat="همه";
+$("vocabChips").innerHTML=CATS.map(c=>`<button class="chip${c==="همه"?" on":""}" onclick="setCat('${c}',this)">${c}</button>`).join("");
+function setCat(c,el){curCat=c;document.querySelectorAll("#vocabChips .chip").forEach(x=>x.classList.remove("on"));el.classList.add("on");renderWords()}
+function renderWords(){const list=WORDS.filter(w=>curCat==="همه"||w[4]===curCat);
+$("wordGrid").innerHTML=list.map(w=>{const known=S.known.includes(w[0]);
+return `<div class="card"><span class="tag">${w[4]}</span><div class="word en">${w[0]}</div><div class="phon">${w[2]}</div><div class="mean">${w[1]}</div><div class="ex">${w[3]}</div>
+<div class="row"><button class="iconbtn" onclick="speak('${w[0]}')">پخش تلفظ</button><button class="iconbtn" onclick="speak('${w[3].replace(/'/g,"\\'")}')">پخش جمله</button>
+<button class="iconbtn${known?" done":""}" onclick="toggleKnown('${w[0]}')">${known?"یاد گرفتم ✓":"یاد گرفتم"}</button></div></div>`}).join("");
+$("knownCount").textContent=S.known.length+" از ۷۲ لغت یاد گرفته شده"}
+function toggleKnown(w){if(S.known.includes(w))S.known=S.known.filter(x=>x!==w);else{S.known.push(w);addPoints(2)}
+save();renderWords();if(S.known.length>=10)completeMission("words10")}
+let flashList=[],flashIdx=0;
+function startFlash(){flashList=shuffle(WORDS.filter(w=>curCat==="همه"||w[4]===curCat));flashIdx=0;renderFlash()}
+function renderFlash(){const w=flashList[flashIdx];if(!w){$("flashArea").innerHTML="";return}
+$("flashArea").innerHTML=`<div class="flash" id="flashCard" onclick="this.classList.toggle('flip')">
+<div class="flashin"><div class="face"><div class="big en">${w[0]}</div><div class="phon">${w[2]}</div><div class="mut">برای دیدن معنی کلیک کن</div></div>
+<div class="face back"><div class="big">${w[1]}</div><div class="ex" style="text-align:center">${w[3]}</div></div></div></div>
+<div class="row" style="justify-content:center"><button class="iconbtn" onclick="speak('${w[0]}')">پخش تلفظ</button>
+<button class="btn small ghost" onclick="flashIdx=(flashIdx-1+flashList.length)%flashList.length;renderFlash()">قبلی</button>
+<span class="mut">${flashIdx+1} / ${flashList.length}</span>
+<button class="btn small" onclick="flashIdx=(flashIdx+1)%flashList.length;renderFlash()">بعدی</button></div>`}
+function vocabQuiz(){const w=pick(WORDS,1)[0];const opts=shuffle([w,...pick(WORDS.filter(x=>x[0]!==w[0]),3)]);
+$("vocabQuizArea").innerHTML=`<div class="panel" style="margin-top:16px"><h3>معنی «<span class="en">${w[0]}</span>» چیست؟</h3>
+<div class="opts">${opts.map(o=>`<button class="opt" onclick="answerVocab(this,'${o[0]}','${w[0]}','${w[1]}')">${o[1]}</button>`).join("")}</div>
+<div class="feedback" id="vqFb"></div></div>`;speak(w[0])}
+function answerVocab(btn,chosen,correct,mean){const ok=chosen===correct;
+btn.classList.add(ok?"right":"wrong");
+if(ok){$("vqFb").textContent="آفرین! درست بود. +۵ امتیاز";$("vqFb").className="feedback ok";addPoints(5)}
+else{$("vqFb").textContent="نه، معنی درست «"+mean+"» است. این لغت به باشگاه اشتباه‌ها رفت.";$("vqFb").className="feedback no";
+addMistake({q:"معنی «"+correct+"» چیست؟",o:[mean,...pick(WORDS.filter(x=>x[1]!==mean),3).map(x=>x[1])],a:0,src:"واژگان"})}
+setTimeout(vocabQuiz,1800)}
+/* ---------- Mistakes ---------- */
+function addMistake(m){const key=m.q;if(S.mistakes.some(x=>x.q===key))return;
+const opts=shuffle(m.o.map((t,i)=>({t,ok:i===m.a})));
+S.mistakes.push({q:m.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),src:m.src||"تمرین"});save()}
+function renderMistakes(){const a=$("mistakeArea");
+if(!S.mistakes.length){a.innerHTML=`<div class="panel center"><h3>هیچ اشتباهی ثبت نشده</h3><p class="mut">در تست‌ها و بازی‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا دوباره تمرینش کنی.</p></div>`;return}
+a.innerHTML=`<p class="sub">${S.mistakes.length} سؤال برای تمرین مجدد داری.</p>`+S.mistakes.map((m,i)=>
+`<div class="panel" style="margin-bottom:14px"><span class="tag">${esc(m.src)}</span><h3>${esc(m.q)}</h3>
+<div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="answerMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>
+<div class="feedback" id="mf${i}"></div></div>`).join("")}
+function answerMistake(i,j,btn){const m=S.mistakes[i];if(!m)return;const ok=j===m.a;
+btn.classList.add(ok?"right":"wrong");
+if(ok){$("mf"+i).textContent="درست شد! از فهرست اشتباه‌ها حذف می‌شود. +۵ امتیاز";$("mf"+i).className="feedback ok";
+S.mistakes.splice(i,1);S.fixed++;addPoints(5);save();if(S.fixed>=5)completeMission("mistake");setTimeout(renderMistakes,900)}
+else{$("mf"+i).textContent="هنوز نه. یک بار دیگر فکر کن.";$("mf"+i).className="feedback no"}}
+/* ---------- Grammar ---------- */
+$("grammarList").innerHTML=GRAMMAR.map((g,gi)=>`<div class="panel" style="margin-bottom:16px">
+<span class="tag">درس ${gi+1} از ۶</span><h3 style="font-size:20px">${g.title}</h3>
+<p class="mut" style="margin-top:6px">${g.rule}</p>
+<table>${g.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
+${g.ex.map(e=>`<div class="row" style="margin-top:6px"><span class="en" style="flex:1">${e}</span><button class="iconbtn" onclick="speak('${e.replace(/'/g,"\\'")}')">پخش</button></div>`).join("")}
+<div id="gq${gi}"></div>
+<div class="row"><button class="btn small" onclick="grammarQuiz(${gi})">تست این درس</button>
+<span class="mut">${S.grammarDone.includes(gi)?"این درس کامل شده ✓":""}</span></div></div>`).join("");
+function grammarQuiz(gi){const g=GRAMMAR[gi];let idx=0,score=0;
+function step(){if(idx>=g.quiz.length){$("gq"+gi).innerHTML=`<div class="feedback ${score===g.quiz.length?"ok":"no"}">نتیجه: ${score} از ${g.quiz.length}${score===g.quiz.length?" — درس کامل شد! +۱۵ امتیاز":" — اشتباه‌ها به باشگاه اشتباه‌ها رفت."}</div>`;
+if(score===g.quiz.length&&!S.grammarDone.includes(gi)){S.grammarDone.push(gi);addPoints(15);save();
+if(S.grammarDone.length>=3)completeMission("grammar3")}return}
+const q=g.quiz[idx];
+$("gq"+gi).innerHTML=`<div style="margin-top:14px"><b>سؤال ${idx+1} از ${g.quiz.length}:</b> <span class="en">${q.q}</span>
+<div class="opts">${q.o.map((o,j)=>`<button class="opt en" style="text-align:left" onclick="gAns(${j})">${o}</button>`).join("")}</div>
+<div class="feedback" id="gfb${gi}"></div></div>`;
+window.gAns=j=>{const ok=j===q.a;if(ok)score++;else addMistake({q:q.q,o:q.o,a:q.a,src:"گرامر: "+g.title});
+$("gfb"+gi).textContent=(ok?"درست! ":"نه. ")+q.why;$("gfb"+gi).className="feedback "+(ok?"ok":"no");
+idx++;setTimeout(step,1600)}}
+step()}
+/* ---------- Listening ---------- */
+let listenIdx=0;
+function renderListen(){const it=LISTEN[listenIdx];
+$("listenArea").innerHTML=`<div class="panel"><span class="tag">تمرین ${listenIdx+1} از ${LISTEN.length}</span>
+<h3>به جمله گوش کن و پاسخ بده</h3>
+<div class="row"><button class="btn" onclick="speak(LISTEN[${listenIdx}].t)">پخش جمله</button>
+<button class="btn ghost" onclick="speak(LISTEN[${listenIdx}].t,0.62)">پخش آهسته</button></div>
+<p style="margin-top:16px;font-weight:700">${it.q}</p>
+<div class="opts">${it.o.map((o,j)=>`<button class="opt" onclick="answerListen(${j},this)">${o}</button>`).join("")}</div>
+<div class="feedback" id="listenFb"></div>
+<div class="row"><button class="btn small ghost" onclick="listenIdx=(listenIdx-1+LISTEN.length)%LISTEN.length;renderListen()">قبلی</button>
+<button class="btn small" onclick="listenIdx=(listenIdx+1)%LISTEN.length;renderListen()">بعدی</button></div></div>`}
+function answerListen(j,btn){const it=LISTEN[listenIdx];const ok=j===it.a;btn.classList.add(ok?"right":"wrong");
+$("listenFb").innerHTML=(ok?"آفرین! درست شنیدی. +۱۰ امتیاز":"نه، پاسخ درست «"+it.o[it.a]+"» بود.")+`<br><span class="en" style="color:var(--muted)">${it.t}</span>`;
+$("listenFb").className="feedback "+(ok?"ok":"no");
+if(ok&&!S.listenDone.includes(listenIdx)){S.listenDone.push(listenIdx);addPoints(10);save();
+if(S.listenDone.length>=5)completeMission("listen5")}
+if(!ok)addMistake({q:it.q+" ("+it.t+")",o:it.o,a:it.a,src:"شنیداری"})}
+/* ---------- Speaking ---------- */
+let speakIdx=0;
+function renderSpeak(){const p=SPEAK[speakIdx];
+$("speakArea").innerHTML=`<div class="panel"><span class="tag">جمله ${speakIdx+1} از ${SPEAK.length}</span>
+<div class="en" style="font-size:24px;font-weight:800;margin:8px 0">${p[0]}</div>
+<p class="mut">${p[1]}</p>
+<div class="row"><button class="btn" onclick="speak(SPEAK[${speakIdx}][0])">گوش کن</button>
+<button class="btn ghost" onclick="speak(SPEAK[${speakIdx}][0],0.62)">آهسته</button>
+<button class="btn ghost" onclick="recognize()">با میکروفون بگو</button></div>
+<div class="feedback" id="speakFb"></div>
+<div class="row"><span class="mut">میکروفون نداری؟ خودت ارزیابی کن:</span>
+<button class="iconbtn" onclick="speakDone(true)">خوب گفتم</button>
+<button class="iconbtn" onclick="speakDone(false)">باید بیشتر تمرین کنم</button></div>
+<div class="row"><button class="btn small ghost" onclick="speakIdx=(speakIdx-1+SPEAK.length)%SPEAK.length;renderSpeak()">قبلی</button>
+<button class="btn small" onclick="speakIdx=(speakIdx+1)%SPEAK.length;renderSpeak()">بعدی</button></div></div>`}
+function speakDone(good){if(good){$("speakFb").textContent="آفرین! +۱۰ امتیاز";$("speakFb").className="feedback ok";
+if(!S.speakDone.includes(speakIdx)){S.speakDone.push(speakIdx);addPoints(10);save();
+if(S.speakDone.length>=5)completeMission("speak5")}}
+else{$("speakFb").textContent="اشکالی ندارد؛ اول آهسته گوش کن، بعد بلند تکرار کن.";$("speakFb").className="feedback no"}}
+function recognize(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$("speakFb").textContent="مرورگر تو تشخیص صدا ندارد؛ از خودارزیابی استفاده کن.";$("speakFb").className="feedback no";return}
+const r=new SR();r.lang="en-US";r.interimResults=false;
+$("speakFb").textContent="در حال گوش‌دادن... جمله را بگو.";$("speakFb").className="feedback";
+r.onresult=e=>{const said=e.results[0][0].transcript.toLowerCase().replace(/[^a-z ]/g,"").trim();
+const target=SPEAK[speakIdx][0].toLowerCase().replace(/[^a-z ]/g,"").trim();
+const tw=target.split(" "),sw=new Set(said.split(" "));
+const hit=tw.filter(w=>sw.has(w)).length,pct=Math.round(hit/tw.length*100);
+$("speakFb").innerHTML=`شنیدم: <span class="en">“${esc(said)}”</span> — دقت تلفظ: ${pct}٪`;
+$("speakFb").className="feedback "+(pct>=70?"ok":"no");if(pct>=70)speakDone(true)};
+r.onerror=()=>{$("speakFb").textContent="صدا دریافت نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"};
+try{r.start()}catch(e){}}
+$("dialogGrid").innerHTML=DIALOGS.map((d,i)=>`<div class="card"><h3>${d.title}</h3>
+${d.lines.map(l=>`<p class="en" style="text-align:left"><b style="color:var(--teal)">${l[0]}:</b> ${l[1]}</p>`).join("")}
+<div class="row"><button class="iconbtn" onclick="playDialog(${i})">پخش مکالمه</button></div></div>`).join("");
+function playDialog(i){const lines=DIALOGS[i].lines;let k=0;
+function next(){if(k>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[k][1]);
+u.lang="en-US";u.rate=0.92;u.pitch=lines[k][0]==="A"?1.05:0.9;u.onend=()=>{k++;setTimeout(next,250)};
+speechSynthesis.speak(u)}speechSynthesis.cancel();next()}
+/* ---------- Story ---------- */
+let storyName="",storyNode="start",storyScore=0;
+function renderStoryStart(){$("storyArea").innerHTML=`<h3 style="margin-bottom:10px">شروع ماجراجویی</h3>
+<p class="mut" style="margin-bottom:14px">اسمت را وارد کن تا شخصیت اصلی داستان شوی. انتخاب‌هایت مسیر داستان را تغییر می‌دهد و در پایان، بر اساس پاسخ‌هایت امتیاز می‌گیری.</p>
+<input type="text" id="storyNameInput" placeholder="اسمت را بنویس... مثلاً Kasra" maxlength="30">
+<div class="row"><button class="btn" onclick="beginStory()">شروع داستان</button></div>`}
+function beginStory(){storyName=($("storyNameInput").value||"").trim()||"قهرمان";
+storyNode="start";storyScore=0;renderStoryNode()}
+function fillName(t){return t.split("{name}").join(storyName)}
+function renderStoryNode(){const n=STORY[storyNode];if(!n){renderStoryStart();return}
+let h=`<div class="scene">${esc(fillName(n.fa))}<span class="en">${esc(fillName(n.en))}</span></div>
+<div class="row"><button class="iconbtn" onclick="speakStory()">پخش جمله انگلیسی</button>
+<span class="mut">امتیاز داستان: ${storyScore}</span></div>`;
+if(n.end){h+=`<div class="center" style="margin-top:18px"><div class="scorebig grad">${storyScore}</div>
+<p class="mut">امتیاز تو در داستان «سیگنال گمشده»</p>
+<div class="row" style="justify-content:center"><button class="btn" onclick="renderStoryStart()">دوباره بازی کن</button>
+<button class="btn ghost" onclick="show('games')">رفتن به بازی‌ها</button></div></div>`;
+$("storyArea").innerHTML=h;
+if(!S.storyDone){S.storyDone=true;addPoints(20+storyScore);save();completeMission("story")}return}
+if(n.quiz){h+=`<p style="margin-top:16px;font-weight:800">${esc(n.quiz.q)}</p>
+<div class="opts">${n.quiz.o.map((o,j)=>`<button class="opt" onclick="storyQuiz(${j},this)">${esc(o)}</button>`).join("")}</div>
+<div class="feedback" id="storyFb"></div>`}
+if(n.choices)h+=n.choices.map(c=>`<button class="choice" onclick="storyGo('${c[1]}')">${esc(c[0])}</button>`).join("");
+$("storyArea").innerHTML=h}
+function speakStory(){speak(fillName(STORY[storyNode].en))}
+function storyGo(next){storyNode=next;renderStoryNode()}
+function storyQuiz(j,btn){const n=STORY[storyNode];const ok=j===n.quiz.a;btn.classList.add(ok?"right":"wrong");
+if(ok){storyScore+=10;$("storyFb").textContent="درست! +۱۰ امتیاز داستان";$("storyFb").className="feedback ok"}
+else{$("storyFb").textContent="نه، پاسخ درست «"+n.quiz.o[n.quiz.a]+"» بود. سؤال به باشگاه اشتباه‌ها رفت.";
+$("storyFb").className="feedback no";addMistake({q:n.quiz.q,o:n.quiz.o,a:n.quiz.a,src:"داستان تعاملی"})}
+document.querySelectorAll("#storyArea .opt").forEach(b=>b.disabled=true);
+setTimeout(()=>storyGo(n.next),1700)}
+/* ---------- Games ---------- */
+const GAMES=[["match","تطبیق لغت و معنی"],["memory","حافظه"],["scramble","حدس لغت"],["order","جمله‌سازی"],["timed","چالش زمان‌دار"]];
+let curGame="match",gameTimer=null;
+$("gameChips").innerHTML=GAMES.map(g=>`<button class="chip${g[0]==="match"?" on":""}" onclick="setGame('${g[0]}',this)">${g[1]}</button>`).join("");
+function setGame(g,el){curGame=g;document.querySelectorAll("#gameChips .chip").forEach(x=>x.classList.remove("on"));el.classList.add("on");
+clearInterval(gameTimer);({match:gameMatch,memory:gameMemory,scramble:gameScramble,order:gameOrder,timed:gameTimed})[g]()}
+function gameWin(pts){S.gameWins++;addPoints(pts);save();toast("بردی! +"+pts+" امتیاز");
+if(S.gameWins>=3)completeMission("game3")}
+let matchSel=null,matchLeft=0;
+function gameMatch(){const words=pick(WORDS,6);matchSel=null;matchLeft=6;
+const left=shuffle(words),right=shuffle(words);
+$("gameArea").innerHTML=`<div class="panel"><h3>هر لغت را به معنی‌اش وصل کن</h3>
+<p class="mut">اول لغت انگلیسی، بعد معنی فارسی را انتخاب کن. باقی‌مانده: <b id="matchLeft">6</b></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px">
+<div class="opts" style="margin:0">${left.map(w=>`<button class="opt en" style="text-align:left" data-w="${w[0]}" onclick="matchPick(this,'${w[0]}','en')">${w[0]}</button>`).join("")}</div>
+<div class="opts" style="margin:0">${right.map(w=>`<button class="opt" data-w="${w[0]}" onclick="matchPick(this,'${w[0]}','fa')">${w[1]}</button>`).join("")}</div>
+</div><div class="feedback" id="matchFb"></div>
+<div class="row"><button class="btn small ghost" onclick="gameMatch()">بازی جدید</button></div></div>`}
+function matchPick(btn,w,side){if(btn.disabled)return;
+if(!matchSel){matchSel={btn,w,side};btn.style.borderColor="var(--amber)";if(side==="en")speak(w);return}
+if(matchSel.side===side){matchSel.btn.style.borderColor="";matchSel={btn,w,side};btn.style.borderColor="var(--amber)";return}
+if(matchSel.w===w){matchSel.btn.classList.add("right");btn.classList.add("right");
+matchSel.btn.disabled=btn.disabled=true;matchLeft--;$("matchLeft").textContent=matchLeft;
+$("matchFb").textContent="درست!";$("matchFb").className="feedback ok";
+if(matchLeft===0){$("matchFb").textContent="همه را درست وصل کردی!";gameWin(25)}}
+else{btn.classList.add("wrong");$("matchFb").textContent="این دو به هم نمی‌خورند؛ دوباره تلاش کن.";
+$("matchFb").className="feedback no";setTimeout(()=>btn.classList.remove("wrong"),700)}
+matchSel.btn.style.borderColor="";matchSel=null}
+let memOpen=[],memMatched=0,memLock=false;
+function gameMemory(){const words=pick(WORDS,6);memOpen=[];memMatched=0;memLock=false;
+const cards=shuffle(words.flatMap(w=>[{t:w[0],id:w[0],en:true},{t:w[1],id:w[0],en:false}]));
+$("gameArea").innerHTML=`<div class="panel"><h3>بازی حافظه</h3>
+<p class="mut">کارت‌ها را برگردان و هر لغت را با معنی‌اش پیدا کن. جفت‌های پیداشده: <b id="memCount">0</b> از ۶</p>
+<div class="mem">${cards.map((c,i)=>`<button class="mcard" data-id="${c.id}" data-t="${esc(c.t)}" onclick="memFlip(this)">؟</button>`).join("")}</div>
+<div class="feedback center" id="memFb"></div>
+<div class="row" style="justify-content:center"><button class="btn small ghost" onclick="gameMemory()">بازی جدید</button></div></div>`}
+function memFlip(btn){if(memLock||btn.classList.contains("open")||btn.classList.contains("matched"))return;
+btn.textContent=btn.dataset.t;btn.classList.add("open");memOpen.push(btn);
+if(memOpen.length<2)return;memLock=true;
+const[a,b]=memOpen;
+if(a.dataset.id===b.dataset.id){a.classList.add("matched");b.classList.add("matched");
+memMatched++;$("memCount").textContent=memMatched;speak(a.dataset.id);
+if(memMatched===6){$("memFb").textContent="همه جفت‌ها را پیدا کردی!";$("memFb").className="feedback ok center";gameWin(25)}
+memOpen=[];memLock=false}
+else setTimeout(()=>{a.textContent=b.textContent="؟";a.classList.remove("open");b.classList.remove("open");
+memOpen=[];memLock=false},850)}
+let scrWord=null,scrBuilt=[];
+function gameScramble(){scrWord=pick(WORDS.filter(w=>/^[a-z]+$/.test(w[0])&&w[0].length>=4),1)[0];scrBuilt=[];
+const letters=shuffle(scrWord[0].split(""));
+$("gameArea").innerHTML=`<div class="panel"><h3>حدس لغت</h3>
+<p class="mut">معنی لغت: <b style="color:var(--text)">${scrWord[1]}</b> — حروف را به ترتیب درست بچین.</p>
+<div class="answerline" id="scrLine"></div>
+<div class="tiles">${letters.map((l,i)=>`<button class="tile en" id="scrT${i}" onclick="scrPick('${l}',${i})">${l}</button>`).join("")}</div>
+<div class="feedback" id="scrFb"></div>
+<div class="row"><button class="iconbtn" onclick="speak(scrWord[0])">شنیدن تلفظ</button>
+<button class="btn small ghost" onclick="scrBuilt=[];gameScrambleKeep()">از اول</button>
+<button class="btn small ghost" onclick="gameScramble()">لغت جدید</button></div></div>`}
+function gameScrambleKeep(){const w=scrWord;gameScramble();scrWord=w;
+document.querySelector("#gameArea .mut b").textContent=w[1]}
+function scrPick(l,i){scrBuilt.push(l);$("scrT"+i).classList.add("used");
+$("scrLine").innerHTML=scrBuilt.map(x=>`<span class="tile en">${x}</span>`).join("");
+if(scrBuilt.length<scrWord[0].length)return;
+if(scrBuilt.join("")===scrWord[0]){$("scrFb").textContent="درست ساختی: "+scrWord[0];$("scrFb").className="feedback ok";speak(scrWord[0]);gameWin(15)}
+else{$("scrFb").textContent="نه، لغت درست «"+scrWord[0]+"» بود.";$("scrFb").className="feedback no";
+addMistake({q:"معنی «"+scrWord[0]+"» چیست؟",o:[scrWord[1],...pick(WORDS.filter(x=>x[1]!==scrWord[1]),3).map(x=>x[1])],a:0,src:"بازی حدس لغت"})}}
+const SENTENCES=["I usually get up at six","She studies English every day","We visited a museum last Friday","You should practice every day","They are playing football now","I am going to travel next month","English is my favourite subject","The library is next to the lab"];
+let ordBuilt=[],ordTarget="";
+function gameOrder(){ordTarget=pick(SENTENCES,1)[0];ordBuilt=[];
+const tiles=shuffle(ordTarget.split(" "));
+$("gameArea").innerHTML=`<div class="panel"><h3>جمله‌سازی</h3>
+<p class="mut">کلمه‌ها را به ترتیب درست بچین تا جمله ساخته شود.</p>
+<div class="answerline" id="ordLine"></div>
+<div class="tiles">${tiles.map((t,i)=>`<button class="tile en" id="ordT${i}" onclick="ordPick('${t}',${i})">${t}</button>`).join("")}</div>
+<div class="feedback" id="ordFb"></div>
+<div class="row"><button class="btn small ghost" onclick="gameOrder()">جمله جدید</button></div></div>`}
+function ordPick(t,i){ordBuilt.push(t);$("ordT"+i).classList.add("used");
+$("ordLine").innerHTML=ordBuilt.map(x=>`<span class="tile en">${x}</span>`).join("");
+if(ordBuilt.length<ordTarget.split(" ").length)return;
+if(ordBuilt.join(" ")===ordTarget){$("ordFb").textContent="جمله درست ساخته شد!";$("ordFb").className="feedback ok";speak(ordTarget);gameWin(15)}
+else{$("ordFb").textContent="ترتیب درست: "+ordTarget;$("ordFb").className="feedback no"}}
+let timedScore=0,timedLeft=60,timedQ=null;
+function gameTimed(){timedScore=0;timedLeft=60;clearInterval(gameTimer);
+$("gameArea").innerHTML=`<div class="panel"><h3>چالش زمان‌دار</h3>
+<p class="mut">در ۶۰ ثانیه چند لغت را درست معنی می‌کنی؟ زمان: <b id="timedClock">60</b> · امتیاز: <b id="timedScore">0</b></p>
+<div id="timedQ"></div></div>`;
+timedNext();
+gameTimer=setInterval(()=>{timedLeft--;const c=$("timedClock");if(c)c.textContent=timedLeft;
+if(timedLeft<=0){clearInterval(gameTimer);
+$("timedQ").innerHTML=`<div class="center"><div class="scorebig grad">${timedScore}</div>
+<p class="mut">پاسخ درست در چالش زمان‌دار</p>
+<div class="row" style="justify-content:center"><button class="btn" onclick="gameTimed()">دوباره</button></div></div>`;
+if(timedScore>=8)gameWin(25);else if(timedScore>0)addPoints(timedScore*2)}},1000)}
+function timedNext(){timedQ=pick(WORDS,1)[0];
+const opts=shuffle([timedQ,...pick(WORDS.filter(x=>x[0]!==timedQ[0]),3)]);
+$("timedQ").innerHTML=`<h3 style="margin-top:14px">معنی «<span class="en">${timedQ[0]}</span>» چیست؟</h3>
+<div class="opts">${opts.map(o=>`<button class="opt" onclick="timedAns('${o[0]}')">${o[1]}</button>`).join("")}</div>`}
+function timedAns(w){if(timedLeft<=0)return;
+if(w===timedQ[0]){timedScore++;$("timedScore").textContent=timedScore}
+else addMistake({q:"معنی «"+timedQ[0]+"» چیست؟",o:[timedQ[1],...pick(WORDS.filter(x=>x[1]!==timedQ[1]),3).map(x=>x[1])],a:0,src:"چالش زمان‌دار"});
+timedNext()}
+/* ---------- Tests ---------- */
+let testKind=null,testQs=[],testIdx=0,testScore=0;
+function startTest(kind){testKind=kind;testIdx=0;testScore=0;
+testQs=(kind==="pre"?TESTBANK.slice(0,15):TESTBANK.slice(15,30)).map(q=>{
+const opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
+return{q:q.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok)}});
+testStep()}
+function testStep(){const a=$("testArea");
+if(testIdx>=testQs.length){const pct=Math.round(testScore/testQs.length*100);
+S[testKind]=testScore;save();
+a.innerHTML=`<div class="panel center"><h3>${testKind==="pre"?"نتیجه آزمون ورودی":"نتیجه آزمون پایانی"}</h3>
+<div class="scorebig grad">${testScore} / ${testQs.length}</div>
+<p class="mut">${pct}٪ پاسخ درست${testKind==="pre"?" — حالا در بخش‌های آموزشی تمرین کن و بعد آزمون پایانی را بده.":""}</p></div>`;
+completeMission(testKind==="pre"?"pre":"post");renderTestSummary();return}
+const q=testQs[testIdx];
+a.innerHTML=`<div class="panel"><span class="tag">${testKind==="pre"?"آزمون ورودی":"آزمون پایانی"} · سؤال ${testIdx+1} از ${testQs.length}</span>
+<div class="bar" style="margin-bottom:14px"><i style="width:${testIdx/testQs.length*100}%"></i></div>
+<h3>${esc(q.q)}</h3>
+<div class="opts">${q.o.map((o,j)=>`<button class="opt" onclick="testAns(${j},this)">${esc(o)}</button>`).join("")}</div>
+<div class="feedback" id="testFb"></div></div>`}
+function testAns(j,btn){const q=testQs[testIdx];const ok=j===q.a;btn.classList.add(ok?"right":"wrong");
+document.querySelectorAll("#testArea .opt").forEach(b=>b.disabled=true);
+if(ok)testScore++;else addMistake({q:q.q,o:q.o,a:q.a,src:testKind==="pre"?"آزمون ورودی":"آزمون پایانی"});
+$("testFb").textContent=ok?"درست!":"پاسخ درست: "+q.o[q.a];
+$("testFb").className="feedback "+(ok?"ok":"no");
+testIdx++;setTimeout(testStep,1100)}
+function renderTestSummary(){const el=$("testSummary");if(!el)return;
+let h="<h3 style='margin-bottom:10px'>مقایسه قبل و بعد</h3>";
+h+=`<p class="mut">آزمون ورودی: <b style="color:var(--text)">${S.pre===null?"هنوز داده نشده":S.pre+" از ۱۵"}</b></p>`;
+h+=`<p class="mut">آزمون پایانی: <b style="color:var(--text)">${S.post===null?"هنوز داده نشده":S.post+" از ۱۵"}</b></p>`;
+if(S.pre!==null&&S.post!==null){const d=S.post-S.pre;
+h+=`<div class="bar"><i style="width:${Math.max(0,Math.min(100,S.post/15*100))}%"></i></div>
+<p class="mut" style="margin-top:10px">${d>0?"پیشرفت تو: "+d+" نمره بهتر از شروع. آفرین!":d===0?"نمره‌ات ثابت مانده؛ در باشگاه اشتباه‌ها بیشتر تمرین کن.":"این بار کمتر شد؛ اشتباه‌ها را تمرین کن و دوباره آزمون بده."}</p>`}
+el.innerHTML=h}
+/* ---------- Progress ---------- */
+function renderProgress(){const ml=$("missionList");if(!ml)return;
+ml.innerHTML=MISSIONS.map(m=>`<div class="mission${S.missions[m.id]?" done":""}">
+<div class="check">${S.missions[m.id]?"✓":""}</div>
+<div><b>${m.t}</b><small>${m.d}</small></div><span class="pts">+${m.pts}</span></div>`).join("");
+$("badgeGrid").innerHTML=BADGES.map(b=>`<div class="badge${S.badges.includes(b.id)?" got":""}">
+<div class="ic">${b.ic}</div><b>${b.t}</b><span>${b.d}</span></div>`).join("");
+$("perfSummary").innerHTML=`
+<p class="mut">امتیاز کل: <b style="color:var(--amber)">${S.points}</b> · سطح: <b style="color:var(--text)">${level()}</b></p>
+<div class="bar"><i style="width:${S.points%100}%"></i></div>
+<p class="mut" style="margin-top:12px">لغت‌های یادگرفته: ${S.known.length} از ۷۲<br>
+درس‌های گرامر کامل: ${S.grammarDone.length} از ۶<br>
+تمرین شنیداری: ${S.listenDone.length} از ۱۲ · مکالمه: ${S.speakDone.length} از ۱۲<br>
+برد در بازی‌ها: ${S.gameWins} · اشتباه‌های اصلاح‌شده: ${S.fixed}<br>
+اشتباه‌های باقی‌مانده: ${S.mistakes.length}<br>
+آزمون ورودی: ${S.pre===null?"—":S.pre+"/۱۵"} · آزمون پایانی: ${S.post===null?"—":S.post+"/۱۵"}</p>`}
+function resetAll(){if(!confirm("همه پیشرفت پاک شود؟"))return;
+localStorage.removeItem("lingoland2");
+S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false};
+save();renderWords();renderListen();renderSpeak();renderStoryStart();renderTestSummary();hud();toast("پیشرفت پاک شد؛ از اول شروع کن")}
+/* ---------- Init ---------- */
+renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();hud();
 </script>
 </body>
 </html>
