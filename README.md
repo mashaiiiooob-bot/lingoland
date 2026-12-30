@@ -164,3 +164,11 @@ reduced-motion, touch and hierarchy QA), blobmaker.app (organic hero blob),
 storyset.com (restrained empty-state illustration language, no stock asset),
 squoosh.app (asset economy: local woff2, no raster images, content-visibility).
 Changed asset uses `?v=12`.
+
+## v7 caption fix (llV7CaptionFix)
+
+The bilingual judge-tour caption (`#ll-caption`) was appended unstyled at the
+end of `<body>`, flush with the viewport edge, so its first glyph could clip
+on desktop. It is now a padded, wrapping, centered glass caption fixed clear
+of the viewport edges and the mobile dock, and judge-panel text wraps without
+clipping at its inline start. No features, content, or stored data changed.
