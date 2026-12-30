@@ -1,14 +1,14 @@
 {
  "version": "v7",
- "marker": "llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight · llV7DesignerResources",
+ "marker": "llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight · llV7DesignerResources · llV7CaptionFix",
  "files": [
   {
    "path": "MANIFEST.json",
-   "bytes": 4082
+   "bytes": 4109
   },
   {
    "path": "README.md",
-   "bytes": 17274
+   "bytes": 17697
   },
   {
    "path": "assets/css/accessibility.css",
@@ -16,7 +16,7 @@
   },
   {
    "path": "assets/css/city.css",
-   "bytes": 6054
+   "bytes": 7381
   },
   {
    "path": "assets/css/components.css",
@@ -224,7 +224,7 @@
   },
   {
    "path": "index.html",
-   "bytes": 22073
+   "bytes": 22092
   }
  ],
  "fileCount": 56,
