@@ -299,3 +299,44 @@ body.rm .signal-canvas{display:none}body.rm .reveal-ready .panel,body.rm .reveal
 body.rm .signal-keeper{display:none}
 #ll3dCity canvas{filter:saturate(.68) contrast(.97) brightness(.94)}
 #llCity svg{filter:saturate(.78) contrast(.98)}
+
+/* llV7DesignerResources — 19 designer resources, ideas only, no copied assets/code.
+   Semantic theme tokens (tweakcn), harmonious palette (huemint/colorhunt),
+   named easings (easings.net/animista), UX laws + checklist QA, icon consistency
+   (neaticons/icones/svgrepo), landing hierarchy (lapa/designbookmark/slidshift),
+   presentation framing (shotreel/djectstudio), type restraint (collletttivo),
+   organic blob (blobmaker), illustration restraint (storyset), asset economy (squoosh). */
+:root{
+ --background:#f7f5f0;--foreground:#17141f;--card-foreground:#17141f;
+ --primary:#241d38;--primary-foreground:#fffaf0;--accent:#c6a15b;
+ --mut:#625d6f;--muted:#625d6f;--ring:rgba(138,109,59,.72);
+ --ease-out-quint:cubic-bezier(.22,1,.36,1);--ease-out-expo:cubic-bezier(.16,1,.3,1);
+ --ease-in-out-quart:cubic-bezier(.76,0,.24,1);--ease-out-back:cubic-bezier(.34,1.35,.64,1);
+ --measure:68ch;--touch:48px;
+}
+body{color:var(--foreground);background-color:var(--background)}
+.hero-sub,.district-sub,.sub,.panel p,.card p{max-width:var(--measure)}
+.view.on{animation-duration:.38s;animation-timing-function:var(--ease-out-expo)}
+.btn,.chip,.iconbtn,.opt,.choice,#nav button,#bottomNav button,.sheetgrid button{min-height:var(--touch)}
+.btn{padding-inline:24px}
+.hero .btn:first-child{min-height:56px;padding-inline:30px;font-size:16px}
+#nav button,.sheetgrid button{gap:8px}
+#nav svg,#bottomNav svg,.sheetgrid svg,.district .dic svg,.card svg,.btn svg{stroke-width:1.8;flex:0 0 auto}
+:focus-visible{outline-color:var(--ring)}
+.hero{isolation:isolate}
+.hero-in{position:relative;z-index:2}
+.hero-in::before{content:"";position:absolute;z-index:-1;width:340px;height:340px;inset-inline-end:-110px;top:-150px;
+ border-radius:58% 42% 55% 45%/48% 58% 42% 52%;background:radial-gradient(circle at 35% 35%,rgba(232,217,184,.34),rgba(198,161,91,.08) 58%,transparent 72%);
+ filter:blur(2px);animation:blobDrift 14s var(--ease-in-out-quart) infinite alternate;pointer-events:none}
+@keyframes blobDrift{to{transform:translate(-18px,16px) rotate(8deg) scale(1.05);border-radius:44% 56% 42% 58%/56% 44% 58% 42%}}
+.preview{position:relative}
+.preview::before{content:"";position:absolute;inset:10px;border:1px solid rgba(198,161,91,.18);border-radius:20px;pointer-events:none}
+.card,.panel,.preview,.district{content-visibility:auto;contain-intrinsic-size:auto 320px}
+#view-home .card:first-child{border-color:rgba(198,161,91,.52)}
+.bar i{transition:width .72s var(--ease-out-expo)}
+.feedback,.opt.right,.opt.wrong{animation-timing-function:var(--ease-out-back)}
+.empty-state::before{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}
+@media(max-width:900px){.hero .btn:first-child{width:100%}.hero-in::before{width:240px;height:240px}}
+@media(prefers-reduced-motion:reduce){.hero-in::before{animation:none}}
+body.rm .hero-in::before{animation:none}
+.mut{color:var(--mut)}
