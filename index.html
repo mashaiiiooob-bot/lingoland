@@ -34,13 +34,13 @@ header{position:sticky;top:0;z-index:80;height:72px;background:var(--bg);border-
 .mark{width:40px;height:40px;border-radius:10px;background:var(--primary);color:#06231F;display:grid;place-items:center;font-family:"Inter",sans-serif;font-weight:800;font-size:20px}
 .logo b{font-size:19px;font-weight:800;line-height:1.2;white-space:nowrap}
 .logo small{display:block;color:var(--muted);font-size:11px;font-weight:500;white-space:nowrap}
-nav{display:flex;align-items:center;gap:18px;margin-inline-start:8px;min-width:0}
-.navgroup{display:flex;align-items:center;gap:2px}
+nav{display:flex;align-items:center;gap:12px;margin-inline-start:4px;min-width:0;flex:1 1 auto;flex-wrap:nowrap}
+.navgroup{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .navgroup>span{font-size:10px;font-weight:700;color:var(--faint);margin-inline-end:4px;white-space:nowrap}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 10px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;min-height:40px;white-space:nowrap}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 8px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;min-height:40px;white-space:nowrap;flex:0 0 auto}
 nav button:hover{color:var(--text);background:var(--surface)}
 nav button.on{color:var(--primary);background:var(--primary-soft);border-color:#1D4A4D}
-.hud{margin-inline-start:auto;display:flex;gap:14px;flex:0 0 auto;color:var(--faint);font-size:11.5px;font-weight:500;white-space:nowrap}
+.hud{display:none}
 .pill{border:0;background:transparent;padding:0;color:var(--faint)}
 .pill b{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700}
 .menuBtn{display:none;margin-inline-start:auto;width:44px;height:44px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
@@ -197,20 +197,24 @@ th{background:var(--surface2);font-weight:700}
 footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:32px 18px;font-size:13px;line-height:2.1}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-@media(max-width:1280px){
- .hwrap{gap:14px}.logo small{display:none}.hud{display:none}
- nav{gap:10px;margin-inline-start:0}.navgroup>span{display:none}
- nav button{padding:8px 7px;font-size:12.5px}
+@media(max-width:1400px){
+ .hwrap{gap:16px}.logo small{display:none}
+ nav{gap:10px}.navgroup>span{display:none}
 }
-/* PC / tablet */
-@media(max-width:1024px){
+@media(max-width:1280px){
+ .hwrap{gap:12px}
+ nav{gap:8px;margin-inline-start:0}
+ nav button{padding:8px 6px;font-size:12.5px}
+}
+/* PC / tablet: hamburger before nav can collide */
+@media(max-width:1150px){
  .hwrap{padding:0 20px;gap:16px}
  .hud{display:none}
  .menuBtn{display:grid}
  nav{display:none;position:absolute;top:72px;inset-inline:0;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 20px 20px;max-height:calc(100dvh - 72px);overflow-y:auto}
  header.open nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
  .navgroup{display:grid;gap:4px;align-content:start}
- .navgroup>span{margin:0 0 4px;font-size:11px;color:var(--faint)}
+ .navgroup>span{display:block;margin:0 0 4px;font-size:11px;color:var(--faint)}
  nav button{text-align:right;width:100%;min-height:44px;padding:10px 12px}
  .hero{grid-template-columns:1fr;gap:32px;padding:40px}
  main{padding:32px 20px 72px}
