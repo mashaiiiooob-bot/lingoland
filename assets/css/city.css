@@ -78,3 +78,23 @@
 #llCity #llJudge .opt{color:var(--ink)}
 #llCity #llJudge .judgestat{color:var(--ink)}
 #llCity .lchip,#llCity .built button{color:var(--ink2)}
+/* v7.3 caption fix (llV7CaptionFix): tour caption was unstyled at body end,
+   flush to the viewport edge, so its first glyph could clip. Keep it as a
+   padded, wrapping glass caption clear of edges and the mobile dock. */
+#ll-caption{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));
+ transform:translateX(-50%);z-index:130;width:min(680px,calc(100vw - 32px));
+ box-sizing:border-box;padding:12px 18px;border-radius:18px;text-align:center;
+ background:rgba(23,20,31,.88);color:#fffaf0;border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 24px 54px -28px rgba(23,20,31,.8);backdrop-filter:blur(12px);
+ font:600 14.5px/1.75 var(--font);overflow:visible;overflow-wrap:anywhere;
+ white-space:normal;pointer-events:none}
+#ll-caption[hidden]{display:none}
+#ll-caption small{display:block;color:var(--gold-soft,#e8d9b8);font-size:11.5px;
+ letter-spacing:.04em;margin-bottom:2px}
+#ll-caption div{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){#ll-caption{bottom:calc(84px + env(safe-area-inset-bottom));
+ width:calc(100vw - 24px);padding:10px 14px;font-size:13.5px}}
+/* Judge panel text can never clip at its inline start. */
+#llCity #llJudge{min-width:0;overflow:visible}
+#llCity #llJudge h3,#llCity #llJudge p,#llCity #llJudge .meta{
+ max-width:100%;overflow-wrap:anywhere;white-space:normal}
