@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LingoLand OS v7 — اکوسیستم شهر سیگنال | انگلیسی پایه هشتم</title>
 <meta name="description" content="LingoLand OS v7؛ اکوسیستم چندفایلی تعاملی یادگیری انگلیسی پایه هشتم با شهر سه‌بعدی، داستان، بازی، سنجش و مرور فاصله‌دار.">
-<!-- llV7Ecosystem · llV7EffectsFix · multi-file static ecosystem · actual GSAP/Three/Lucide/Motion/Fontsource vendored locally, no CDN -->
+<!-- llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight · multi-file static ecosystem · actual GSAP/Three/Lucide/Motion/Fontsource vendored locally, no CDN -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js?v=8","three/addons/":"./assets/vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="./assets/css/fonts.css?v=8">
 <link rel="stylesheet" href="./assets/css/tokens.css?v=8">
-<link rel="stylesheet" href="./assets/css/layout.css?v=8">
+<link rel="stylesheet" href="./assets/css/layout.css?v=11">
 <link rel="stylesheet" href="./assets/css/components.css?v=8">
 <link rel="stylesheet" href="./assets/css/sections.css?v=8">
 <link rel="stylesheet" href="./assets/css/city.css?v=9">
-<link rel="stylesheet" href="./assets/css/ecosystem.css?v=9">
+<link rel="stylesheet" href="./assets/css/ecosystem.css?v=11">
 <link rel="stylesheet" href="./assets/css/utilities.css?v=8">
-<link rel="stylesheet" href="./assets/css/responsive.css?v=8">
+<link rel="stylesheet" href="./assets/css/responsive.css?v=11">
 <link rel="stylesheet" href="./assets/css/accessibility.css?v=8">
+<link rel="stylesheet" href="./assets/css/delight.css?v=11">
 </head>
 <body>
 <header id="siteHeader"><div class="hwrap">
@@ -27,7 +28,6 @@
 <span class="pill">امتیاز <b id="hudPoints">۰</b></span>
 <span class="pill">سطح <b id="hudLevel">۱</b></span>
 <span class="pill">نشان <b id="hudBadges">۰</b></span></div>
-<button class="menuBtn" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" onclick="toggleMenu(this)"><span></span></button>
 </div></header>
 <main>
 <section class="view on" id="view-home">
@@ -181,15 +181,15 @@
 <button type="button" data-v="vocab" onclick="show('vocab')"><span aria-hidden="true">📖</span>یادگیری</button>
 <button type="button" data-v="games" onclick="show('games')"><span aria-hidden="true">🎮</span>تمرین</button>
 <button type="button" data-v="test" onclick="show('test')"><span aria-hidden="true">📝</span>سنجش</button>
-<button type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore()"><span aria-hidden="true">☰</span>بیشتر</button>
+<button type="button" id="moreBtn" data-more-trigger="mobile" aria-haspopup="dialog" aria-controls="moreSheet" aria-expanded="false" onclick="toggleMore(undefined,'mobile',this)"><span aria-hidden="true">☰</span>بیشتر</button>
 </nav>
-<div id="moreSheet" hidden role="dialog" aria-label="همه بخش‌ها"><div class="sheetgrid" id="moreGrid"></div></div>
+<div id="moreSheet" hidden role="dialog" aria-modal="false" aria-labelledby="moreTitle"><div class="sheet-head"><div><b id="moreTitle">بخش‌های بیشتر</b><small id="moreSub">داستان، اشتباه‌ها و معرفی پروژه</small></div><button type="button" class="sheet-close" aria-label="بستن پنل بخش‌ها" onclick="closeMore(true)">×</button></div><div class="sheetgrid" id="moreGrid"></div></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="liveFeedback" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="./assets/js/core.js?v=8"></script>
 <script src="./assets/js/data.js?v=8"></script>
-<script src="./assets/js/state.js?v=8"></script>
-<script src="./assets/js/router.js?v=8"></script>
+<script src="./assets/js/state.js?v=11"></script>
+<script src="./assets/js/router.js?v=11"></script>
 <script src="./assets/js/vocab.js?v=8"></script>
 <script src="./assets/js/mistakes.js?v=8"></script>
 <script src="./assets/js/grammar.js?v=8"></script>
@@ -211,5 +211,6 @@
 <script src="./assets/vendor/motion.js?v=8"></script>
 <script src="./assets/js/ecosystem.js?v=8"></script>
 <script src="./assets/js/motion.js?v=8"></script>
+<script src="./assets/js/delight.js?v=11"></script>
 </body>
 </html>

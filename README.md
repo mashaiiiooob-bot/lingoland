@@ -73,3 +73,76 @@ touch+keyboard study-plan drag, capsule state preservation, double-submit
 locks, scramble-keep, timed-game cleanup, district subtitles, About demo
 buttons, reduced-motion switch stopping canvas/GSAP/Motion/Three, lazy 3D
 init, and cache-busting asset URLs (`?v=8`). Saved-data keys/shape unchanged.
+
+## v7 floating top navigation (llV7TopNav)
+
+Removed the desktop left sidebar. Desktop now uses a centered floating glass
+pill header with compact icon+label navigation for the main sections and a
+«بیشتر» overflow panel for story, mistakes and about. Mobile keeps the 64px
+bottom dock; its «بیشتر» sheet contains only the non-dock destinations.
+Content reclaims the sidebar width (centered, max 1240px). Hash routing,
+active/`aria-current` states, keyboard arrows/Escape/focus return and
+reduced-motion behavior are preserved. Changed assets use `?v=10`.
+
+## v7 luxury-minimal delight (llV7LuxuryDelight)
+
+Calm ivory/ink/deep-plum palette with restrained gold, hairline borders,
+soft layered shadows, floating glass top navigation (no left sidebar),
+64px mobile dock, tactile ripple/press states, magnetic primary controls,
+card glass highlight and restrained tilt, signal-wave canvas, sparkles,
+points float, animated HUD, feedback pills, mission/badge/level
+celebrations, a code-drawn signal-keeper mascot for milestones only,
+empty/loading states, scroll reveal and reduced-motion/sound-choice respect.
+Changed/new assets use `?v=11`.
+
+### 43 design skills/references — concrete use
+
+Actual packages: GSAP (hero entrance), Three.js + postprocessing addons
+(3D city/bloom/vignette), Motion/motiondivision (section/district entrance),
+Lucide (line icons), Fontsource (Vazirmatn/Inter), Playwright (390/1366
+tests/screenshots), axe-core (WCAG 2A/AA audits).
+Native patterns/principles: affectui + affectui.com (polished cards/sheet),
+animate-ui (press/switch/spring), bezier-easing (custom curves),
+canvas-design (aurora/signal canvas), copywriting (feedback/empty microcopy),
+dnd-kit (study-plan drag), emil-kowalski-skills + emilkowalski-skills
+(micro-interactions/toast), frontend-design (editorial composition),
+gsap-skills (stagger/reduced-motion), impeccable (hierarchy/spacing),
+liquid-glass-react (glass header/sheet/cards), magicui (marquee/CTA glow,
+restrained), motion-design (timing), motionmaxxing (hero reveal, calmed),
+muse-animated-short-film (three-scene city story), number-flow (counters/HUD),
+react-bits + reactbits.dev (split eyebrow/highlights), reanimate (signal wave),
+recharts (skill chart), remotion (frame-timed counters/celebration),
+shadcn-ui (tokens/variants), sonner (toast), storybook (component states in
+About), tailwindcss (spacing/breakpoints), taste-skill (anti-template palette),
+ui-toolkit (unified local toolkit), ui-ux-pro-max (UX hierarchy),
+design.recordmee.com (layout/interaction reference), 3d.recordmee.com
+(3D city reference), lounchpad.com (identity restraint), cta.gallery
+(primary CTA), landingfolio.com (landing structure), tympanus.net/codrops
+(arc/grain creative details).
+
+### 15 alive-UI repos — idea mapping
+
+recordmee.com: living 3D city. motion-canvas: signal-wave canvas scene.
+gifenc: not used directly; GIF export is unnecessary weight for learning.
+motiondivision: actual Motion package entrances. CreateJS Tween: local
+tween utility/easing. remotion: frame-timed counters/celebrations.
+two.js: lightweight 2D signal drawing pattern. lottie: vector sparkles/
+keeper instead of heavy animation files. ola: smooth interpolation for
+HUD/tilt/magnetic controls. ManimCommunity: animated chart/counter rhythm.
+konva: capped interactive canvas overlay pattern. blender: 3D city depth/
+material restraint (no Blender asset pipeline needed).
+jeremyckahn/sh…: link truncated in the post, not guessed or claimed.
+lume: city/nav as living components. juliangarnier/…: link truncated;
+only generic tween/easing idea applied locally, package not claimed.
+
+### 7 libraries — idea mapping
+
+affectui.com: micro-interactions. grainient.supply: subtle grain and
+restrained gradients. bencho.dev: tabular, benchmark-like stat polish.
+horizonx.so: layered horizon depth in hero/city. transitions.dev: view,
+sheet and feedback transitions. uiarc.dev: arc geometry in district/empty
+states. boardui.com: calm board organization for dashboard/missions/cards.
+
+Stickman Studio / 3D toon ideas: translated into a minimal code-drawn
+signal-keeper line mascot that appears only for milestones; no childish
+permanent mascot and no untrusted code execution.

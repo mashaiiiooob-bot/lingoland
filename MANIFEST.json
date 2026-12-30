@@ -1,10 +1,14 @@
 {
  "version": "v7",
- "marker": "llV7Ecosystem · llV7EffectsFix",
+ "marker": "llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight",
  "files": [
   {
+   "path": "MANIFEST.json",
+   "bytes": 4066
+  },
+  {
    "path": "README.md",
-   "bytes": 11980
+   "bytes": 16196
   },
   {
    "path": "assets/css/accessibility.css",
@@ -12,15 +16,19 @@
   },
   {
    "path": "assets/css/city.css",
-   "bytes": 5549
+   "bytes": 6054
   },
   {
    "path": "assets/css/components.css",
    "bytes": 8051
   },
   {
+   "path": "assets/css/delight.css",
+   "bytes": 23349
+  },
+  {
    "path": "assets/css/ecosystem.css",
-   "bytes": 3396
+   "bytes": 5298
   },
   {
    "path": "assets/css/fonts.css",
@@ -28,11 +36,11 @@
   },
   {
    "path": "assets/css/layout.css",
-   "bytes": 6042
+   "bytes": 6875
   },
   {
    "path": "assets/css/responsive.css",
-   "bytes": 1722
+   "bytes": 2690
   },
   {
    "path": "assets/css/sections.css",
@@ -79,6 +87,10 @@
    "bytes": 27467
   },
   {
+   "path": "assets/js/delight.js",
+   "bytes": 14397
+  },
+  {
    "path": "assets/js/ecosystem.js",
    "bytes": 19516
   },
@@ -88,7 +100,7 @@
   },
   {
    "path": "assets/js/grammar.js",
-   "bytes": 2201
+   "bytes": 2237
   },
   {
    "path": "assets/js/init.js",
@@ -108,7 +120,7 @@
   },
   {
    "path": "assets/js/mistakes.js",
-   "bytes": 5346
+   "bytes": 5401
   },
   {
    "path": "assets/js/motion.js",
@@ -116,7 +128,7 @@
   },
   {
    "path": "assets/js/progress.js",
-   "bytes": 1795
+   "bytes": 1865
   },
   {
    "path": "assets/js/report.js",
@@ -124,15 +136,15 @@
   },
   {
    "path": "assets/js/router.js",
-   "bytes": 4612
+   "bytes": 9308
   },
   {
    "path": "assets/js/speaking.js",
-   "bytes": 3808
+   "bytes": 3844
   },
   {
    "path": "assets/js/state.js",
-   "bytes": 6744
+   "bytes": 7165
   },
   {
    "path": "assets/js/story.js",
@@ -212,9 +224,9 @@
   },
   {
    "path": "index.html",
-   "bytes": 21664
+   "bytes": 22048
   }
  ],
- "fileCount": 54,
- "totalBytes": 1446083
+ "fileCount": 56,
+ "totalBytes": 1498166
 }
