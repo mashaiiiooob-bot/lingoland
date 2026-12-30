@@ -1,0 +1,22 @@
+// LingoLand OS v7 · llV7Ecosystem · progress: missions, badges, reset
+/* ---------- Progress ---------- */
+function renderProgress(){const ml=$("missionList");if(!ml)return;
+ml.innerHTML=MISSIONS.map(m=>`<div class="mission${S.missions[m.id]?" done":""}">
+<div class="check">${S.missions[m.id]?"✓":""}</div>
+<div><b>${m.t}</b><small>${m.d}</small></div><span class="pts">+${m.pts}</span></div>`).join("");
+$("badgeGrid").innerHTML=BADGES.map(b=>`<div class="badge${S.badges.includes(b.id)?" got":""}">
+<div class="ic">${b.ic}</div><b>${b.t}</b><span>${b.d}</span></div>`).join("");
+$("perfSummary").innerHTML=`
+<p class="mut">امتیاز کل: <b style="color:var(--amber)">${S.points}</b> · سطح: <b style="color:var(--text)">${level()}</b></p>
+<div class="bar"><i style="width:${S.points%100}%"></i></div>
+<p class="mut" style="margin-top:12px">لغت‌های یادگرفته: ${S.known.length} از ۷۲<br>
+درس‌های گرامر کامل: ${S.grammarDone.length} از ۶<br>
+تمرین شنیداری: ${S.listenDone.length} از ۱۲ · مکالمه: ${S.speakDone.length} از ۱۲<br>
+برد در بازی‌ها: ${S.gameWins} · اشتباه‌های اصلاح‌شده: ${S.fixed}<br>
+اشتباه‌های باقی‌مانده: ${S.mistakes.length}<br>
+آزمون ورودی: ${S.pre===null?"—":S.pre+"/۱۵"} · آزمون پایانی: ${S.post===null?"—":S.post+"/۱۵"}</p>`}
+function resetAll(){if(!confirm("همه پیشرفت پاک شود؟"))return;
+try{localStorage.removeItem(STORE_KEY)}catch(e){}
+S=freshState();
+save();renderWords();if(location.hash)show(location.hash.replace("#",""),true);renderListen();renderSpeak();renderStoryStart();renderTestSummary();hud();toast("پیشرفت پاک شد؛ از اول شروع کن")}
+
