@@ -1,0 +1,218 @@
+{
+ "version": "v7",
+ "marker": "llV7Ecosystem",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 11323
+  },
+  {
+   "path": "assets/css/accessibility.css",
+   "bytes": 973
+  },
+  {
+   "path": "assets/css/city.css",
+   "bytes": 4431
+  },
+  {
+   "path": "assets/css/components.css",
+   "bytes": 4455
+  },
+  {
+   "path": "assets/css/ecosystem.css",
+   "bytes": 2807
+  },
+  {
+   "path": "assets/css/fonts.css",
+   "bytes": 620
+  },
+  {
+   "path": "assets/css/layout.css",
+   "bytes": 4289
+  },
+  {
+   "path": "assets/css/responsive.css",
+   "bytes": 1213
+  },
+  {
+   "path": "assets/css/sections.css",
+   "bytes": 3587
+  },
+  {
+   "path": "assets/css/tokens.css",
+   "bytes": 1744
+  },
+  {
+   "path": "assets/css/utilities.css",
+   "bytes": 410
+  },
+  {
+   "path": "assets/fonts/inter-latin.woff2",
+   "bytes": 49084
+  },
+  {
+   "path": "assets/fonts/vazirmatn-arabic.woff2",
+   "bytes": 44380
+  },
+  {
+   "path": "assets/fonts/vazirmatn-latin.woff2",
+   "bytes": 35244
+  },
+  {
+   "path": "assets/js/capsule.js",
+   "bytes": 8326
+  },
+  {
+   "path": "assets/js/city2d.js",
+   "bytes": 6709
+  },
+  {
+   "path": "assets/js/city3d.js",
+   "bytes": 26923
+  },
+  {
+   "path": "assets/js/core.js",
+   "bytes": 461
+  },
+  {
+   "path": "assets/js/data.js",
+   "bytes": 27467
+  },
+  {
+   "path": "assets/js/ecosystem.js",
+   "bytes": 16166
+  },
+  {
+   "path": "assets/js/games.js",
+   "bytes": 9037
+  },
+  {
+   "path": "assets/js/grammar.js",
+   "bytes": 2042
+  },
+  {
+   "path": "assets/js/init.js",
+   "bytes": 235
+  },
+  {
+   "path": "assets/js/judge.js",
+   "bytes": 5520
+  },
+  {
+   "path": "assets/js/listening.js",
+   "bytes": 1722
+  },
+  {
+   "path": "assets/js/living-vocab.js",
+   "bytes": 21757
+  },
+  {
+   "path": "assets/js/mistakes.js",
+   "bytes": 5150
+  },
+  {
+   "path": "assets/js/motion.js",
+   "bytes": 2066
+  },
+  {
+   "path": "assets/js/progress.js",
+   "bytes": 1775
+  },
+  {
+   "path": "assets/js/report.js",
+   "bytes": 7616
+  },
+  {
+   "path": "assets/js/router.js",
+   "bytes": 4115
+  },
+  {
+   "path": "assets/js/speaking.js",
+   "bytes": 3619
+  },
+  {
+   "path": "assets/js/state.js",
+   "bytes": 6491
+  },
+  {
+   "path": "assets/js/story.js",
+   "bytes": 3065
+  },
+  {
+   "path": "assets/js/tests.js",
+   "bytes": 5444
+  },
+  {
+   "path": "assets/js/vocab.js",
+   "bytes": 3682
+  },
+  {
+   "path": "assets/vendor/gsap.min.js",
+   "bytes": 73357
+  },
+  {
+   "path": "assets/vendor/lucide.min.js",
+   "bytes": 3324
+  },
+  {
+   "path": "assets/vendor/motion.js",
+   "bytes": 208151
+  },
+  {
+   "path": "assets/vendor/three/addons/environments/RoomEnvironment.js",
+   "bytes": 2161
+  },
+  {
+   "path": "assets/vendor/three/addons/geometries/RoundedBoxGeometry.js",
+   "bytes": 1733
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/EffectComposer.js",
+   "bytes": 2882
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/MaskPass.js",
+   "bytes": 1163
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/OutputPass.js",
+   "bytes": 1839
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/Pass.js",
+   "bytes": 749
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/RenderPass.js",
+   "bytes": 1074
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/ShaderPass.js",
+   "bytes": 936
+  },
+  {
+   "path": "assets/vendor/three/addons/postprocessing/UnrealBloomPass.js",
+   "bytes": 8902
+  },
+  {
+   "path": "assets/vendor/three/addons/shaders/CopyShader.js",
+   "bytes": 453
+  },
+  {
+   "path": "assets/vendor/three/addons/shaders/LuminosityHighPassShader.js",
+   "bytes": 1031
+  },
+  {
+   "path": "assets/vendor/three/addons/shaders/OutputShader.js",
+   "bytes": 1520
+  },
+  {
+   "path": "assets/vendor/three/three.module.js",
+   "bytes": 760569
+  },
+  {
+   "path": "index.html",
+   "bytes": 21485
+  }
+ ]
+}
