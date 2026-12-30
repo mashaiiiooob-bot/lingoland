@@ -118,6 +118,42 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 .center{text-align:center}
 .mut{color:var(--muted);line-height:1.9}
 @media(max-width:640px){.hud{display:none}main{padding-top:16px}.hero{padding-top:14px}}
+
+/* ===== Professional redesign layer ===== */
+:root{--bg:#070d1a;--bg2:#0a1526;--panel:rgba(255,255,255,.045);--line:rgba(148,197,255,.16);--radius:20px}
+body{background:radial-gradient(1000px 560px at 88% -12%,rgba(45,212,191,.22),transparent 62%),radial-gradient(900px 520px at -10% 8%,rgba(99,102,241,.20),transparent 58%),radial-gradient(700px 420px at 55% 110%,rgba(56,189,248,.10),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));letter-spacing:-.01em}
+header{background:rgba(7,13,26,.78);box-shadow:0 10px 40px rgba(0,0,0,.28)}
+.mark{border-radius:14px;box-shadow:0 10px 30px rgba(45,212,191,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.logo b{letter-spacing:.02em}
+.pill{background:rgba(255,255,255,.055);backdrop-filter:blur(8px)}
+nav button{padding:9px 18px;background:rgba(255,255,255,.03)}
+nav button.on{box-shadow:0 8px 24px rgba(45,212,191,.35)}
+.hero{padding:52px 6px 22px;gap:34px}
+.kicker{display:inline-block;border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.08);padding:6px 13px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.22;letter-spacing:-.02em}
+.hero p{font-size:17px}
+.btn{border-radius:14px;padding:13px 24px;box-shadow:0 12px 30px rgba(45,212,191,.28)}
+.btn.ghost{background:rgba(255,255,255,.045)}
+.panel,.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border-color:var(--line);box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.card{overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet));opacity:.85}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 54px rgba(0,0,0,.32),0 0 0 1px rgba(45,212,191,.18)}
+.stat{background:linear-gradient(150deg,rgba(45,212,191,.10),rgba(167,139,250,.07));border-radius:16px}
+.stat b{font-size:31px}
+h2.sec{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em}
+.tag{background:rgba(45,212,191,.09)}
+.opt,.choice,.iconbtn,.chip{transition:.18s}
+.opt:hover,.choice:hover{transform:translateX(-3px)}
+:focus-visible{outline:3px solid rgba(56,189,248,.85);outline-offset:3px}
+button{min-height:44px}
+.skillrow{margin:13px 0}.skillrow .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.skillrow .lab span{color:var(--muted)}
+.dashgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin:22px 0}
+@media(max-width:820px){.dashgrid{grid-template-columns:1fr}.hero{padding-top:26px}.hwrap{padding:10px 14px}main{padding:18px 13px 64px}.panel{padding:17px}.stats{gap:9px}}
+.reviewitem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.reviewitem:last-child{border:0}.due{color:var(--amber);font-weight:800;font-size:12.5px}.meta{color:var(--muted);font-size:12.5px;line-height:1.8}
+.reportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card:hover,.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -155,6 +191,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div style="margin-top:16px"><div class="mut" style="font-size:13px">پیشرفت کلی مأموریت‌ها</div><div class="bar"><i id="homeBar"></i></div></div>
 </div>
 </div>
+<div class="dashgrid">
+<div class="panel"><span class="tag">داشبورد یادگیری</span><h3 style="font-size:20px;margin-bottom:6px">تسلط مهارت‌ها</h3><p class="mut" style="font-size:13.5px">بر اساس فعالیت واقعی تو در هر بخش محاسبه می‌شود.</p><div id="skillBars"></div></div>
+<div class="panel"><span class="tag">تمرین بعدی پیشنهادی</span><h3 style="font-size:20px;margin-bottom:8px" id="nextTitle">—</h3><p class="mut" id="nextDesc"></p><div class="row"><button class="btn small" id="nextBtn">شروع تمرین</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3 style="margin-bottom:6px">صف مرور فاصله‌دار</h3><p class="mut" style="font-size:13.5px">لغت‌ها و اشتباه‌ها در زمان مناسب دوباره برمی‌گردند تا در حافظه بلندمدت بمانند.</p><div id="reviewArea"></div></div>
+</div>
 <h2 class="sec" style="margin-top:34px">بخش‌های LingoLand</h2>
 <p class="sub">هر بخش یک مهارت را تقویت می‌کند و با کامل‌کردن آن، امتیاز و نشان می‌گیری.</p>
 <div class="grid" id="homeCards"></div>
@@ -165,7 +207,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 </section>
 <section class="view" id="view-vocab">
 <h2 class="sec">واژگان</h2>
-<p class="sub">۷۲ لغت مهم پایه هشتم در ۶ موضوع. روی دکمه پخش بزن تا تلفظ را بشنوی و لغت‌هایی را که یاد گرفتی علامت بزن.</p>
+<p class="sub">۷۲ لغت مهم پایه هشتم (هم‌راستا با Prospect 2) در ۶ موضوع. روی دکمه پخش بزن تا تلفظ را بشنوی و لغت‌هایی را که یاد گرفتی علامت بزن.</p>
 <div class="chips" id="vocabChips"></div>
 <div class="row"><button class="btn small" onclick="startFlash()">فلش‌کارت</button><button class="btn small ghost" onclick="vocabQuiz()">تست لغت</button><span class="mut" id="knownCount"></span></div>
 <div id="flashArea"></div>
@@ -174,7 +216,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 </section>
 <section class="view" id="view-grammar">
 <h2 class="sec">گرامر</h2>
-<p class="sub">شش درس کلیدی پایه هشتم با قاعده، جدول مثال، تلفظ و تست فوری با توضیح پاسخ.</p>
+<p class="sub">شش درس کلیدی پایه هشتم (هم‌راستا با Prospect 2) با قاعده، جدول مثال، تلفظ و تست فوری با توضیح پاسخ.</p>
 <div id="grammarList"></div>
 </section>
 <section class="view" id="view-listen">
@@ -184,7 +226,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 </section>
 <section class="view" id="view-speak">
 <h2 class="sec">مکالمه و تلفظ</h2>
-<p class="sub">جمله را گوش کن، بعد با میکروفون تکرارش کن تا دقت تلفظت سنجیده شود. اگر مرورگر میکروفون را پشتیبانی نکند، خودارزیابی کن.</p>
+<p class="sub">جمله را گوش کن، بعد با میکروفون تکرارش کن تا «تطابق گفتار با متن» سنجیده شود؛ این نمره تشخیص گفتار مرورگر است، نه ارزیابی دقیق تلفظ انسانی. اگر میکروفون پشتیبانی نشود، خودارزیابی کن.</p>
 <div id="speakArea"></div>
 <h3 style="margin:26px 0 10px">مکالمه‌های روزمره</h3>
 <div class="grid" id="dialogGrid"></div>
@@ -223,8 +265,24 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="panel"><h3 style="margin-bottom:12px">خلاصه عملکرد</h3><div id="perfSummary"></div>
 <div class="row"><button class="btn small ghost" onclick="resetAll()">شروع دوباره (پاک‌کردن پیشرفت)</button></div></div>
 </div>
+<div class="panel" style="margin-top:22px"><span class="tag">گزارش یادگیری</span><h3 style="font-size:20px">کارنامه LingoLand</h3><div id="learningReport"></div>
+<div class="row"><button class="btn small ghost" onclick="window.print()">چاپ / ذخیره گزارش</button></div></div>
 <h3 style="margin:26px 0 12px">نشان‌ها</h3>
 <div class="badgegrid" id="badgeGrid"></div>
+</section>
+
+<section class="view" id="view-about">
+<h2 class="sec">درباره پروژه LingoLand</h2>
+<p class="sub">معرفی علمی پروژه برای جشنواره خوارزمی — مسئله، راه‌حل، مبنای آموزشی و نوآوری.</p>
+<div class="grid">
+<div class="card"><span class="tag">مسئله</span><h3>چرا این پروژه؟</h3><p>حفظ‌کردن لغت برای بسیاری از دانش‌آموزان دشوار و زودگذر است، فرصت تمرین مکالمه کم است و روش‌های یکنواخت انگیزه را کم می‌کند.</p></div>
+<div class="card"><span class="tag">راه‌حل</span><h3>یادگیری تعاملی</h3><p>ترکیب لغت و گرامر هم‌راستا با Prospect 2، شنیداری، مکالمه، بازی، داستان شاخه‌ای و تمرین تطبیقی در یک محیط واحد و بدون نیاز به نصب.</p></div>
+<div class="card"><span class="tag">مبنای علمی</span><h3>مرور فاصله‌دار و بازخورد</h3><p>مرور در فاصله‌های افزایشی (۱، ۳، ۷ و ۱۴ روز)، بازخورد فوری با توضیح، و بازگشت هدفمند اشتباه‌ها بر اساس مهارت و سختی، ماندگاری یادگیری را بیشتر می‌کند.</p></div>
+<div class="card"><span class="tag">نوآوری</span><h3>دانش‌آموز، شخصیت داستان</h3><p>دانش‌آموز با نام خودش وارد داستان «سیگنال گمشده» می‌شود، انتخاب می‌کند، مسیر را تغییر می‌دهد و وسط ماجرا لغت و گرامر تمرین می‌کند.</p></div>
+<div class="card"><span class="tag">سنجش</span><h3>آزمون قبل و بعد</h3><p>آزمون ورودی و پایانی، داشبورد تسلط مهارت‌ها و گزارش یادگیری، پیشرفت را قابل مشاهده و قابل ارائه می‌کند.</p></div>
+<div class="card"><span class="tag">دسترس‌پذیری</span><h3>برای همه، روی موبایل</h3><p>رابط فارسی راست‌چین، طراحی واکنش‌گرا، دکمه‌های بزرگ لمسی، پشتیبانی از صفحه‌کلید و کاهش حرکت برای کاربران حساس به انیمیشن.</p></div>
+</div>
+<div class="panel" style="margin-top:20px"><h3 style="margin-bottom:8px">جمع‌بندی ارائه</h3><p class="mut">LingoLand فقط یک سایت آموزشی نیست؛ یک چرخه کامل یادگیری است: سنجش شروع، آموزش تعاملی، تمرین تطبیقی بر اساس اشتباه، مرور فاصله‌دار، و گزارش پیشرفت — همه در یک فایل سبک که روی گوشی دانش‌آموز اجرا می‌شود.</p></div>
 </section>
 </main>
 <footer>LingoLand — وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم · پروژه جشنواره خوارزمی<br><span class="en">Learn English by playing, listening, speaking and choosing your own story.</span></footer>
@@ -382,12 +440,13 @@ const BADGES=[
 ];
 let S;
 try{S=JSON.parse(localStorage.getItem("lingoland2"))||null}catch(e){S=null}
-if(!S)S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false};
+if(!S)S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false,review:[]};
+S.review=S.review||[];S.mistakes=(S.mistakes||[]).map(m=>({skill:"عمومی",difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now(),...m}));
 function save(){try{localStorage.setItem("lingoland2",JSON.stringify(S))}catch(e){}}
 let toastT;
 function toast(m){const t=$("toast");t.textContent=m;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",2600)}
 function level(){return Math.floor(S.points/100)+1}
-function hud(){$("hudPoints").textContent=S.points;$("hudLevel").textContent=level();$("hudBadges").textContent=S.badges.length;
+function hud(){if(window.renderDashboard)renderDashboard();if(window.renderReport)renderReport();$("hudPoints").textContent=S.points;$("hudLevel").textContent=level();$("hudBadges").textContent=S.badges.length;
 const done=MISSIONS.filter(m=>S.missions[m.id]).length,pct=Math.round(done/MISSIONS.length*100);
 $("stProg").textContent=pct+"٪";$("homeBar").style.width=pct+"%";renderProgress()}
 function addPoints(n){S.points+=n;save();hud()}
@@ -396,20 +455,20 @@ const b=BADGES.find(x=>x.id===({pre:"start",words10:"words",grammar3:"grammar",l
 if(b&&!S.badges.includes(b.id))S.badges.push(b.id);
 save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+m.pts+" امتیاز)")}
 function speak(text,rate){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}
-const VIEWS=[["home","خانه"],["vocab","واژگان"],["grammar","گرامر"],["listen","شنیداری"],["speak","مکالمه"],["story","داستان تعاملی"],["games","بازی‌ها"],["mistakes","باشگاه اشتباه‌ها"],["test","آزمون"],["progress","پیشرفت من"]];
+const VIEWS=[["home","خانه"],["vocab","واژگان"],["grammar","گرامر"],["listen","شنیداری"],["speak","مکالمه"],["story","داستان تعاملی"],["games","بازی‌ها"],["mistakes","باشگاه اشتباه‌ها"],["test","آزمون"],["progress","پیشرفت من"],["about","درباره پروژه"]];
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");
 document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
 window.scrollTo({top:0,behavior:"smooth"});
-if(v==="mistakes")renderMistakes();if(v==="progress")renderProgress();if(v==="test")renderTestSummary()}
+if(v==="mistakes")renderMistakes();if(v==="progress"){renderProgress();renderReport()}if(v==="test")renderTestSummary();if(v==="home")renderDashboard()}
 $("nav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join("");
 document.querySelector('#nav button[data-v="home"]').classList.add("on");
 const CARDS=[["vocab","واژگان","۷۲ لغت در ۶ موضوع با معنی، فونتیک، جمله مثال و تلفظ صوتی + فلش‌کارت و تست."],
 ["grammar","گرامر","۶ درس کلیدی پایه هشتم با قاعده، جدول، مثال صوتی و تست با توضیح."],
 ["listen","شنیداری","۱۲ تمرین شنیداری با پخش عادی و آهسته و سؤال درک مطلب."],
-["speak","مکالمه و تلفظ","تمرین تلفظ با میکروفون و سنجش دقت + مکالمه‌های روزمره."],
+["speak","مکالمه و تلفظ","تمرین مکالمه با میکروفون و سنجش تطابق گفتار با متن + مکالمه‌های روزمره."],
 ["story","داستان تعاملی","تو شخصیت اصلی هستی؛ انتخاب‌هایت مسیر و پایان داستان را می‌سازد."],
 ["games","بازی‌های آموزشی","تطبیق، حافظه، حدس لغت، جمله‌سازی و چالش زمان‌دار."],
-["mistakes","باشگاه اشتباه‌ها","تمرین هوشمند بر اساس اشتباه‌های خودت تا وقتی کامل یاد بگیری."],
+["mistakes","باشگاه اشتباه‌ها","تمرین تطبیقی بر اساس مهارت، سختی و تعداد تلاش‌های خودت."],
 ["test","آزمون قبل و بعد","سنجش سطح شروع و نمایش پیشرفت واقعی تو."],
 ["progress","پیشرفت من","امتیاز، سطح، مأموریت‌ها و نشان‌ها."]];
 $("homeCards").innerHTML=CARDS.map(c=>`<div class="card"><span class="tag">بخش آموزشی</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="row"><button class="btn small" onclick="show('${c[0]}')">ورود به بخش</button></div></div>`).join("");
@@ -423,7 +482,7 @@ return `<div class="card"><span class="tag">${w[4]}</span><div class="word en">$
 <div class="row"><button class="iconbtn" onclick="speak('${w[0]}')">پخش تلفظ</button><button class="iconbtn" onclick="speak('${w[3].replace(/'/g,"\\'")}')">پخش جمله</button>
 <button class="iconbtn${known?" done":""}" onclick="toggleKnown('${w[0]}')">${known?"یاد گرفتم ✓":"یاد گرفتم"}</button></div></div>`}).join("");
 $("knownCount").textContent=S.known.length+" از ۷۲ لغت یاد گرفته شده"}
-function toggleKnown(w){if(S.known.includes(w))S.known=S.known.filter(x=>x!==w);else{S.known.push(w);addPoints(2)}
+function toggleKnown(w){if(S.known.includes(w))S.known=S.known.filter(x=>x!==w);else{S.known.push(w);scheduleReview(w);addPoints(2)}
 save();renderWords();if(S.known.length>=10)completeMission("words10")}
 let flashList=[],flashIdx=0;
 function startFlash(){flashList=shuffle(WORDS.filter(w=>curCat==="همه"||w[4]===curCat));flashIdx=0;renderFlash()}
@@ -446,20 +505,22 @@ else{$("vqFb").textContent="نه، معنی درست «"+mean+"» است. این
 addMistake({q:"معنی «"+correct+"» چیست؟",o:[mean,...pick(WORDS.filter(x=>x[1]!==mean),3).map(x=>x[1])],a:0,src:"واژگان"})}
 setTimeout(vocabQuiz,1800)}
 /* ---------- Mistakes ---------- */
-function addMistake(m){const key=m.q;if(S.mistakes.some(x=>x.q===key))return;
+function skillOf(src){src=src||"";if(src.includes("واژگان")||src.includes("لغت")||src.includes("چالش"))return"واژگان";if(src.includes("گرامر"))return"گرامر";if(src.includes("شنیداری"))return"شنیداری";if(src.includes("داستان"))return"داستان و درک مطلب";if(src.includes("آزمون"))return"آزمون";return"عمومی"}
+function addMistake(m){const key=m.q;const ex=S.mistakes.find(x=>x.q===key);
+if(ex){ex.attempts=(ex.attempts||1)+1;ex.difficulty=Math.min(5,(ex.difficulty||2)+1);ex.lastSeen=Date.now();ex.nextReview=Date.now();save();return}
 const opts=shuffle(m.o.map((t,i)=>({t,ok:i===m.a})));
-S.mistakes.push({q:m.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),src:m.src||"تمرین"});save()}
+S.mistakes.push({q:m.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),src:m.src||"تمرین",skill:skillOf(m.src),difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now()});save()}
 function renderMistakes(){const a=$("mistakeArea");
 if(!S.mistakes.length){a.innerHTML=`<div class="panel center"><h3>هیچ اشتباهی ثبت نشده</h3><p class="mut">در تست‌ها و بازی‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا دوباره تمرینش کنی.</p></div>`;return}
-a.innerHTML=`<p class="sub">${S.mistakes.length} سؤال برای تمرین مجدد داری.</p>`+S.mistakes.map((m,i)=>
-`<div class="panel" style="margin-bottom:14px"><span class="tag">${esc(m.src)}</span><h3>${esc(m.q)}</h3>
+a.innerHTML=`<p class="sub">${S.mistakes.length} سؤال برای تمرین مجدد داری؛ اول سؤال‌های سررسیدشده و سخت‌تر می‌آیند.</p>`+S.mistakes.map((m,i)=>({m,i})).sort((x,y)=>((x.m.nextReview||0)-(y.m.nextReview||0))||((y.m.difficulty||2)-(x.m.difficulty||2))).map(({m,i})=>
+`<div class="panel" style="margin-bottom:14px"><span class="tag">${esc(m.src)}</span> <span class="tag">مهارت: ${esc(m.skill||"عمومی")}</span> <span class="tag">سختی: ${"●".repeat(m.difficulty||2)}${"○".repeat(5-(m.difficulty||2))}</span><h3>${esc(m.q)}</h3><p class="meta">تلاش‌ها: ${m.attempts||1} · ${(m.nextReview||0)<=Date.now()?"سررسید مرور رسیده":"مرور بعدی: "+new Date(m.nextReview).toLocaleDateString("fa-IR")}</p>
 <div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="answerMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>
 <div class="feedback" id="mf${i}"></div></div>`).join("")}
 function answerMistake(i,j,btn){const m=S.mistakes[i];if(!m)return;const ok=j===m.a;
 btn.classList.add(ok?"right":"wrong");
 if(ok){$("mf"+i).textContent="درست شد! از فهرست اشتباه‌ها حذف می‌شود. +۵ امتیاز";$("mf"+i).className="feedback ok";
 S.mistakes.splice(i,1);S.fixed++;addPoints(5);save();if(S.fixed>=5)completeMission("mistake");setTimeout(renderMistakes,900)}
-else{$("mf"+i).textContent="هنوز نه. یک بار دیگر فکر کن.";$("mf"+i).className="feedback no"}}
+else{m.attempts=(m.attempts||1)+1;m.difficulty=Math.min(5,(m.difficulty||2)+1);m.lastSeen=Date.now();m.nextReview=Date.now();save();$("mf"+i).textContent="هنوز نه؛ این سؤال سخت‌تر علامت خورد و زودتر دوباره می‌آید.";$("mf"+i).className="feedback no"}}
 /* ---------- Grammar ---------- */
 $("grammarList").innerHTML=GRAMMAR.map((g,gi)=>`<div class="panel" style="margin-bottom:16px">
 <span class="tag">درس ${gi+1} از ۶</span><h3 style="font-size:20px">${g.title}</h3>
@@ -494,7 +555,7 @@ $("listenArea").innerHTML=`<div class="panel"><span class="tag">تمرین ${lis
 <div class="row"><button class="btn small ghost" onclick="listenIdx=(listenIdx-1+LISTEN.length)%LISTEN.length;renderListen()">قبلی</button>
 <button class="btn small" onclick="listenIdx=(listenIdx+1)%LISTEN.length;renderListen()">بعدی</button></div></div>`}
 function answerListen(j,btn){const it=LISTEN[listenIdx];const ok=j===it.a;btn.classList.add(ok?"right":"wrong");
-$("listenFb").innerHTML=(ok?"آفرین! درست شنیدی. +۱۰ امتیاز":"نه، پاسخ درست «"+it.o[it.a]+"» بود.")+`<br><span class="en" style="color:var(--muted)">${it.t}</span>`;
+$("listenFb").innerHTML=(ok?"آفرین! درست شنیدی. +۱۰ امتیاز":"نه، پاسخ درست «"+it.o[it.a]+"» بود.")+`<br><span class="meta">متن شنیداری (Transcript):</span> <span class="en" style="color:var(--muted)">${it.t}</span>`;
 $("listenFb").className="feedback "+(ok?"ok":"no");
 if(ok&&!S.listenDone.includes(listenIdx)){S.listenDone.push(listenIdx);addPoints(10);save();
 if(S.listenDone.length>=5)completeMission("listen5")}
@@ -526,7 +587,7 @@ r.onresult=e=>{const said=e.results[0][0].transcript.toLowerCase().replace(/[^a-
 const target=SPEAK[speakIdx][0].toLowerCase().replace(/[^a-z ]/g,"").trim();
 const tw=target.split(" "),sw=new Set(said.split(" "));
 const hit=tw.filter(w=>sw.has(w)).length,pct=Math.round(hit/tw.length*100);
-$("speakFb").innerHTML=`شنیدم: <span class="en">“${esc(said)}”</span> — دقت تلفظ: ${pct}٪`;
+$("speakFb").innerHTML=`شنیدم: <span class="en">“${esc(said)}”</span> — تطابق گفتار با متن: ${pct}٪ (نمره تشخیص گفتار مرورگر، نه ارزیابی دقیق تلفظ)`;
 $("speakFb").className="feedback "+(pct>=70?"ok":"no");if(pct>=70)speakDone(true)};
 r.onerror=()=>{$("speakFb").textContent="صدا دریافت نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"};
 try{r.start()}catch(e){}}
@@ -721,10 +782,51 @@ $("perfSummary").innerHTML=`
 آزمون ورودی: ${S.pre===null?"—":S.pre+"/۱۵"} · آزمون پایانی: ${S.post===null?"—":S.post+"/۱۵"}</p>`}
 function resetAll(){if(!confirm("همه پیشرفت پاک شود؟"))return;
 localStorage.removeItem("lingoland2");
-S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false};
+S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false,review:[]};
 save();renderWords();renderListen();renderSpeak();renderStoryStart();renderTestSummary();hud();toast("پیشرفت پاک شد؛ از اول شروع کن")}
+
+/* ---------- Dashboard, spaced repetition, report ---------- */
+const SRS_DAYS=[1,3,7,14,30];
+function scheduleReview(word){const ex=S.review.find(r=>r.word===word);
+if(ex){ex.stage=Math.min(SRS_DAYS.length-1,(ex.stage||0)+1);ex.due=Date.now()+SRS_DAYS[ex.stage]*864e5}
+else S.review.push({word,stage:0,due:Date.now()+864e5});save()}
+function dueReviews(){return S.review.filter(r=>r.due<=Date.now())}
+function skillMastery(){return[
+["واژگان",Math.round(S.known.length/72*100),"vocab"],
+["گرامر",Math.round(S.grammarDone.length/6*100),"grammar"],
+["شنیداری",Math.round(S.listenDone.length/12*100),"listen"],
+["مکالمه",Math.round(S.speakDone.length/12*100),"speak"],
+["داستان و بازی",Math.min(100,(S.storyDone?50:0)+Math.min(50,S.gameWins*17)),"story"]]}
+function renderDashboard(){const sb=$("skillBars");if(!sb)return;
+const skills=skillMastery();
+sb.innerHTML=skills.map(s=>`<div class="skillrow"><div class="lab"><b>${s[0]}</b><span>${s[1]}٪ تسلط</span></div><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join("");
+const weak=[...skills].sort((a,b)=>a[1]-b[1])[0];const due=dueReviews();
+let title,desc,view;
+if(S.pre===null){title="آزمون ورودی";desc="اول سطح شروع را مشخص کن تا پیشرفتت قابل سنجش شود.";view="test"}
+else if(due.length){title="مرور فاصله‌دار";desc=due.length+" لغت سررسید مرور دارد؛ همین حالا مرورشان کن تا فراموش نشوند.";view="home"}
+else if(S.mistakes.length>=3){title="باشگاه اشتباه‌ها";desc=S.mistakes.length+" سؤال اشتباه منتظر تمرین تطبیقی است.";view="mistakes"}
+else{title="تقویت "+weak[0];desc="ضعیف‌ترین مهارت فعلی تو "+weak[0]+" با "+weak[1]+"٪ تسلط است؛ تمرین بعدی از همین بخش باشد.";view=weak[2]}
+$("nextTitle").textContent=title;$("nextDesc").textContent=desc;
+$("nextBtn").onclick=()=>show(view);
+const ra=$("reviewArea");if(!ra)return;
+if(!S.review.length){ra.innerHTML='<p class="meta">هنوز لغتی در صف مرور نیست؛ در بخش واژگان چند لغت را «یاد گرفتم» علامت بزن.</p>';return}
+const items=[...S.review].sort((a,b)=>a.due-b.due).slice(0,5);
+ra.innerHTML=items.map(r=>{const w=WORDS.find(x=>x[0]===r.word);const isDue=r.due<=Date.now();
+return `<div class="reviewitem"><div><b class="en">${esc(r.word)}</b> <span class="meta">${w?esc(w[1]):""}</span><div class="${isDue?"due":"meta"}">${isDue?"سررسید مرور رسیده":"مرور بعدی: "+new Date(r.due).toLocaleDateString("fa-IR")} · مرحله ${(r.stage||0)+1}</div></div>
+${isDue?`<button class="iconbtn" onclick="reviewDone('${esc(r.word)}')">بلدم ✓</button>`:""}</div>`}).join("")}
+function reviewDone(word){scheduleReview(word);addPoints(3);toast("آفرین! مرور بعدی دیرتر برنامه‌ریزی شد. +۳ امتیاز");renderDashboard()}
+function renderReport(){const el=$("learningReport");if(!el)return;
+const skills=skillMastery();const best=[...skills].sort((a,b)=>b[1]-a[1])[0];const weak=[...skills].sort((a,b)=>a[1]-b[1])[0];
+el.innerHTML=`<div class="reportgrid">
+<div class="stat"><b>${S.points}</b><span>امتیاز کل · سطح ${level()}</span></div>
+<div class="stat"><b>${S.pre===null?"—":S.pre+"/۱۵"}</b><span>آزمون ورودی</span></div>
+<div class="stat"><b>${S.post===null?"—":S.post+"/۱۵"}</b><span>آزمون پایانی</span></div>
+<div class="stat"><b>${dueReviews().length}</b><span>مرور سررسیدشده</span></div></div>
+<p class="mut">قوی‌ترین مهارت: <b style="color:var(--text)">${best[0]} (${best[1]}٪)</b> · نیازمند تمرین: <b style="color:var(--text)">${weak[0]} (${weak[1]}٪)</b><br>
+لغت یادگرفته: ${S.known.length} از ۷۲ · گرامر کامل: ${S.grammarDone.length} از ۶ · شنیداری: ${S.listenDone.length} از ۱۲ · مکالمه: ${S.speakDone.length} از ۱۲<br>
+اشتباه اصلاح‌شده: ${S.fixed} · اشتباه باقی‌مانده: ${S.mistakes.length} · برد بازی: ${S.gameWins} · نشان: ${S.badges.length} از ${BADGES.length}</p>`}
 /* ---------- Init ---------- */
-renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();hud();
+renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();hud();
 </script>
 </body>
 </html>
