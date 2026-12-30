@@ -334,7 +334,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <section class="view" id="view-speak">
 <h2 class="sec">مکالمه و تلفظ</h2>
 <p class="sub">جمله را گوش کن، بعد با میکروفون تکرارش کن تا «تطابق گفتار با متن» سنجیده شود؛ این نمره تشخیص گفتار مرورگر است، نه ارزیابی دقیق تلفظ انسانی. اگر میکروفون پشتیبانی نشود، خودارزیابی کن.</p>
-<div id="speakArea"></div>
+<div id="speakArea"></div><div class="panel" id="capsuleArea" style="margin-top:22px"></div>
 <h3 style="margin:26px 0 10px">مکالمه‌های روزمره</h3>
 <div class="grid" id="dialogGrid"></div>
 </section>
@@ -373,7 +373,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <div class="row"><button class="btn small ghost" onclick="resetAll()">شروع دوباره (پاک‌کردن پیشرفت)</button></div></div>
 </div>
 <div class="panel" style="margin-top:22px"><span class="tag">گزارش یادگیری</span><h3 style="font-size:20px">کارنامه LingoLand</h3><div id="learningReport"></div>
-<div class="row"><button class="btn small ghost" onclick="window.print()">چاپ / ذخیره گزارش</button></div></div>
+<div class="row"><button class="btn small ghost" onclick="window.print()">چاپ / ذخیره گزارش</button></div><div id="capsuleCompare" style="margin-top:18px"></div></div>
 <h3 style="margin:26px 0 12px">نشان‌ها</h3>
 <div class="badgegrid" id="badgeGrid"></div>
 </section>
@@ -643,7 +643,7 @@ function toggleMenu(btn){const h=$("siteHeader");const open=h.classList.toggle("
 function show(v){const h=$("siteHeader");if(h)h.classList.remove("open");const mb=document.querySelector(".menuBtn");if(mb)mb.setAttribute("aria-expanded","false");document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");
 document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
 window.scrollTo({top:0,behavior:"smooth"});
-if(v==="mistakes")renderMistakes();if(v==="progress"){renderProgress();renderReport()}if(v==="test")renderTestSummary();if(v==="home")renderDashboard()}
+if(v==="mistakes")renderMistakes();if(v==="speak")renderCapsule();if(v==="progress"){renderProgress();renderReport();renderCapsule()}if(v==="test")renderTestSummary();if(v==="home")renderDashboard()}
 $("nav").innerHTML=NAV_GROUPS.map(g=>`<div class="navgroup">${g[0]?`<span>${g[0]}</span>`:""}${g.slice(1).map(v=>`<button data-v="${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join("")}</div>`).join("");
 document.querySelector('#nav button[data-v="home"]').classList.add("on");
 const CARDS=[["vocab","واژگان","۷۲ لغت در ۶ موضوع با معنی، فونتیک، جمله مثال و تلفظ صوتی + فلش‌کارت و تست."],
@@ -1062,8 +1062,50 @@ el.innerHTML=`<div class="reportgrid">
 ${skills.map(x=>x.name+": تکمیل "+x.completion+"٪ · تسلط "+(x.mastery===null?"داده کافی نیست":x.mastery+"٪")+" (اطمینان "+x.confidence+"، n="+x.evidence+")").join(" · ")}<br>
 ${pre?"ورودی مهارتی:<br>"+fmtSkills(pre.skills):""}${post?"<br>پایانی مهارتی:<br>"+fmtSkills(post.skills):""}<br>
 اشتباه اصلاح‌شده: ${S.fixed} · در انتظار بازآزمایی: ${S.correctedMistakes.length} · اشتباه فعال: ${S.mistakes.length} · نشان: ${S.badges.length} از ${BADGES.length}</p>`}
+
+/* ---------- Voice time capsule (IndexedDB, consent-first) ---------- */
+const CAPSULE_SENTENCE="Hello, I am learning English and I can speak with confidence.";
+let capsuleRecorder=null,capsuleChunks=[],capsuleSlot=null,capsuleUrls={};
+function capsuleDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("IndexedDB unsupported"));const r=indexedDB.open("lingoland-capsule",1);r.onupgradeneeded=()=>r.result.createObjectStore("recordings",{keyPath:"slot"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function capsulePut(slot,blob,source){const db=await capsuleDB();return new Promise((res,rej)=>{const tx=db.transaction("recordings","readwrite");tx.objectStore("recordings").put({slot,blob,source:source||"microphone",sentence:CAPSULE_SENTENCE,date:Date.now()});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function capsuleGet(slot){try{const db=await capsuleDB();return await new Promise((res,rej)=>{const q=db.transaction("recordings").objectStore("recordings").get(slot);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+async function capsuleDelete(slot){const db=await capsuleDB();return new Promise((res,rej)=>{const tx=db.transaction("recordings","readwrite");tx.objectStore("recordings").delete(slot);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+function capsuleConsent(){const c=$("capsuleConsent");return c&&c.checked}
+async function capsuleRecord(slot){const msg=$("capsuleMsg");
+if(!capsuleConsent()){msg.textContent="اول رضایت ضبط و ذخیره محلی را تیک بزن؛ بدون رضایت میکروفون روشن نمی‌شود.";return}
+if(!navigator.mediaDevices||!window.MediaRecorder){msg.innerHTML="مرورگر ضبط مستقیم را پشتیبانی نمی‌کند؛ از گزینه جایگزین پایین، فایل صوتی انتخاب کن یا بازتاب متنی بنویس.";return}
+try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});capsuleChunks=[];capsuleSlot=slot;capsuleRecorder=new MediaRecorder(stream);
+capsuleRecorder.ondataavailable=e=>{if(e.data.size)capsuleChunks.push(e.data)};
+capsuleRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());try{await capsulePut(slot,new Blob(capsuleChunks,{type:capsuleRecorder.mimeType||"audio/webm"}),"microphone");toast("کپسول صوتی ذخیره شد")}catch(e){msg.textContent="ذخیره در IndexedDB ممکن نشد؛ فایل صوتی را به‌عنوان جایگزین انتخاب کن."}renderCapsule()};
+capsuleRecorder.start();msg.textContent="در حال ضبط… جمله را بخوان و بعد «پایان ضبط» را بزن.";$("capsuleStop").disabled=false}
+catch(e){msg.innerHTML="دسترسی میکروفون داده نشد. اشکالی ندارد: فایل صوتی انتخاب کن یا بازتاب متنی بنویس؛ هیچ صدایی ضبط نشد."}}
+function capsuleStop(){if(capsuleRecorder&&capsuleRecorder.state!=="inactive")capsuleRecorder.stop()}
+async function capsuleUpload(slot,input){const f=input.files&&input.files[0];if(!f)return;if(!capsuleConsent()){$("capsuleMsg").textContent="اول رضایت ذخیره محلی را تیک بزن.";input.value="";return}
+try{await capsulePut(slot,f,"file");toast("فایل صوتی در کپسول ذخیره شد")}catch(e){$("capsuleMsg").textContent="ذخیره فایل ممکن نشد."}renderCapsule()}
+async function capsuleText(slot){if(!capsuleConsent()){$("capsuleMsg").textContent="اول رضایت ذخیره محلی را تیک بزن.";return}const t=$("capsuleText").value.trim();if(!t)return;
+try{await capsulePut(slot,new Blob([t],{type:"text/plain"}),"text");toast("بازتاب متنی ذخیره شد")}catch(e){}renderCapsule()}
+async function capsuleRemove(slot){try{await capsuleDelete(slot)}catch(e){}renderCapsule()}
+async function renderCapsule(){const el=$("capsuleArea"),cmp=$("capsuleCompare");const base=await capsuleGet("baseline"),fin=await capsuleGet("final");
+const player=(r,label)=>{if(!r)return `<div class="judgestat" style="background:var(--surface2);border-radius:12px;padding:12px"><b>${label}</b><p class="mut">هنوز ضبط نشده</p></div>`;
+if(capsuleUrls[r.slot])URL.revokeObjectURL(capsuleUrls[r.slot]);capsuleUrls[r.slot]=URL.createObjectURL(r.blob);
+const body=r.source==="text"?`<p class="mut">بازتاب متنی ذخیره شده است.</p>`:`<audio controls preload="metadata" style="width:100%" src="${capsuleUrls[r.slot]}"></audio>`;
+return `<div style="background:var(--surface2);border-radius:12px;padding:12px"><b>${label}</b><p class="meta">${new Date(r.date).toLocaleString("fa-IR")} · ${r.source==="text"?"متن":r.source==="file"?"فایل صوتی":"میکروفون"}</p>${body}<div class="row"><button class="iconbtn" onclick="capsuleRemove('${r.slot}')">حذف این ضبط</button></div></div>`};
+if(el)el.innerHTML=`<span class="tag">کپسول زمان صوتی</span><h3 style="font-size:20px;margin:8px 0">صدای امروزت را برای آینده نگه دار</h3>
+<p class="sub">جمله ثابت را اول مسیر و بعد از آزمون پایانی ضبط کن تا پیشرفت گفتارت را با گوش خودت مقایسه کنی:</p><p class="en" dir="ltr" style="font-size:18px;font-weight:700">${CAPSULE_SENTENCE}</p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><input type="checkbox" id="capsuleConsent" style="width:22px;height:22px;flex:0 0 auto"><span>رضایت می‌دهم صدایم فقط روی همین دستگاه و مرورگر در IndexedDB ذخیره شود؛ به سرور ارسال نمی‌شود و هر وقت بخواهم حذفش می‌کنم.</span></label>
+<div class="row"><button class="btn small" onclick="capsuleRecord('baseline')">ضبط صدای شروع</button><button class="btn small ghost" onclick="capsuleRecord('final')">ضبط صدای پایانی</button><button class="btn small ghost" id="capsuleStop" disabled onclick="capsuleStop()">پایان ضبط</button><button class="iconbtn" onclick="speak('${CAPSULE_SENTENCE}')">شنیدن جمله نمونه</button></div>
+<p class="feedback" id="capsuleMsg" aria-live="polite"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">${player(base,"صدای شروع")}${player(fin,"صدای پایانی")}</div>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">اگر میکروفون اجازه نداد: راه جایگزین</summary>
+<p class="mut">فایل صوتی از گوشی انتخاب کن یا بازتاب متنی بنویس؛ هر دو با همان رضایت و فقط محلی ذخیره می‌شوند.</p>
+<div class="row"><label class="iconbtn">فایل صدای شروع<input type="file" accept="audio/*" hidden onchange="capsuleUpload('baseline',this)"></label><label class="iconbtn">فایل صدای پایانی<input type="file" accept="audio/*" hidden onchange="capsuleUpload('final',this)"></label></div>
+<textarea id="capsuleText" rows="3" style="width:100%;margin-top:10px" placeholder="امروز چطور این جمله را می‌خوانم؟ کجاها سخت است؟"></textarea>
+<div class="row"><button class="iconbtn" onclick="capsuleText('baseline')">ذخیره متن شروع</button><button class="iconbtn" onclick="capsuleText('final')">ذخیره متن پایانی</button></div></details>`;
+if(cmp){const unlocked=!!(S.testResults&&S.testResults.post);cmp.innerHTML=`<h3 style="font-size:18px">مقایسه کپسول زمان صوتی</h3>`+(unlocked?
+`<p class="mut">آزمون پایانی انجام شده؛ صدای شروع و پایانی را کنار هم گوش کن و تفاوت روانی و اعتمادبه‌نفس را بسنج.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">${player(base,"قبل")}${player(fin,"بعد")}</div>`:
+`<p class="mut">مقایسه قبل و بعد بعد از انجام آزمون پایانی باز می‌شود. تا آن زمان صدای شروع را در بخش مکالمه ضبط کن.</p>`)}}
 /* ---------- Init ---------- */
-renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();hud();
+renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();renderCapsule();hud();
 </script>
 <!-- LingoLand colorful theme: این کل متن را درست بالای </body> در index.html بگذار -->
 <style>
@@ -1097,13 +1139,24 @@ h2.sec{color:#4C1D95}
 #llCity g[role=button]:focus-visible .pill2,#llCity g[role=button]:hover .pill2{fill:#FFD84D}
 #llCity .wave{transform-box:fill-box;transform-origin:center;animation:llw 2.6s ease-out infinite}@keyframes llw{from{transform:scale(.3);opacity:1}to{transform:scale(2.2);opacity:0}}
 #llCity .win{animation:llon .4s both}@keyframes llon{from{opacity:0}}
+#llCity .fog{pointer-events:none;transition:opacity .8s}
+#llCity .fogblob{animation:llfog 7s ease-in-out infinite alternate}
+@keyframes llfog{from{transform:translateX(-12px)}to{transform:translateX(14px)}}
+#llJudge{margin-top:14px;background:rgba(255,255,255,.96);color:#211A4D;border-radius:16px;padding:18px;text-align:right}
+#llJudge h3{margin:0 0 8px}#llJudge .opts{display:grid;gap:10px;margin-top:12px}
+#llJudge .opt{width:100%;min-height:48px;text-align:right}
+#llJudge .judgegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+#llJudge .judgestat{background:#F1ECFF;border-radius:12px;padding:12px}
+#llCity .cityactions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:560px){#llCity{padding:12px}#llJudge{padding:14px}#llCity .cityactions .btn{width:100%}}
+
 </style>
 <script>
 (function(){
 const box=document.createElement("div");box.id="llCity";
 document.querySelector("#view-home .hero").after(box);
 const P=(a,f)=>`<polygon points="${a.map(p=>p.join(",")).join(" ")}" fill="${f}"/>`;
-const mix=(a,b,k,dy)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-dy];
+const mix=(a,b,k,dy)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-dy];let judgeLit=0,lastMistakes=-1;
 function draw(){
 const B=[["vocab","کتابخانه",-1,-1,.9,"#14B8A6",S.known.length/72],
 ["grammar","مدرسه",0,-1,.85,"#F59E0B",S.grammarDone.length/6],
@@ -1118,7 +1171,7 @@ const t=100,s=62,cx=350,cy=290;
 const all=B.reduce((n,b)=>n+(b[6]||0),0)/8;
 let body="",tags="";for(let i=0;i<60;i++)body+=`<circle cx="${70+(i*97)%560}" cy="${(i*53)%250-70}" r="1.5" fill="#fff"/>`;body+=P([[350,150],[630,290],[350,430],[70,290]],"rgba(0,0,0,.25)");
 B.forEach(([id,name,gx,gy,h,col,p])=>{
-if(id==="tower"){body+=`<path d="M${cx-30} ${cy}L${cx} ${cy-300}L${cx+30} ${cy}M${cx-20} ${cy-100}H${cx+20}M${cx-11} ${cy-190}H${cx+11}" stroke="#fff" stroke-width="5" fill="none"/>`+[24,40,56].map((r,i)=>`<circle class="wave" style="animation-delay:${i*.87}s" cx="${cx}" cy="${cy-300}" r="${r}" fill="none" stroke="#FFD84D" stroke-width="3" opacity="${Math.max(.12,all-i*.2)}"/>`).join("")+`<circle cx="${cx}" cy="${cy-300}" r="13" fill="#FFD84D"/>`;return}
+if(id==="tower"){body+=`<path d="M${cx-30} ${cy}L${cx} ${cy-300}L${cx+30} ${cy}M${cx-20} ${cy-100}H${cx+20}M${cx-11} ${cy-190}H${cx+11}" stroke="#fff" stroke-width="5" fill="none"/>`+[24,40,56].map((r,i)=>`<circle class="wave" style="animation-delay:${i*.87}s" cx="${cx}" cy="${cy-300}" r="${r}" fill="none" stroke="#FFD84D" stroke-width="3" opacity="${Math.min(1,Math.max(.12,all-i*.2)+judgeLit*.35)}"/>`).join("")+`<circle cx="${cx}" cy="${cy-300}" r="13" fill="#FFD84D"/>`;return}
 const x=cx+(gx-gy)*t,y=cy+(gx+gy)*t/2,H=h*t,L=[x-s,y],F=[x,y+s/2],R=[x+s,y],K=[x,y-s/2],up=q=>[q[0],q[1]-H];
 let g=P([L,F,up(F),up(L)],col)+P([F,R,up(R),up(F)],col)+P([F,R,up(R),up(F)],"rgba(0,0,0,.22)")+P([up(L),up(F),up(R),up(K)],col)+P([up(L),up(F),up(R),up(K)],"rgba(255,255,255,.35)");
 let n=0;[[L,F],[F,R]].forEach(([a,b])=>{for(let r=0;r<4;r++)for(let k=0;k<3;k++){const u=.14+k*.3,y0=H*(.12+r*.21),y1=y0+H*.11;
@@ -1126,12 +1179,29 @@ g+=P([mix(a,b,u,y0),mix(a,b,u+.16,y0),mix(a,b,u+.16,y1),mix(a,b,u,y1)],p*24>n++?
 const ly=y-H-s/2-4;
 body+=`<g data-v="${id}">${g}</g>`;
 tags+=`<g data-v="${id}" role="button" tabindex="0" aria-label="${name}، ${Math.round(p*100)} درصد"><rect class="pill2" x="${x-66}" y="${ly-17}" width="132" height="34" rx="17" fill="#fff"/><text x="${x}" y="${ly+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#211A4D">${name}</text></g>`});
-box.innerHTML=`<b style="font-size:22px">${all===1?"سیگنال برگشت!":"شهر LingoLand"}</b><div>با پیشرفت تو، چراغ‌ها روشن می‌شوند: ${Math.round(all*100)}٪</div><svg viewBox="70 -70 560 500" role="group" aria-label="نقشه بخش‌ها">${body}${tags}</svg>`}
+const fogN=Math.min(14,S.mistakes.length*2),fogO=S.mistakes.length?Math.min(.78,.28+S.mistakes.length*.07):0;
+let fog="";for(let i=0;i<fogN;i++){const fx=120+(i*83)%500,fy=90+(i*47)%300;fog+=`<ellipse class="fogblob" style="animation-delay:${i*.45}s" cx="${fx}" cy="${fy}" rx="${62+(i%3)*18}" ry="${24+(i%2)*8}" fill="#E9E4FF"/>`}
+if(S.mistakes.length)fog+=`<g aria-hidden="true"><circle cx="350" cy="118" r="34" fill="#2A2356" opacity=".88"/><circle cx="338" cy="112" r="6" fill="#FFD84D"/><circle cx="362" cy="112" r="6" fill="#FFD84D"/><path d="M334 134 Q350 124 366 134" stroke="#FFD84D" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+box.innerHTML=`<b style="font-size:22px">${all===1||judgeLit?"سیگنال برگشت!":"شهر LingoLand"}</b><div>با پیشرفت تو، چراغ‌ها روشن می‌شوند: ${Math.round(all*100)}٪</div><div aria-live="polite">${S.mistakes.length?`هیولای مه ${S.mistakes.length} اشتباه فعال روی شهر انداخته؛ با اصلاح و بازآزمایی درست، مه کنار می‌رود.`:"مه‌ای روی شهر نیست؛ همه اشتباه‌های فعال اصلاح شده‌اند."}</div><svg viewBox="70 -70 560 500" role="group" aria-label="نقشه بخش‌ها">${body}${tags}<g class="fog" opacity="${fogO}">${fog}</g></svg><div class="cityactions"><button class="btn" id="llJudgeBtn" type="button">لحظه داور: دموی سه‌سؤالی</button>${S.mistakes.length?'<button class="btn ghost" id="llFogBtn" type="button">رفتن به باشگاه اشتباه‌ها</button>':""}</div><div id="llJudge" hidden></div>`;
+const jb=box.querySelector("#llJudgeBtn");if(jb)jb.onclick=startJudge;const fb=box.querySelector("#llFogBtn");if(fb)fb.onclick=()=>show("mistakes")}
+
+const JUDGE_QS=[
+{skill:"واژگان",q:"معنی «library» چیست؟",o:["کتابخانه","بیمارستان","ایستگاه"],a:0,why:"library یعنی کتابخانه؛ همان ساختمانی که در شهر روشن می‌شود."},
+{skill:"گرامر",q:"کدام جمله درست است؟",o:["She go to school every day.","She goes to school every day.","She going to school every day."],a:1,why:"برای سوم‌شخص مفرد در حال ساده، فعل s می‌گیرد: goes."},
+{skill:"شنیداری و درک مطلب",q:"اگر بشنوی «The tower is next to the library» برج کجاست؟",o:["دور از کتابخانه","کنار کتابخانه","داخل کتابخانه"],a:1,why:"next to یعنی کنارِ؛ برج کنار کتابخانه است."}];
+let judgeIdx=0,judgeScore=0,judgeAnswers=[];
+function startJudge(){judgeIdx=0;judgeScore=0;judgeAnswers=[];judgeLit=0;renderJudge()}
+function renderJudge(){const el=box.querySelector("#llJudge");if(!el)return;el.hidden=false;
+if(judgeIdx>=JUDGE_QS.length){judgeLit=Math.max(.35,judgeScore/JUDGE_QS.length);const rows=(typeof skillRows==="function")?skillRows():[];
+el.innerHTML=`<h3>کارنامه لحظه داور</h3><p>برج با پاسخ‌های تو روشن شد؛ امتیاز دمو: <b>${judgeScore} از ${JUDGE_QS.length}</b>. این همان چرخه پروژه است: پاسخ، بازخورد، ثبت اشتباه، مرور و گزارش.</p><div class="judgegrid">${JUDGE_QS.map((x,i)=>`<div class="judgestat"><b>${x.skill}</b><br>${judgeAnswers[i]?"پاسخ درست":"نیازمند مرور"}<br><span>تسلط دمو: ${judgeAnswers[i]?100:0}٪</span></div>`).join("")}</div><p style="margin-top:12px">تسلط واقعی مهارت‌ها در کارنامه: ${rows.map(r=>r.name+" "+(r.mastery===null?"داده کافی نیست":r.mastery+"٪")+" (n="+r.evidence+")").join(" · ")}</p><div class="cityactions"><button class="btn" type="button" onclick="show('progress')">دیدن کارنامه کامل</button><button class="btn ghost" type="button" id="llJudgeAgain">اجرای دوباره دمو</button></div>`;
+const again=el.querySelector("#llJudgeAgain");if(again)again.onclick=startJudge;draw();const el2=box.querySelector("#llJudge");if(el2){el2.hidden=false;el2.innerHTML=el.innerHTML;const a2=el2.querySelector("#llJudgeAgain");if(a2)a2.onclick=startJudge}return}
+const x=JUDGE_QS[judgeIdx];el.innerHTML=`<h3>لحظه داور · سؤال ${judgeIdx+1} از ${JUDGE_QS.length} · ${x.skill}</h3><p>${x.q}</p><div class="opts">${x.o.map((o,i)=>`<button class="opt" type="button" data-j="${i}">${o}</button>`).join("")}</div><div class="feedback" aria-live="polite"></div>`;
+el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===x.a;judgeAnswers[judgeIdx]=ok;if(ok)judgeScore++;recordEvidence(x.skill==="شنیداری و درک مطلب"?"شنیداری":x.skill,ok);if(!ok)addMistake({q:x.q,o:x.o,a:x.a,src:x.skill});el.querySelectorAll("[data-j]").forEach((z,i)=>{z.disabled=true;z.classList.add(i===x.a?"right":z===b?"wrong":"")});const f=el.querySelector(".feedback");f.className="feedback "+(ok?"ok":"no");f.textContent=(ok?"درست بود. ":"پاسخ درست مشخص شد. ")+x.why;judgeIdx++;setTimeout(renderJudge,1400)})}
 const go=e=>{const g=e.target.closest("[data-v]");if(g)show(g.dataset.v)};
 box.addEventListener("click",go);
 box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
 const oldShow=show;show=v=>{oldShow(v);if(v==="home")draw()};
-draw();
+draw();lastMistakes=S.mistakes.length;setInterval(()=>{if(S.mistakes.length!==lastMistakes){lastMistakes=S.mistakes.length;if(document.querySelector("#view-home").classList.contains("on")&&!box.querySelector("#llJudge:not([hidden])"))draw()}},1000);
 })();
 </script>
 </body>
