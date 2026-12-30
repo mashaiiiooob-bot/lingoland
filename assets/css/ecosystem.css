@@ -43,3 +43,6 @@
 #toast.show{opacity:1}
 
 .plan-chip{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* v7.2 contrast fix: light sheet text stays dark */
+#moreSheet{color:var(--ink)}
+#moreSheet .sheetgrid button{color:var(--ink)}

@@ -70,3 +70,11 @@
 .lchip button{min-width:36px;min-height:36px}
 #llCity{color:#fff}
 .ll3d-label{left:0;top:0}
+/* v7.2 contrast fix: light panels inside the dark city must not inherit white text */
+#llCity .living,#llCity .worldbuilder,#llCity #llJudge{color:var(--ink)}
+#llCity .living h3,#llCity .worldbuilder h3,#llCity #llJudge h3{color:var(--ink)}
+#llCity .living p,#llCity .worldbuilder p,#llCity #llJudge p{color:var(--ink2)}
+#llCity #llJudge .meta{color:var(--mut)}
+#llCity #llJudge .opt{color:var(--ink)}
+#llCity #llJudge .judgestat{color:var(--ink)}
+#llCity .lchip,#llCity .built button{color:var(--ink2)}
