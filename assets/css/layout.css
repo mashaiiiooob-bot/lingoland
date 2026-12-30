@@ -1,27 +1,32 @@
 /* LingoLand OS v7 · llV7Ecosystem · layout: header rail, hero, marquee (frontend-design, canvas-design, magicui, react-bits) */
-/* ---- header rail (desktop sidebar / mobile topbar) ---- */
-#siteHeader{position:fixed;inset:0 auto 0 0;width:264px;z-index:90;padding:22px 18px;
- background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.5); /* liquid-glass-react */
- border-left:1px solid rgba(255,255,255,.8);box-shadow:-12px 0 40px -24px rgba(76,29,149,.5)}
-.hwrap{display:flex;flex-direction:column;gap:18px;height:100%}
-.logo{display:flex;gap:12px;align-items:center}
-.logo .mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
- font:800 26px var(--font-en);background:conic-gradient(from 210deg,var(--vio),var(--pink),var(--amber),var(--teal),var(--vio));
+/* ---- floating top navigation (llV7TopNav) ---- */
+#siteHeader{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1280px,calc(100% - 28px));z-index:100;padding:8px;
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(246,243,255,.68));backdrop-filter:blur(20px) saturate(1.55);
+ border:1px solid rgba(255,255,255,.86);border-radius:999px;box-shadow:0 22px 55px -24px rgba(76,29,149,.48),inset 0 1px 0 rgba(255,255,255,.9)}
+.hwrap{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{display:flex;gap:10px;align-items:center;flex:0 0 auto;padding-inline-start:4px}
+.logo .mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;
+ font:800 23px var(--font-en);background:conic-gradient(from 210deg,var(--vio),var(--pink),var(--amber),var(--teal),var(--vio));
  box-shadow:var(--shadow)}
-.logo b{font-size:21px;letter-spacing:.2px}.logo small{display:block;color:var(--mut);font-size:11.5px;line-height:1.6}
-#nav{display:flex;flex-direction:column;gap:5px;overflow-y:auto;padding-bottom:8px}
-#nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:9px 14px;
- border:1px solid transparent;border-radius:14px;background:transparent;color:var(--ink2);
- font:600 15px var(--font);cursor:pointer;text-align:right;
- transition:all .22s var(--ease-out)} /* emil-kowalski micro-interaction */
-#nav button:hover{background:#fff;transform:translateX(-3px)}
-#nav button:active{transform:scale(.97)} /* animate-ui press */
-#nav button.on{background:linear-gradient(120deg,var(--vio),var(--vio2));color:#fff;box-shadow:var(--shadow)}
-.hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px}
-.pill b{font-variant-numeric:tabular-nums;color:var(--vio)} /* fontsource tabular */
-.menuBtn{display:none}
-main{margin-left:264px;padding:34px clamp(16px,4vw,54px) 70px;max-width:1280px}
+.logo b{font-size:17px;letter-spacing:.2px;white-space:nowrap}.logo small{display:block;color:var(--mut);font-size:10.5px;line-height:1.45;white-space:nowrap}
+#nav{display:flex;align-items:center;justify-content:center;gap:3px;margin-inline:auto;padding:4px;min-width:0;
+ background:rgba(255,255,255,.52);border:1px solid rgba(227,221,251,.9);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+#nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 11px;
+ border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink2);
+ font:700 13.5px var(--font);cursor:pointer;white-space:nowrap;
+ transition:background .22s var(--ease-out),color .22s var(--ease-out),transform .22s var(--ease-out),box-shadow .22s var(--ease-out)}
+#nav button svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav button:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}
+#nav button:active{transform:scale(.97)}
+#nav button.on{background:linear-gradient(120deg,var(--vio),var(--vio2));color:#fff;box-shadow:0 10px 24px -12px rgba(109,40,217,.75)}
+#nav button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#nav .nav-more .chev{font-size:15px;line-height:1;transition:transform .25s var(--ease-spring)}
+#nav .nav-more[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hud{display:flex;gap:6px;flex:0 0 auto}
+.pill{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.pill b{font-variant-numeric:tabular-nums;color:var(--vio)}
+main{width:min(1240px,100%);margin-inline:auto;padding:112px clamp(16px,3.5vw,44px) 70px}
+footer{width:min(1240px,100%);margin-inline:auto;padding:0 clamp(16px,3.5vw,44px) 42px;text-align:center;color:var(--mut);font-size:13px}
 .view{display:none}.view.on{display:block;animation:viewIn .55s var(--ease-out)} /* motion layout enter */
 @keyframes viewIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 /* ---- hero (canvas-design poster + magicui beams + react-bits split text) ---- */
@@ -69,6 +74,5 @@ main{margin-left:264px;padding:34px clamp(16px,4vw,54px) 70px;max-width:1280px}
 @keyframes markGlow{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
 .marquee-track{animation-duration:26s}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.navgroup{margin:8px 0}.navgroup>span{display:block;padding:8px 14px 3px;color:var(--mut);font-size:12px;font-weight:800}
 .view.on .district{animation:districtIn .65s var(--ease-spring) both}
 @keyframes districtIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
