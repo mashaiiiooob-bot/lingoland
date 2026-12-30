@@ -1179,6 +1179,69 @@ document.addEventListener('pointerout',function(e){var el=e.target.closest('.her
 })();
 </script>
 
+
+<style id="llV3Design">
+/* LingoLand v3 — Signal Glass City: taste/ui-ux/frontend/impeccable/emil + magicui/react-bits/animate-ui/liquid-glass principles, motion/gsap easing, lucide-style icons, axe focus */
+:root{--v3-ink:#17123d;--v3-violet:#6d28d9;--v3-indigo:#312e81;--v3-cyan:#06b6d4;--v3-pink:#ec4899;--v3-amber:#ffd84d;--v3-mint:#34d399;--v3-paper:rgba(255,255,255,.82);--v3-line:rgba(109,40,217,.16);--v3-shadow:0 24px 60px rgba(49,46,129,.16),0 4px 16px rgba(49,46,129,.08);--v3-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(900px 520px at 85% -10%,rgba(6,182,212,.28),transparent 60%),
+ radial-gradient(800px 520px at 5% 0%,rgba(236,72,153,.20),transparent 58%),
+ radial-gradient(700px 600px at 50% 110%,rgba(109,40,217,.20),transparent 60%),
+ linear-gradient(180deg,#f3f0ff 0%,#eef6ff 46%,#fff7ed 100%)!important;color:var(--v3-ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(109,40,217,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 72%)}
+header#siteHeader{position:sticky;top:10px;z-index:60;margin:10px auto 0;max-width:1180px;width:calc(100% - 24px);border:1px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 44px rgba(49,46,129,.14)}
+main{position:relative;z-index:1;max-width:1180px}
+.logo .mark{background:linear-gradient(135deg,var(--v3-violet),var(--v3-cyan));box-shadow:0 10px 24px rgba(109,40,217,.35);border-radius:14px}
+.pill{background:rgba(255,255,255,.85)!important;border:1px solid var(--v3-line)!important;box-shadow:0 6px 18px rgba(49,46,129,.08)}
+.hero-city{position:relative;overflow:hidden;border-radius:34px;padding:clamp(28px,6vw,64px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#1e1b6e 0%,#6d28d9 48%,#0e7490 100%);box-shadow:0 34px 80px rgba(49,46,129,.35)}
+.hero-city::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.28),transparent 28%,rgba(6,182,212,.35),transparent 55%);animation:v3spin 18s linear infinite}
+.hero-city::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);filter:blur(10px)}
+.hero-city>*{position:relative;z-index:1}
+.hero-city h1{font-size:clamp(32px,6.2vw,64px)!important;line-height:1.18!important;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.hero-city p{color:rgba(255,255,255,.88)!important;font-size:clamp(16px,2.4vw,20px);max-width:62ch}
+.eyebrow{color:var(--v3-amber)!important;font-weight:800;letter-spacing:.14em}
+@keyframes v3spin{to{transform:rotate(360deg)}}
+.btn{border-radius:16px!important;background:linear-gradient(135deg,var(--v3-amber),#ffb020)!important;color:#231a00!important;border:0!important;box-shadow:0 14px 30px rgba(255,176,32,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .35s var(--v3-ease),box-shadow .35s var(--v3-ease)!important;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(255,176,32,.42)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.86)!important;color:var(--v3-indigo)!important;border:1px solid var(--v3-line)!important;box-shadow:0 8px 22px rgba(49,46,129,.10)}
+.panel,.card,.preview,.stat,.judgestat,.reviewitem{background:var(--v3-paper)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:24px!important;box-shadow:var(--v3-shadow)!important;backdrop-filter:blur(14px) saturate(1.35)}
+.card{transition:transform .45s var(--v3-ease),box-shadow .45s var(--v3-ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 32px 70px rgba(49,46,129,.22)!important}
+h2.sec{font-size:clamp(28px,4.6vw,44px)!important;letter-spacing:-.02em;margin-top:28px}
+h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v3-pink),var(--v3-violet),var(--v3-cyan))}
+.sub{font-size:16.5px;line-height:1.9;color:#4b4570!important;max-width:72ch}
+.tag,.mini-chip,.lchip,.chips button{border-radius:999px!important}
+.opt{border-radius:18px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.9)!important;transition:all .3s var(--v3-ease)!important;min-height:52px}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--v3-violet)!important;box-shadow:0 14px 30px rgba(109,40,217,.16)}
+input,textarea,select{border-radius:16px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.92)!important;min-height:48px}
+:focus-visible{outline:3px solid rgba(6,182,212,.65)!important;outline-offset:3px}
+.bar{height:14px!important;border-radius:99px!important;background:rgba(109,40,217,.12)!important;overflow:hidden}
+.bar i{background:linear-gradient(90deg,var(--v3-cyan),var(--v3-violet),var(--v3-pink))!important;border-radius:99px;transition:width .9s var(--v3-ease)}
+#bottomNav{background:rgba(23,18,61,.92)!important;backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.16)}
+#bottomNav button{color:rgba(255,255,255,.78)!important;min-height:56px}
+#bottomNav button.on,#bottomNav button[aria-current]{color:var(--v3-amber)!important}
+.v3-reveal{opacity:0;transform:translateY(18px)}
+.v3-reveal.v3-in{opacity:1;transform:none;transition:opacity .7s var(--v3-ease),transform .7s var(--v3-ease)}
+.v3-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700}
+@media(max-width:640px){header#siteHeader{top:6px;border-radius:18px}.hero-city{border-radius:26px}.panel,.card{border-radius:20px!important}body{padding-bottom:86px}}
+@media(prefers-reduced-motion:reduce){.hero-city::before{animation:none}.v3-reveal{opacity:1;transform:none}*{transition:none!important}}
+@media(max-width:768px){#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important}#bottomNav button{height:64px!important;max-height:64px!important}}
+</style>
+<script id="llV3Js">
+(function(){try{
+ var hero=document.querySelector('.hero-city');
+ if(hero&&!hero.querySelector('.v3-badge')){var b=document.createElement('div');b.className='v3-badge';b.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · طراحی بین‌المللی';hero.appendChild(b);}
+ var els=document.querySelectorAll('.panel,.card,.preview,.stat');
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v3-in');io.unobserve(e.target);}})},{threshold:.08});
+  els.forEach(function(el){el.classList.add('v3-reveal');io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('v3-in')})},2500);
+ }
+ document.title='LingoLand — شهر سیگنال | آموزش تعاملی انگلیسی پایه هشتم';
+}catch(e){}})();
+</script>
 </body> در index.html بگذار -->
 <style>
 :root{--bg:#FBF7FF;--surface:#FFFFFF;--surface2:#F1ECFF;--surface3:#E5DEFA;--border:#DCD3F7;--border-soft:#E8E2FA;--text:#211A4D;--muted:#544D7D;--faint:#6A648F;--primary:#6D28D9;--primary-soft:#EFE6FF;--accent:#A34B00;--accent-soft:#FFF0D2;--error:#B81E45;--error-soft:#FFE3EA;--success:#0B6E4F;--success-soft:#D9F7EA}
@@ -2178,6 +2241,69 @@ document.addEventListener('pointerout',function(e){var el=e.target.closest('.her
   window.__llClaude3D = { host, isDead:() => dead, sync, version:'claude-v2' };
   init();
 })();
+</script>
+
+<style id="llV3Design">
+/* LingoLand v3 — Signal Glass City: taste/ui-ux/frontend/impeccable/emil + magicui/react-bits/animate-ui/liquid-glass principles, motion/gsap easing, lucide-style icons, axe focus */
+:root{--v3-ink:#17123d;--v3-violet:#6d28d9;--v3-indigo:#312e81;--v3-cyan:#06b6d4;--v3-pink:#ec4899;--v3-amber:#ffd84d;--v3-mint:#34d399;--v3-paper:rgba(255,255,255,.82);--v3-line:rgba(109,40,217,.16);--v3-shadow:0 24px 60px rgba(49,46,129,.16),0 4px 16px rgba(49,46,129,.08);--v3-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(900px 520px at 85% -10%,rgba(6,182,212,.28),transparent 60%),
+ radial-gradient(800px 520px at 5% 0%,rgba(236,72,153,.20),transparent 58%),
+ radial-gradient(700px 600px at 50% 110%,rgba(109,40,217,.20),transparent 60%),
+ linear-gradient(180deg,#f3f0ff 0%,#eef6ff 46%,#fff7ed 100%)!important;color:var(--v3-ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(109,40,217,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 72%)}
+header#siteHeader{position:sticky;top:10px;z-index:60;margin:10px auto 0;max-width:1180px;width:calc(100% - 24px);border:1px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 44px rgba(49,46,129,.14)}
+main{position:relative;z-index:1;max-width:1180px}
+.logo .mark{background:linear-gradient(135deg,var(--v3-violet),var(--v3-cyan));box-shadow:0 10px 24px rgba(109,40,217,.35);border-radius:14px}
+.pill{background:rgba(255,255,255,.85)!important;border:1px solid var(--v3-line)!important;box-shadow:0 6px 18px rgba(49,46,129,.08)}
+.hero-city{position:relative;overflow:hidden;border-radius:34px;padding:clamp(28px,6vw,64px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#1e1b6e 0%,#6d28d9 48%,#0e7490 100%);box-shadow:0 34px 80px rgba(49,46,129,.35)}
+.hero-city::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.28),transparent 28%,rgba(6,182,212,.35),transparent 55%);animation:v3spin 18s linear infinite}
+.hero-city::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);filter:blur(10px)}
+.hero-city>*{position:relative;z-index:1}
+.hero-city h1{font-size:clamp(32px,6.2vw,64px)!important;line-height:1.18!important;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.hero-city p{color:rgba(255,255,255,.88)!important;font-size:clamp(16px,2.4vw,20px);max-width:62ch}
+.eyebrow{color:var(--v3-amber)!important;font-weight:800;letter-spacing:.14em}
+@keyframes v3spin{to{transform:rotate(360deg)}}
+.btn{border-radius:16px!important;background:linear-gradient(135deg,var(--v3-amber),#ffb020)!important;color:#231a00!important;border:0!important;box-shadow:0 14px 30px rgba(255,176,32,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .35s var(--v3-ease),box-shadow .35s var(--v3-ease)!important;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(255,176,32,.42)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.86)!important;color:var(--v3-indigo)!important;border:1px solid var(--v3-line)!important;box-shadow:0 8px 22px rgba(49,46,129,.10)}
+.panel,.card,.preview,.stat,.judgestat,.reviewitem{background:var(--v3-paper)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:24px!important;box-shadow:var(--v3-shadow)!important;backdrop-filter:blur(14px) saturate(1.35)}
+.card{transition:transform .45s var(--v3-ease),box-shadow .45s var(--v3-ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 32px 70px rgba(49,46,129,.22)!important}
+h2.sec{font-size:clamp(28px,4.6vw,44px)!important;letter-spacing:-.02em;margin-top:28px}
+h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v3-pink),var(--v3-violet),var(--v3-cyan))}
+.sub{font-size:16.5px;line-height:1.9;color:#4b4570!important;max-width:72ch}
+.tag,.mini-chip,.lchip,.chips button{border-radius:999px!important}
+.opt{border-radius:18px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.9)!important;transition:all .3s var(--v3-ease)!important;min-height:52px}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--v3-violet)!important;box-shadow:0 14px 30px rgba(109,40,217,.16)}
+input,textarea,select{border-radius:16px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.92)!important;min-height:48px}
+:focus-visible{outline:3px solid rgba(6,182,212,.65)!important;outline-offset:3px}
+.bar{height:14px!important;border-radius:99px!important;background:rgba(109,40,217,.12)!important;overflow:hidden}
+.bar i{background:linear-gradient(90deg,var(--v3-cyan),var(--v3-violet),var(--v3-pink))!important;border-radius:99px;transition:width .9s var(--v3-ease)}
+#bottomNav{background:rgba(23,18,61,.92)!important;backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.16)}
+#bottomNav button{color:rgba(255,255,255,.78)!important;min-height:56px}
+#bottomNav button.on,#bottomNav button[aria-current]{color:var(--v3-amber)!important}
+.v3-reveal{opacity:0;transform:translateY(18px)}
+.v3-reveal.v3-in{opacity:1;transform:none;transition:opacity .7s var(--v3-ease),transform .7s var(--v3-ease)}
+.v3-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700}
+@media(max-width:640px){header#siteHeader{top:6px;border-radius:18px}.hero-city{border-radius:26px}.panel,.card{border-radius:20px!important}body{padding-bottom:86px}}
+@media(prefers-reduced-motion:reduce){.hero-city::before{animation:none}.v3-reveal{opacity:1;transform:none}*{transition:none!important}}
+@media(max-width:768px){#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important}#bottomNav button{height:64px!important;max-height:64px!important}}
+</style>
+<script id="llV3Js">
+(function(){try{
+ var hero=document.querySelector('.hero-city');
+ if(hero&&!hero.querySelector('.v3-badge')){var b=document.createElement('div');b.className='v3-badge';b.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · طراحی بین‌المللی';hero.appendChild(b);}
+ var els=document.querySelectorAll('.panel,.card,.preview,.stat');
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v3-in');io.unobserve(e.target);}})},{threshold:.08});
+  els.forEach(function(el){el.classList.add('v3-reveal');io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('v3-in')})},2500);
+ }
+ document.title='LingoLand — شهر سیگنال | آموزش تعاملی انگلیسی پایه هشتم';
+}catch(e){}})();
 </script>
 </body>
 </html>
