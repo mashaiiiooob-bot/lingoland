@@ -1177,6 +1177,7 @@ el.classList.add('ll-tilt');el.style.transform='perspective(1200px) rotateX('+(-
 document.addEventListener('pointerout',function(e){var el=e.target.closest('.hero,#llCity,.preview');if(el&&!el.contains(e.relatedTarget))el.style.transform='';});
 })();
 </script>
+
 </body> در index.html بگذار -->
 <style>
 :root{--bg:#FBF7FF;--surface:#FFFFFF;--surface2:#F1ECFF;--surface3:#E5DEFA;--border:#DCD3F7;--border-soft:#E8E2FA;--text:#211A4D;--muted:#544D7D;--faint:#6A648F;--primary:#6D28D9;--primary-soft:#EFE6FF;--accent:#A34B00;--accent-soft:#FFF0D2;--error:#B81E45;--error-soft:#FFE3EA;--success:#0B6E4F;--success-soft:#D9F7EA}
@@ -1569,6 +1570,182 @@ var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.
 el.classList.add('ll-tilt');el.style.transform='perspective(1200px) rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg)';
 });});
 document.addEventListener('pointerout',function(e){var el=e.target.closest('.hero,#llCity,.preview');if(el&&!el.contains(e.relatedTarget))el.style.transform='';});
+})();
+</script>
+<style id="llReal3DCss">
+#llReal3D{position:relative;margin:14px auto 6px;max-width:920px;height:440px;border-radius:24px;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,#7C3AED 0%,#2A1470 48%,#120A38 100%);box-shadow:0 36px 70px rgba(0,0,0,.5),inset 0 1px 0 #ffffff55,inset 0 -30px 60px rgba(0,0,0,.35);cursor:grab;touch-action:none;transform:translateZ(45px)}
+#llReal3D:active{cursor:grabbing}
+#llReal3D canvas{display:block;width:100%;height:100%}
+#llReal3D .ll3dhint{position:absolute;top:12px;inset-inline-start:12px;background:rgba(18,10,56,.72);color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;pointer-events:none;backdrop-filter:blur(6px)}
+#llReal3D .ll3dtools{position:absolute;bottom:12px;inset-inline-end:12px;display:flex;gap:8px}
+#llReal3D .ll3dtools button{min-height:44px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;background:#FFD84D;color:#2B1B00;box-shadow:0 5px 0 rgba(0,0,0,.35);cursor:pointer}
+#llReal3D .ll3dfallback{position:absolute;inset:auto 14px 14px 14px;background:#fff;color:#211A4D;border-radius:14px;padding:12px;font-weight:700;line-height:1.9}
+@media(max-width:640px){#llReal3D{height:360px;border-radius:18px}}
+/* stronger depth across whole site */
+.view{perspective:1200px}
+.view h2.sec{text-shadow:0 3px 0 rgba(109,40,217,.18),0 12px 24px rgba(33,26,77,.18)}
+.opt,.lchip,.wordcard,.flashcard{box-shadow:0 10px 22px rgba(33,26,77,.16),0 3px 0 rgba(33,26,77,.18),inset 0 1px 0 #fff;transition:transform .18s,box-shadow .18s}
+.opt:active,.lchip:active{transform:translateY(3px);box-shadow:0 4px 10px rgba(33,26,77,.16)}
+#bottomNav button{transform-style:preserve-3d}
+#bottomNav button.on{transform:translateY(-5px);box-shadow:0 10px 20px rgba(109,40,217,.35)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var wrap=document.createElement('div');wrap.id='llReal3D';
+wrap.setAttribute('role','application');
+wrap.setAttribute('aria-label','شهر سه‌بعدی LingoLand؛ با کشیدن بچرخانید و روی ساختمان‌ها بزنید');
+wrap.innerHTML='<div class="ll3dhint">🏙️ شهر سه‌بعدی — بکش تا بچرخد · روی ساختمان بزن</div><div class="ll3dtools"><button type="button" id="ll3dSpin">چرخش خودکار</button><button type="button" id="ll3dReset">نمای اول</button></div>';
+var renderer,scene,camera,city,towerLight,rings=[],buildings=[],started=false,failed=false;
+var rotY=-0.6,rotX=0.52,dist=17,tRotY=rotY,tRotX=rotX,tDist=dist,auto=false,drag=null,moved=0,pinch=0,visible=true;
+var DEFS=[
+ ['vocab','کتابخانه',0x14B8A6,-4.6,-3.4,2.6],['grammar','مدرسه',0xF59E0B,0,-4.8,2.3],
+ ['speak','میدان گفتگو',0xEC4899,-5.2,0.4,2.5],['listen','ایستگاه شنیدن',0x3B82F6,4.8,-3.4,2.4],
+ ['games','سالن بازی',0x8B5CF6,-4.4,3.8,2.2],['story','خانه داستان',0xF97316,5.2,0.6,2.7],
+ ['mistakes','باشگاه اشتباه',0xEF4444,-0.2,4.9,2.1],['test','سالن آزمون',0x22C55E,4.4,4.0,2.3]];
+function progress(id){try{
+ if(id==='vocab')return S.known.length/72; if(id==='grammar')return S.grammarDone.length/6;
+ if(id==='speak')return S.speakDone.length/12; if(id==='listen')return S.listenDone.length/12;
+ if(id==='games')return Math.min(1,S.gameWins/3); if(id==='story')return S.storyDone?1:0;
+ if(id==='mistakes')return Math.min(1,S.fixed/5); if(id==='test')return ((S.pre!==null)+(S.post!==null))/2;
+}catch(e){} return 0}
+function labelSprite(text){
+ var c=document.createElement('canvas');c.width=512;c.height=128;var g=c.getContext('2d');
+ g.fillStyle='rgba(255,255,255,.95)';var r=42;g.beginPath();g.moveTo(20+r,18);g.arcTo(492,18,492,110,r);g.arcTo(492,110,20,110,r);g.arcTo(20,110,20,18,r);g.arcTo(20,18,492,18,r);g.closePath();g.fill();
+ g.fillStyle='#211A4D';g.font='800 46px Vazirmatn, Tahoma, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,66);
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+ sp.scale.set(2.5,0.62,1);return sp}
+function makeBuilding(d){
+ var grp=new THREE.Group();grp.position.set(d[3],0,d[4]);
+ var h=d[5],mat=new THREE.MeshStandardMaterial({color:d[2],roughness:.42,metalness:.08});
+ var body=new THREE.Mesh(new THREE.BoxGeometry(1.9,h,1.9),mat);body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;body.userData.view=d[0];grp.add(body);
+ var roof=new THREE.Mesh(new THREE.ConeGeometry(1.65,0.85,4),new THREE.MeshStandardMaterial({color:0x2A1470,roughness:.5}));
+ roof.position.y=h+0.42;roof.rotation.y=Math.PI/4;roof.castShadow=true;roof.userData.view=d[0];grp.add(roof);
+ var wins=[];
+ for(var side=0;side<4;side++)for(var row=0;row<4;row++)for(var col=0;col<3;col++){
+   var wm=new THREE.MeshBasicMaterial({color:0x1E1B4B});
+   var w=new THREE.Mesh(new THREE.PlaneGeometry(.3,.36),wm);
+   var off=-0.55+col*0.55,y=0.45+row*(h-0.8)/3;
+   if(side===0){w.position.set(off,y,0.96)}else if(side===1){w.position.set(off,y,-0.96);w.rotation.y=Math.PI}
+   else if(side===2){w.position.set(0.96,y,off);w.rotation.y=Math.PI/2}else{w.position.set(-0.96,y,off);w.rotation.y=-Math.PI/2}
+   grp.add(w);wins.push(wm)}
+ var lab=labelSprite(d[1]);lab.position.y=h+1.25;grp.add(lab);
+ grp.userData={view:d[0],wins:wins,body:body};buildings.push(grp);return grp}
+function syncProgress(){
+ buildings.forEach(function(g){var p=progress(g.userData.view),lit=Math.round(p*g.userData.wins.length);
+  g.userData.wins.forEach(function(m,i){m.color.setHex(i<lit?0xFFF3A3:0x1E1B4B)})});
+ var litTower=false;try{litTower=!!S.storyDone}catch(e){}
+ if(towerLight)towerLight.intensity=litTower?2.4:0.35;
+ rings.forEach(function(r){r.material.opacity=litTower?0.95:0.18})}
+function fallback(msg){
+ if(failed)return;failed=true;
+ var f=document.createElement('div');f.className='ll3dfallback';
+ f.textContent=msg+' نقشه دوبعدی شهر پایین همین بخش همچنان کار می‌کند.';
+ wrap.appendChild(f)}
+function init(){
+ if(started||failed)return;
+ if(!window.THREE){fallback('کتابخانه سه‌بعدی لود نشد (احتمالاً اینترنت قطع است).');return}
+ try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ }catch(e){fallback('مرورگرت WebGL را پشتیبانی نمی‌کند.');return}
+ started=true;
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ wrap.insertBefore(renderer.domElement,wrap.firstChild);
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1B0F4D,20,42);
+ camera=new THREE.PerspectiveCamera(46,1,0.1,100);
+ scene.add(new THREE.HemisphereLight(0xCFC4FF,0x1B0F4D,0.95));
+ var sun=new THREE.DirectionalLight(0xFFF2CC,1.25);sun.position.set(8,14,6);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;scene.add(sun);
+ var pink=new THREE.PointLight(0xFF5FA2,0.8,30);pink.position.set(-9,6,-6);scene.add(pink);
+ city=new THREE.Group();scene.add(city);
+ var island=new THREE.Mesh(new THREE.CylinderGeometry(8.6,6.8,1.1,48),new THREE.MeshStandardMaterial({color:0x14532D,roughness:.85}));
+ island.position.y=-0.55;island.receiveShadow=true;city.add(island);
+ var top=new THREE.Mesh(new THREE.CylinderGeometry(8.6,8.6,0.16,48),new THREE.MeshStandardMaterial({color:0x22C55E,roughness:.8}));
+ top.position.y=0.02;top.receiveShadow=true;city.add(top);
+ var plaza=new THREE.Mesh(new THREE.CylinderGeometry(2.15,2.15,0.14,40),new THREE.MeshStandardMaterial({color:0xE9E4FF,roughness:.6}));
+ plaza.position.y=0.13;plaza.receiveShadow=true;city.add(plaza);
+ var river=new THREE.Mesh(new THREE.PlaneGeometry(15.5,1.25),new THREE.MeshStandardMaterial({color:0x38BDF8,roughness:.15,metalness:.25,transparent:true,opacity:.92}));
+ river.rotation.x=-Math.PI/2;river.rotation.z=0.5;river.position.set(0,0.12,2.1);city.add(river);
+ DEFS.forEach(function(d){city.add(makeBuilding(d))});
+ /* tower */
+ var tower=new THREE.Group();city.add(tower);
+ var shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.95,5.6,10),new THREE.MeshStandardMaterial({color:0xE9E4FF,roughness:.35,metalness:.25}));
+ shaft.position.y=2.8;shaft.castShadow=true;shaft.userData.view='story';tower.add(shaft);
+ for(var i=0;i<4;i++){var band=new THREE.Mesh(new THREE.TorusGeometry(0.72-i*0.09,0.07,10,32),new THREE.MeshStandardMaterial({color:0xFFD84D,emissive:0x8A6100,roughness:.3}));
+  band.rotation.x=Math.PI/2;band.position.y=1.1+i*1.25;tower.add(band)}
+ var orb=new THREE.Mesh(new THREE.SphereGeometry(0.52,28,22),new THREE.MeshStandardMaterial({color:0xFFD84D,emissive:0xFFAA00,emissiveIntensity:1.4,roughness:.2}));
+ orb.position.y=6.05;orb.userData.view='story';tower.add(orb);
+ towerLight=new THREE.PointLight(0xFFD84D,0.35,18);towerLight.position.y=6.05;tower.add(towerLight);
+ for(var j=0;j<3;j++){var ring=new THREE.Mesh(new THREE.TorusGeometry(0.9+j*0.55,0.045,8,64),new THREE.MeshBasicMaterial({color:0xFFD84D,transparent:true,opacity:.18}));
+  ring.position.y=6.05;ring.rotation.x=Math.PI/2.4;tower.add(ring);rings.push(ring)}
+ var tlab=labelSprite('برج سیگنال گمشده');tlab.position.y=7.15;tower.add(tlab);
+ /* trees + lamps */
+ var treePos=[[-6.8,-1.5],[6.9,-1.2],[-2.6,-6.4],[2.8,-6.6],[-6.6,2.6],[6.8,2.8],[-2.4,6.7],[2.2,6.8],[0,-2.9],[-3.1,1.6],[3.2,1.8]];
+ treePos.forEach(function(pn,i){
+  var tr=new THREE.Mesh(new THREE.CylinderGeometry(.11,.15,.7,8),new THREE.MeshStandardMaterial({color:0x92400E}));
+  tr.position.set(pn[0],.35,pn[1]);tr.castShadow=true;city.add(tr);
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(.62,1.5,10),new THREE.MeshStandardMaterial({color:i%2?0x0E9F8E:0x16A34A,roughness:.7}));
+  cone.position.set(pn[0],1.35,pn[1]);cone.castShadow=true;city.add(cone)});
+ /* stars */
+ var sg=new THREE.BufferGeometry(),pts=[];
+ for(var k=0;k<420;k++){var a=Math.random()*Math.PI*2,r=17+Math.random()*16;pts.push(Math.cos(a)*r,Math.random()*15-1,Math.sin(a)*r)}
+ sg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xFFFFFF,size:.09,transparent:true,opacity:.9})));
+ syncProgress();resize();bind();requestAnimationFrame(loop);
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(wrap);
+ if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(wrap);
+}
+function resize(){if(!renderer)return;var w=wrap.clientWidth||800,h=wrap.clientHeight||420;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+var last=0;
+function loop(ts){requestAnimationFrame(loop);if(!visible||!renderer)return;
+ var dt=Math.min(50,ts-last||16);last=ts;
+ if(auto&&!drag)tRotY+=dt*0.00035;
+ rotY+=(tRotY-rotY)*0.09;rotX+=(tRotX-rotX)*0.09;dist+=(tDist-dist)*0.1;
+ city.rotation.y=rotY;
+ camera.position.set(0,Math.sin(rotX)*dist,Math.cos(rotX)*dist);
+ camera.lookAt(0,1.7,0);
+ rings.forEach(function(r,i){r.rotation.z+=dt*0.0006*(i+1);var sc=1+Math.sin(ts*0.002+i)*0.06;r.scale.set(sc,sc,sc)});
+ renderer.render(scene,camera)}
+function bind(){
+ var pointers={};
+ wrap.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;
+  wrap.setPointerCapture(e.pointerId);pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(pointers).length===1){drag={x:e.clientX,y:e.clientY};moved=0}
+  if(Object.keys(pointers).length===2){var ps=Object.values(pointers);pinch=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)}});
+ wrap.addEventListener('pointermove',function(e){if(!pointers[e.pointerId])return;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};var ps=Object.values(pointers);
+  if(ps.length===2){var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+   if(pinch)tDist=Math.max(10,Math.min(26,tDist*pinch/d));pinch=d;moved+=5;return}
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+  tRotY+=dx*0.008;tRotX=Math.max(0.18,Math.min(1.15,tRotX+dy*0.005));drag={x:e.clientX,y:e.clientY}});
+ function up(e){delete pointers[e.pointerId];pinch=0;
+  if(drag&&moved<7&&e.type==='pointerup')pick(e);drag=null}
+ wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+ wrap.addEventListener('wheel',function(e){e.preventDefault();tDist=Math.max(10,Math.min(26,tDist+e.deltaY*0.02))},{passive:false});
+ wrap.querySelector('#ll3dReset').onclick=function(){tRotY=-0.6;tRotX=0.52;tDist=17};
+ var spin=wrap.querySelector('#ll3dSpin');
+ spin.onclick=function(){auto=!auto;spin.textContent=auto?'توقف چرخش':'چرخش خودکار'};
+}
+function pick(e){
+ var r=wrap.getBoundingClientRect();
+ var mouse=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ var ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);
+ var hits=ray.intersectObjects(city.children,true);
+ for(var i=0;i<hits.length;i++){var v=hits[i].object.userData.view;
+  if(v&&typeof show==='function'){show(v);return}}
+}
+function attach(){
+ var box=document.getElementById('llCity');if(!box)return;
+ var svg=box.querySelector('svg');if(!svg)return;
+ if(wrap.parentNode!==box||wrap.nextSibling!==svg)box.insertBefore(wrap,svg);
+ init();if(started){resize();syncProgress()}
+}
+attach();
+var boxEl=document.getElementById('llCity');
+if(boxEl&&window.MutationObserver)new MutationObserver(function(){attach()}).observe(boxEl,{childList:true});
+window.__llReal3D={wrap:wrap,isStarted:function(){return started},isFailed:function(){return failed},sync:syncProgress};
 })();
 </script>
 </body>
