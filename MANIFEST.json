@@ -1,26 +1,26 @@
 {
  "version": "v7",
- "marker": "llV7Ecosystem",
+ "marker": "llV7Ecosystem · llV7EffectsFix",
  "files": [
   {
    "path": "README.md",
-   "bytes": 11323
+   "bytes": 11980
   },
   {
    "path": "assets/css/accessibility.css",
-   "bytes": 973
+   "bytes": 1156
   },
   {
    "path": "assets/css/city.css",
-   "bytes": 4431
+   "bytes": 5549
   },
   {
    "path": "assets/css/components.css",
-   "bytes": 4455
+   "bytes": 8051
   },
   {
    "path": "assets/css/ecosystem.css",
-   "bytes": 2807
+   "bytes": 3396
   },
   {
    "path": "assets/css/fonts.css",
@@ -28,19 +28,19 @@
   },
   {
    "path": "assets/css/layout.css",
-   "bytes": 4289
+   "bytes": 6042
   },
   {
    "path": "assets/css/responsive.css",
-   "bytes": 1213
+   "bytes": 1722
   },
   {
    "path": "assets/css/sections.css",
-   "bytes": 3587
+   "bytes": 4086
   },
   {
    "path": "assets/css/tokens.css",
-   "bytes": 1744
+   "bytes": 1801
   },
   {
    "path": "assets/css/utilities.css",
@@ -60,7 +60,7 @@
   },
   {
    "path": "assets/js/capsule.js",
-   "bytes": 8326
+   "bytes": 9247
   },
   {
    "path": "assets/js/city2d.js",
@@ -68,7 +68,7 @@
   },
   {
    "path": "assets/js/city3d.js",
-   "bytes": 26923
+   "bytes": 27531
   },
   {
    "path": "assets/js/core.js",
@@ -80,27 +80,27 @@
   },
   {
    "path": "assets/js/ecosystem.js",
-   "bytes": 16166
+   "bytes": 19516
   },
   {
    "path": "assets/js/games.js",
-   "bytes": 9037
+   "bytes": 9234
   },
   {
    "path": "assets/js/grammar.js",
-   "bytes": 2042
+   "bytes": 2201
   },
   {
    "path": "assets/js/init.js",
-   "bytes": 235
+   "bytes": 303
   },
   {
    "path": "assets/js/judge.js",
-   "bytes": 5520
+   "bytes": 5646
   },
   {
    "path": "assets/js/listening.js",
-   "bytes": 1722
+   "bytes": 1817
   },
   {
    "path": "assets/js/living-vocab.js",
@@ -108,31 +108,31 @@
   },
   {
    "path": "assets/js/mistakes.js",
-   "bytes": 5150
+   "bytes": 5346
   },
   {
    "path": "assets/js/motion.js",
-   "bytes": 2066
+   "bytes": 2526
   },
   {
    "path": "assets/js/progress.js",
-   "bytes": 1775
+   "bytes": 1795
   },
   {
    "path": "assets/js/report.js",
-   "bytes": 7616
+   "bytes": 7937
   },
   {
    "path": "assets/js/router.js",
-   "bytes": 4115
+   "bytes": 4612
   },
   {
    "path": "assets/js/speaking.js",
-   "bytes": 3619
+   "bytes": 3808
   },
   {
    "path": "assets/js/state.js",
-   "bytes": 6491
+   "bytes": 6744
   },
   {
    "path": "assets/js/story.js",
@@ -140,11 +140,11 @@
   },
   {
    "path": "assets/js/tests.js",
-   "bytes": 5444
+   "bytes": 5441
   },
   {
    "path": "assets/js/vocab.js",
-   "bytes": 3682
+   "bytes": 4040
   },
   {
    "path": "assets/vendor/gsap.min.js",
@@ -212,7 +212,9 @@
   },
   {
    "path": "index.html",
-   "bytes": 21485
+   "bytes": 21664
   }
- ]
+ ],
+ "fileCount": 54,
+ "totalBytes": 1446083
 }

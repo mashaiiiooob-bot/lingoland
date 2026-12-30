@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LingoLand OS v7 — اکوسیستم شهر سیگنال | انگلیسی پایه هشتم</title>
 <meta name="description" content="LingoLand OS v7؛ اکوسیستم چندفایلی تعاملی یادگیری انگلیسی پایه هشتم با شهر سه‌بعدی، داستان، بازی، سنجش و مرور فاصله‌دار.">
-<!-- llV7Ecosystem · multi-file static ecosystem · actual GSAP/Three/Lucide/Motion/Fontsource vendored locally, no CDN -->
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="stylesheet" href="./assets/css/fonts.css">
-<link rel="stylesheet" href="./assets/css/tokens.css">
-<link rel="stylesheet" href="./assets/css/layout.css">
-<link rel="stylesheet" href="./assets/css/components.css">
-<link rel="stylesheet" href="./assets/css/sections.css">
-<link rel="stylesheet" href="./assets/css/city.css">
-<link rel="stylesheet" href="./assets/css/ecosystem.css">
-<link rel="stylesheet" href="./assets/css/utilities.css">
-<link rel="stylesheet" href="./assets/css/responsive.css">
-<link rel="stylesheet" href="./assets/css/accessibility.css">
+<!-- llV7Ecosystem · llV7EffectsFix · multi-file static ecosystem · actual GSAP/Three/Lucide/Motion/Fontsource vendored locally, no CDN -->
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js?v=8","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="./assets/css/fonts.css?v=8">
+<link rel="stylesheet" href="./assets/css/tokens.css?v=8">
+<link rel="stylesheet" href="./assets/css/layout.css?v=8">
+<link rel="stylesheet" href="./assets/css/components.css?v=8">
+<link rel="stylesheet" href="./assets/css/sections.css?v=8">
+<link rel="stylesheet" href="./assets/css/city.css?v=8">
+<link rel="stylesheet" href="./assets/css/ecosystem.css?v=8">
+<link rel="stylesheet" href="./assets/css/utilities.css?v=8">
+<link rel="stylesheet" href="./assets/css/responsive.css?v=8">
+<link rel="stylesheet" href="./assets/css/accessibility.css?v=8">
 </head>
 <body>
 <header id="siteHeader"><div class="hwrap">
@@ -172,11 +172,10 @@
 • دسترس‌پذیری بر پایه اصول <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG</a>: کنتراست، هدف لمسی بزرگ و کاهش حرکت</p></div>
 <div class="card"><span class="tag">محدودیت‌ها</span><h3>صادقانه بگوییم</h3><p>داده‌ها فقط در همین مرورگر و دستگاه ذخیره می‌شوند (localStorage) و حساب کاربری یا همگام‌سازی ابری وجود ندارد. نمره مکالمه «تطابق گفتار با متن» است، نه ارزیابی دقیق تلفظ. این سایت جایگزین رسمی کتاب درسی نیست و اثربخشی آن باید با اجرای آزمایشی روی دانش‌آموزان واقعی و آزمون قبل/بعد سنجیده شود؛ هیچ عدد نمونه‌ای به‌عنوان نتیجه واقعی ارائه نمی‌شود.</p></div>
 </div>
-<div class="panel" style="margin-top:20px"><h3 style="margin-bottom:8px">جمع‌بندی ارائه</h3><p class="mut">LingoLand فقط یک سایت آموزشی نیست؛ یک چرخه کامل یادگیری است: سنجش شروع، آموزش تعاملی، تمرین تطبیقی بر اساس اشتباه، مرور فاصله‌دار، و گزارش پیشرفت — همه در یک فایل سبک که روی گوشی دانش‌آموز اجرا می‌شود.</p></div>
+<div class="panel" style="margin-top:20px"><h3 style="margin-bottom:8px">جمع‌بندی ارائه</h3><p class="mut">LingoLand فقط یک سایت آموزشی نیست؛ یک چرخه کامل یادگیری است: سنجش شروع، آموزش تعاملی، تمرین تطبیقی بر اساس اشتباه، مرور فاصله‌دار، و گزارش پیشرفت — همه در یک اکوسیستم چندفایلی سبک که روی گوشی دانش‌آموز اجرا می‌شود.</p></div>
 </section>
 </main>
 <footer>LingoLand <span class="en">v1.2.0</span> — وب‌سایت تعاملی آموزش زبان انگلیسی ویژه دانش‌آموزان پایه هشتم · پروژه جشنواره خوارزمی<br><span class="en" dir="ltr" style="display:block">Learn English by playing, listening, speaking and choosing your own story.</span></footer>
-</main>
 <nav id="bottomNav" aria-label="ناوبری موبایل">
 <button type="button" data-v="home" onclick="show('home')"><span aria-hidden="true">🏙️</span>شهر</button>
 <button type="button" data-v="vocab" onclick="show('vocab')"><span aria-hidden="true">📖</span>یادگیری</button>
@@ -187,30 +186,30 @@
 <div id="moreSheet" hidden role="dialog" aria-label="همه بخش‌ها"><div class="sheetgrid" id="moreGrid"></div></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="liveFeedback" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-<script src="./assets/js/core.js"></script>
-<script src="./assets/js/data.js"></script>
-<script src="./assets/js/state.js"></script>
-<script src="./assets/js/router.js"></script>
-<script src="./assets/js/vocab.js"></script>
-<script src="./assets/js/mistakes.js"></script>
-<script src="./assets/js/grammar.js"></script>
-<script src="./assets/js/listening.js"></script>
-<script src="./assets/js/speaking.js"></script>
-<script src="./assets/js/story.js"></script>
-<script src="./assets/js/games.js"></script>
-<script src="./assets/js/tests.js"></script>
-<script src="./assets/js/progress.js"></script>
-<script src="./assets/js/report.js"></script>
-<script src="./assets/js/capsule.js"></script>
-<script src="./assets/js/init.js"></script>
-<script src="./assets/js/living-vocab.js"></script>
-<script src="./assets/js/city2d.js"></script>
-<script src="./assets/js/judge.js"></script>
-<script src="./assets/js/city3d.js"></script>
-<script src="./assets/vendor/gsap.min.js"></script>
-<script src="./assets/vendor/lucide.min.js"></script>
-<script src="./assets/vendor/motion.js"></script>
-<script src="./assets/js/ecosystem.js"></script>
-<script src="./assets/js/motion.js"></script>
+<script src="./assets/js/core.js?v=8"></script>
+<script src="./assets/js/data.js?v=8"></script>
+<script src="./assets/js/state.js?v=8"></script>
+<script src="./assets/js/router.js?v=8"></script>
+<script src="./assets/js/vocab.js?v=8"></script>
+<script src="./assets/js/mistakes.js?v=8"></script>
+<script src="./assets/js/grammar.js?v=8"></script>
+<script src="./assets/js/listening.js?v=8"></script>
+<script src="./assets/js/speaking.js?v=8"></script>
+<script src="./assets/js/story.js?v=8"></script>
+<script src="./assets/js/games.js?v=8"></script>
+<script src="./assets/js/tests.js?v=8"></script>
+<script src="./assets/js/progress.js?v=8"></script>
+<script src="./assets/js/report.js?v=8"></script>
+<script src="./assets/js/capsule.js?v=8"></script>
+<script src="./assets/js/init.js?v=8"></script>
+<script src="./assets/js/living-vocab.js?v=8"></script>
+<script src="./assets/js/city2d.js?v=8"></script>
+<script src="./assets/js/judge.js?v=8"></script>
+<script src="./assets/js/city3d.js?v=8"></script>
+<script src="./assets/vendor/gsap.min.js?v=8"></script>
+<script src="./assets/vendor/lucide.min.js?v=8"></script>
+<script src="./assets/vendor/motion.js?v=8"></script>
+<script src="./assets/js/ecosystem.js?v=8"></script>
+<script src="./assets/js/motion.js?v=8"></script>
 </body>
 </html>

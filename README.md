@@ -41,7 +41,7 @@ LingoLand یک «بازی» نیست؛ یک سیستم یادگیری با چر�
 
 ## ویژگی‌های فنی و اجرا
 
-- تک‌فایل و خودکفا (`index.html`) — بدون نصب، سرور یا اینترنت؛ فقط کافی است فایل در مرورگر باز شود. داده‌های نسخه‌های قبلی به‌صورت خودکار به ساختار جدید مهاجرت می‌کنند.
+- اکوسیستم چندفایلی و خودکفا (`index.html` + `assets/`) — بدون CDN؛ روی GitHub Pages یا سرور محلی اجرا می‌شود. داده‌های نسخه‌های قبلی به‌صورت خودکار به ساختار جدید مهاجرت می‌کنند.
 - اجرای محلی: فایل `index.html` را در مرورگر باز کنید، یا `python3 -m http.server` در پوشه پروژه اجرا کنید.
 - انتشار روی GitHub Pages: مخزن عمومی بسازید، `index.html` و `README.md` را آپلود کنید و در Settings ← Pages شاخه `main` و پوشه ریشه را انتخاب کنید. نسخه منتشرشده: https://mashaiiiooob-bot.github.io/lingoland/
 
@@ -62,3 +62,14 @@ living-vocab, city2d, judge, city3d, ecosystem, motion) + `assets/vendor/*`
 Saved-data compatibility preserved: `lingoland2` (schema v2), `lingoland-world-v1`,
 `lingoland-judge-demo-v1` (isolated), `lingoland-plan-v6`, capsule IndexedDB
 `lingoland-capsule` (on-device only). Rebuild: `python3 build_v7.py`.
+
+## v7 effects/function fix (llV7EffectsFix)
+
+Full mobile (390px) + desktop (1366px) Playwright audit and fix: fixed 3D city
+stage collapse/resize loop, judge-demo crash, sentence-world space key, initial
+hash routing, Motion section entrance, feedback colors and missing CSS classes,
+card tilt/shine, real-data skill chart, replayable counters/hero entrance,
+touch+keyboard study-plan drag, capsule state preservation, double-submit
+locks, scramble-keep, timed-game cleanup, district subtitles, About demo
+buttons, reduced-motion switch stopping canvas/GSAP/Motion/Three, lazy 3D
+init, and cache-busting asset URLs (`?v=8`). Saved-data keys/shape unchanged.
