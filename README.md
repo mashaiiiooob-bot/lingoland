@@ -48,3 +48,17 @@ LingoLand یک «بازی» نیست؛ یک سیستم یادگیری با چر�
 ## نتیجه مورد انتظار
 
 ابزاری آموزشی که مهارت‌های زبان انگلیسی (لغت، گرامر، شنیداری و مکالمه) و انگیزه دانش‌آموزان پایه هشتم را تقویت کند و پیشرفتشان با آزمون قبل/بعد، داشبورد تکمیل/تسلط و گزارش یادگیری قابل اندازه‌گیری و ارائه باشد.
+
+
+## v7 — multi-file ecosystem (llV7Ecosystem)
+
+Static multi-file build for GitHub Pages (repo root): `index.html` + `assets/css/*`
+(fonts, tokens, layout, components, sections, city, ecosystem, utilities, responsive,
+accessibility) + `assets/js/*` (core, data, state, router, vocab, mistakes, grammar,
+listening, speaking, story, games, tests, progress, report, capsule, init,
+living-vocab, city2d, judge, city3d, ecosystem, motion) + `assets/vendor/*`
+(actual GSAP, Lucide, Motion, Three.js + addons, vendored locally — no CDN) +
+`assets/fonts/*` (Fontsource Vazirmatn/Inter variable woff2).
+Saved-data compatibility preserved: `lingoland2` (schema v2), `lingoland-world-v1`,
+`lingoland-judge-demo-v1` (isolated), `lingoland-plan-v6`, capsule IndexedDB
+`lingoland-capsule` (on-device only). Rebuild: `python3 build_v7.py`.
