@@ -46,10 +46,10 @@
 .ll3d-controls{display:flex;gap:8px;flex-wrap:wrap}
 .ll3d-controls button{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
  background:rgba(10,6,40,.55);color:#fff;font:600 13.5px var(--font);cursor:pointer;backdrop-filter:blur(8px)}
-.ll3d-label{position:absolute;transform:translate(-50%,-100%);min-height:44px;padding:7px 13px;border-radius:999px;
+#ll3dCity .ll3d-label{position:absolute;transform:translate(-50%,-100%);min-height:44px;padding:7px 13px;border-radius:999px;
  border:1px solid rgba(255,255,255,.5);background:rgba(10,6,40,.62);color:#fff;font:700 13px var(--font);
  cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
-.ll3d-label.is-next{border-color:var(--yel);box-shadow:0 0 20px rgba(255,216,77,.8)}
+#ll3dCity .ll3d-label.is-next{border-color:var(--yel);box-shadow:0 0 20px rgba(255,216,77,.8)}
 .ll3d-status{color:#fff;font-size:13px;margin-top:8px;text-shadow:0 1px 8px #000}
 .ll-flip{transform:scaleX(-1)}
 #llCity .citytop h3{color:#fff}#llJudge{margin:0 20px 20px;background:rgba(255,255,255,.96);border-radius:22px;padding:20px;position:relative;z-index:2}
@@ -60,8 +60,8 @@
 .ll3d-ui canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .ll3d-controls{position:absolute;inset:auto 14px 14px 14px;z-index:4}
 .ll3d-status{position:absolute;inset:18px 18px auto;z-index:4}
-.ll3d-label{z-index:5;transition:box-shadow .3s,background .3s}
-.ll3d-label:hover,.ll3d-label:active{background:rgba(109,40,217,.82);box-shadow:0 0 24px rgba(255,216,77,.75)}
+#ll3dCity .ll3d-label{z-index:5;transition:box-shadow .3s,background .3s}
+#ll3dCity .ll3d-label:hover,#ll3dCity .ll3d-label:active{background:rgba(109,40,217,.82);box-shadow:0 0 24px rgba(255,216,77,.75)}
 .judgebtn{animation:pulse 1.9s ease-out infinite}
 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
 .llbuild{transform-origin:center;animation:buildPop .7s var(--ease-spring) both}
@@ -69,7 +69,7 @@
 .lchip{min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .lchip button{min-width:36px;min-height:36px}
 #llCity{color:#fff}
-.ll3d-label{left:0;top:0}
+#ll3dCity .ll3d-label{left:0;top:0}
 /* v7.2 contrast fix: light panels inside the dark city must not inherit white text */
 #llCity .living,#llCity .worldbuilder,#llCity #llJudge{color:var(--ink)}
 #llCity .living h3,#llCity .worldbuilder h3,#llCity #llJudge h3{color:var(--ink)}
@@ -98,3 +98,61 @@
 #llCity #llJudge{min-width:0;overflow:visible}
 #llCity #llJudge h3,#llCity #llJudge p,#llCity #llJudge .meta{
  max-width:100%;overflow-wrap:anywhere;white-space:normal}
+/* v7.4 city redesign (llV7CityRedesign): dusk sky, liquid-glass labels/controls */
+#ll3dCity{background:
+ radial-gradient(90% 55% at 50% 108%,rgba(255,183,102,.5),transparent 60%),
+ radial-gradient(60% 40% at 18% 8%,rgba(167,139,250,.35),transparent 65%),
+ linear-gradient(180deg,#171233 0%,#2a1d5e 52%,#4a2a6e 78%,#7a4460 100%);
+ border:1px solid rgba(255,240,214,.28);
+ box-shadow:0 40px 90px -45px rgba(23,16,70,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+#ll3dCity::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 32% 10%,#fff8,transparent),radial-gradient(1.5px 1.5px at 58% 14%,#fff7,transparent),radial-gradient(1px 1px at 78% 8%,#fff9,transparent),radial-gradient(1.5px 1.5px at 90% 24%,#fff6,transparent),radial-gradient(1px 1px at 45% 26%,#fff5,transparent)}
+#ll3dCity .ll3d-label{min-height:40px;padding:6px 12px;font-size:12.5px;font-weight:700;letter-spacing:.01em;
+ background:linear-gradient(160deg,rgba(255,251,240,.92),rgba(255,244,222,.78));color:#241a4d;
+ border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 28px -12px rgba(10,4,40,.65),inset 0 1px 0 #fff;
+ backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+ transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
+#ll3dCity .ll3d-label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+ background:var(--c,#d9b36c);margin-inline-end:7px;box-shadow:0 0 10px var(--c,#d9b36c)}
+#ll3dCity .ll3d-label:hover,#ll3dCity .ll3d-label:active{background:#fffaf0;color:#241a4d;box-shadow:0 16px 34px -12px rgba(10,4,40,.7),0 0 0 2px rgba(217,179,108,.55)}
+#ll3dCity .ll3d-label:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#ll3dCity .ll3d-label.is-next{border-color:#d9b36c;box-shadow:0 0 0 2px rgba(217,179,108,.8),0 14px 30px -12px rgba(10,4,40,.7)}
+.ll3d-controls{inset:auto 12px 12px 12px;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;
+ overflow-x:auto;scrollbar-width:none;padding:7px;border-radius:999px;
+ background:linear-gradient(160deg,rgba(255,251,240,.16),rgba(255,255,255,.07));
+ border:1px solid rgba(255,240,214,.3);backdrop-filter:blur(16px) saturate(1.5);
+ -webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 20px 44px -22px rgba(5,2,30,.8)}
+.ll3d-controls::-webkit-scrollbar{display:none}
+.ll3d-controls button{min-height:42px;padding:7px 13px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+ background:transparent;border:1px solid transparent;color:#fff7e8;font-size:13px;font-weight:700;
+ transition:background .2s,transform .15s cubic-bezier(.34,1.56,.64,1)}
+.ll3d-controls button svg{width:17px!important;height:17px!important;flex:none!important}
+.ll3d-controls button:hover{background:rgba(255,247,232,.16)}
+.ll3d-controls button:active{transform:scale(.94)}
+.ll3d-controls button[aria-pressed="true"]{background:linear-gradient(160deg,#fff6df,#f3dfae);color:#3a2a08;border-color:rgba(255,255,255,.7)}
+.ll3d-controls button:focus-visible{outline:3px solid #ffd98a;outline-offset:1px}
+@media(max-width:760px){
+ #ll3dCity{height:500px;min-height:500px;border-radius:26px}
+ #ll3dCity .ll3d-label{font-size:11.5px;padding:5px 9px;min-height:38px}
+ .ll3d-controls{justify-content:flex-start}
+ .ll3d-controls button{padding:7px 10px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.ll3d-label,.ll3d-controls button{transition:none}}
+#ll3dCity .ll3d-label{opacity:1!important}
+#ll3dCity .ll3d-controls{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px)}
+@media(max-width:760px){
+ #ll3dCity .ll3d-label{max-width:108px;white-space:normal;text-align:center;line-height:1.3;font-size:11px;padding:5px 8px}
+ #ll3dCity .ll3d-controls{width:calc(100% - 20px)}
+}
+#ll3dCity .ll3d-controls{direction:ltr}
+#llCity #llJudge{box-sizing:border-box;padding:22px 26px;text-align:start;direction:rtl}
+#llCity #llJudge>*{box-sizing:border-box;max-width:100%;margin-inline:0}
+@media(max-width:760px){#llCity #llJudge{padding:18px}}
+#ll3dCity .ll3d-controls{left:12px;right:12px;transform:none;width:auto;justify-content:center}
+#ll3dCity .ll3d-controls button span{direction:rtl;unicode-bidi:plaintext}
+@media(max-width:760px){#ll3dCity .ll3d-controls{justify-content:flex-start}}
+@media(max-width:760px){
+ #ll3dCity .ll3d-controls{justify-content:center;overflow:visible}
+ #ll3dCity .ll3d-controls button span{display:none}
+ #ll3dCity .ll3d-controls button{min-width:46px;justify-content:center;padding:7px 9px}
+}
