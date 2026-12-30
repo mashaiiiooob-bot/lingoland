@@ -39,12 +39,12 @@ return r.score+" از "+r.total+" ("+Math.round(r.score/r.total*100)+"٪) · "+d
 function renderTestSummary(){const el=$("testSummary");if(!el)return;
 const btn=$("postTestBtn");if(btn){btn.disabled=S.pre===null;btn.textContent=S.pre===null?"آزمون پایانی (قفل — اول آزمون ورودی)":"آزمون پایانی (۱۵ سؤال)"}
 let h="<h3 style='margin-bottom:10px'>مقایسه قبل و بعد</h3>";
-h+=`<p class="mut">آزمون ورودی: <b style="color:var(--text)">${fmtTest(S.testResults.pre)}</b></p>`;
-h+=`<p class="mut">آزمون پایانی: <b style="color:var(--text)">${S.pre===null?"قفل است تا آزمون ورودی داده شود":fmtTest(S.testResults.post)}</b></p>`;
+h+=`<p class="mut">آزمون ورودی: <b style="color:var(--ink)">${fmtTest(S.testResults.pre)}</b></p>`;
+h+=`<p class="mut">آزمون پایانی: <b style="color:var(--ink)">${S.pre===null?"قفل است تا آزمون ورودی داده شود":fmtTest(S.testResults.post)}</b></p>`;
 const pre=S.testResults.pre,post=S.testResults.post;
 if(pre&&post){const d=post.score-pre.score;const pp=Math.round(post.score/post.total*100)-Math.round(pre.score/pre.total*100);
 h+=`<div class="bar"><i style="width:${Math.max(0,Math.min(100,post.score/post.total*100))}%"></i></div>
-<p class="mut" style="margin-top:10px">تغییر نمره: <b style="color:var(--text)">${d>0?"+":""}${d} نمره (${pp>0?"+":""}${pp} واحد درصد)</b>${d>0?" — پیشرفت نسبت به شروع.":d===0?" — نمره ثابت مانده؛ در باشگاه اشتباه‌ها بیشتر تمرین کن.":" — این بار کمتر شد؛ اشتباه‌ها را تمرین کن و دوباره آزمون بده."}</p>`;
+<p class="mut" style="margin-top:10px">تغییر نمره: <b style="color:var(--ink)">${d>0?"+":""}${d} نمره (${pp>0?"+":""}${pp} واحد درصد)</b>${d>0?" — پیشرفت نسبت به شروع.":d===0?" — نمره ثابت مانده؛ در باشگاه اشتباه‌ها بیشتر تمرین کن.":" — این بار کمتر شد؛ اشتباه‌ها را تمرین کن و دوباره آزمون بده."}</p>`;
 const skills=new Set([...Object.keys(pre.skills||{}),...Object.keys(post.skills||{})]);
 if(skills.size)h+=`<p class="mut">تغییر هر مهارت: ${[...skills].map(k=>{const a=(pre.skills||{})[k],b=(post.skills||{})[k];
 if(!a||!b)return k+": داده ناقص";const dd=Math.round(b.correct/b.total*100)-Math.round(a.correct/a.total*100);

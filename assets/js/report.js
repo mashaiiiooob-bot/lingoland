@@ -16,9 +16,10 @@ return{name,completion:Math.round(done/total*100),done,total,mastery,evidence:e.
 function renderDashboard(){const sb=$("skillBars");if(!sb)return;
 const skills=skillRows();
 sb.innerHTML=skills.map(s=>`<div class="skillrow"><div class="lab"><b>${s.name}</b><span>تکمیل ${faNum(s.completion)}٪ (${faNum(s.done)}/${faNum(s.total)})</span></div>
-<div class="bar"><i style="width:${s.completion}%"></i></div>
+<div class="bar"><i data-w="${s.completion}" style="width:0"></i></div>
 <div class="lab"><span>تسلط</span><span>${s.mastery===null?"داده کافی نیست":faNum(s.mastery)+"٪"} · اطمینان: ${s.confidence} (${faNum(s.evidence)} پاسخ، ${faNum(s.correct)} درست)</span></div>
-<div class="bar mastery"><i style="width:${s.mastery||0}%"></i></div></div>`).join("");
+<div class="bar mastery"><i data-w="${s.mastery||0}" style="width:0"></i></div></div>`).join("");
+requestAnimationFrame(()=>requestAnimationFrame(()=>sb.querySelectorAll(".bar i[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")));
 const withData=skills.filter(x=>x.mastery!==null);
 const weak=withData.length?[...withData].sort((a,b)=>a.mastery-b.mastery)[0]:[...skills].sort((a,b)=>a.completion-b.completion)[0];
 const due=dueReviews();let title,desc,view;
@@ -27,7 +28,7 @@ else if(due.length){title="مرور فاصله‌دار";desc=faNum(due.length)+
 else if(S.mistakes.length>=3){title="باشگاه اشتباه‌ها";desc=faNum(S.mistakes.length)+" سؤال اشتباه منتظر تمرین تطبیقی است.";view="mistakes"}
 else{title="تقویت "+weak.name;desc=weak.mastery!==null?"ضعیف‌ترین تسلط فعلی تو "+weak.name+" با "+faNum(weak.mastery)+"٪ است؛ تمرین بعدی از همین بخش باشد.":"برای "+weak.name+" هنوز داده تسلط کافی نیست؛ چند سؤال از این بخش جواب بده تا سطح واقعی‌ات سنجیده شود.";view=weak.view}
 $("nextTitle").textContent=title;$("nextDesc").textContent=desc;
-$("nextBtn").onclick=()=>show(view);
+$("nextBtn").onclick=()=>{show(view);if(view==="home")setTimeout(()=>$("reviewArea")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"}),80)};
 const ra=$("reviewArea");if(!ra)return;
 if(!S.review.length){ra.innerHTML='<p class="meta">هنوز لغتی در صف مرور نیست؛ در بخش واژگان چند لغت را «یاد گرفتم» علامت بزن.</p>';return}
 const items=[...S.review].sort((a,b)=>a.due-b.due).slice(0,5);
@@ -57,7 +58,7 @@ el.innerHTML=`<div class="reportgrid">
 <div class="stat"><b>${post?post.score+"/"+post.total:"—"}</b><span>آزمون پایانی${post&&post.date?" · "+new Date(post.date).toLocaleDateString("fa-IR"):""}</span></div>
 <div class="stat"><b>${change}</b><span>تغییر نمره قبل و بعد</span></div>
 <div class="stat"><b>${dueReviews().length}</b><span>مرور سررسیدشده</span></div></div>
-<p class="mut">${best?"قوی‌ترین تسلط: <b style='color:var(--text)'>"+best.name+" ("+best.mastery+"٪)</b> · نیازمند تمرین: <b style='color:var(--text)'>"+weak.name+" ("+weak.mastery+"٪)</b>":"تسلط مهارت‌ها هنوز داده کافی ندارد؛ چند سؤال از هر بخش پاسخ بده."}<br>
+<p class="mut">${best?"قوی‌ترین تسلط: <b style='color:var(--ink)'>"+best.name+" ("+best.mastery+"٪)</b> · نیازمند تمرین: <b style='color:var(--ink)'>"+weak.name+" ("+weak.mastery+"٪)</b>":"تسلط مهارت‌ها هنوز داده کافی ندارد؛ چند سؤال از هر بخش پاسخ بده."}<br>
 ${skills.map(x=>x.name+": تکمیل "+x.completion+"٪ · تسلط "+(x.mastery===null?"داده کافی نیست":x.mastery+"٪")+" (اطمینان "+x.confidence+"، n="+x.evidence+")").join(" · ")}<br>
 ${pre?"ورودی مهارتی:<br>"+fmtSkills(pre.skills):""}${post?"<br>پایانی مهارتی:<br>"+fmtSkills(post.skills):""}<br>
 اشتباه اصلاح‌شده: ${S.fixed} · در انتظار بازآزمایی: ${S.correctedMistakes.length} · اشتباه فعال: ${S.mistakes.length} · نشان: ${S.badges.length} از ${BADGES.length}</p>`}

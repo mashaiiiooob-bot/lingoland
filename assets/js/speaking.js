@@ -29,11 +29,11 @@ const hit=tw.filter(w=>sw.has(w)).length,pct=Math.round(hit/tw.length*100);
 $("speakFb").innerHTML=`شنیدم: <span class="en">“${esc(said)}”</span> — تطابق گفتار با متن: ${pct}٪ (نمره تشخیص گفتار مرورگر، نه ارزیابی دقیق تلفظ)`;
 $("speakFb").className="feedback "+(pct>=70?"ok":"no");recordEvidence("مکالمه",pct>=70);if(pct>=70)speakDone(true)};
 r.onerror=()=>{$("speakFb").textContent="صدا دریافت نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"};
-try{r.start()}catch(e){}}
+try{r.start()}catch(e){$("speakFb").textContent="میکروفون شروع نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"}}
 $("dialogGrid").innerHTML=DIALOGS.map((d,i)=>`<div class="card"><h3>${d.title}</h3>
 ${d.lines.map(l=>`<p class="en" style="text-align:left"><b style="color:var(--teal)">${l[0]}:</b> ${l[1]}</p>`).join("")}
 <div class="row"><button class="iconbtn" onclick="playDialog(${i})">پخش مکالمه</button></div></div>`).join("");
 function playDialog(i){const lines=DIALOGS[i].lines;let k=0;
 function next(){if(k>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[k][1]);
-u.lang="en-US";u.rate=0.92;u.pitch=lines[k][0]==="A"?1.05:0.9;u.onend=()=>{k++;setTimeout(next,250)};
+u.lang="en-US";u.rate=0.92;u.pitch=lines[k][0]==="A"?1.05:0.9;u.onend=u.onerror=()=>{k++;setTimeout(next,250)};
 speechSynthesis.speak(u)}speechSynthesis.cancel();next()}

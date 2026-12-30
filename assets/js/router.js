@@ -7,7 +7,9 @@ function show(v,fromHash){if(!VIEWS.includes(v))v="home";const h=$("siteHeader")
 document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");
 document.querySelectorAll("#nav button,#bottomNav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
 if(!fromHash&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("rm")?"auto":"smooth"});
+if(v!=="games"&&typeof gameTimer!=="undefined"&&gameTimer){clearInterval(gameTimer);gameTimer=null}
+document.dispatchEvent(new CustomEvent("ll:view",{detail:{view:v}}));
 if(v==="mistakes")renderMistakes();if(v==="speak")renderCapsule();if(v==="progress"){renderProgress();renderReport();renderCapsule()}if(v==="test")renderTestSummary();if(v==="home")renderDashboard();
 if(v==="vocab"&&!flashList.length)startFlash()}
 window.addEventListener("hashchange",()=>show(location.hash.replace("#","")||"home",true));
@@ -25,3 +27,6 @@ const CARDS=[["vocab","واژگان","۷۲ لغت در ۶ موضوع با معن
 ["progress","پیشرفت من","امتیاز، سطح، مأموریت‌ها و نشان‌ها."]];
 const SEC_COLORS={vocab:"#14B8A6",grammar:"#F59E0B",listen:"#3B82F6",speak:"#EC4899",story:"#F97316",games:"#8B5CF6",mistakes:"#EF4444",test:"#22C55E",progress:"#6D28D9",about:"#6D28D9"};
 $("homeCards").innerHTML=CARDS.map(c=>`<div class="card" style="border-top:6px solid ${SEC_COLORS[c[0]]}"><span class="tag" style="color:${SEC_COLORS[c[0]]};border-color:${SEC_COLORS[c[0]]}">بخش آموزشی</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="row"><button class="btn small" onclick="show('${c[0]}')">ورود به بخش</button></div></div>`).join("");
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleMore(false)});
+document.addEventListener("click",e=>{const sh=$("moreSheet");if(sh&&!sh.hidden&&!e.target.closest("#moreSheet,#moreBtn"))toggleMore(false)});

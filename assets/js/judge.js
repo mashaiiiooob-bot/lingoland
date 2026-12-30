@@ -16,9 +16,9 @@ el.innerHTML=`<h3>لحظه داور · سؤال ${faNum(judgeIdx+1)} از ${faNu
 if(x.audio){const enable=()=>{judgePlayed=true;el.querySelectorAll("[data-j]").forEach(z=>z.disabled=false);const n=el.querySelector("#llJudgeAudioNote");if(n)n.textContent="حالا پاسخ بده؛ می‌توانی دوباره هم گوش کنی."};
 el.querySelector("#llJudgePlay").onclick=()=>{speak(x.audio);enable()};
 el.querySelector("#llJudgePlaySlow").onclick=()=>{speak(x.audio,.62);enable()}}
-el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{if(!judgePlayed)return;const ok=+b.dataset.j===x.a;judgeAnswers[judgeIdx]=ok;if(ok)judgeScore++;el.querySelectorAll("[data-j]").forEach((z,i)=>{z.disabled=true;z.classList.add(i===x.a?"right":z===b?"wrong":"")});const f=el.querySelector(".feedback");f.className="feedback "+(ok?"ok":"no");f.textContent=(ok?"درست بود. ":"پاسخ درست مشخص شد. ")+x.why;judgeIdx++;setTimeout(renderJudge,1400)})}
+el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{if(!judgePlayed)return;const ok=+b.dataset.j===x.a;judgeAnswers[judgeIdx]=ok;if(ok)judgeScore++;el.querySelectorAll("[data-j]").forEach((z,i)=>{z.disabled=true;z.classList.add(i===x.a?"right":z===b?"wrong":"dim")});const f=el.querySelector(".feedback");f.className="feedback "+(ok?"ok":"no");f.textContent=(ok?"درست بود. ":"پاسخ درست مشخص شد. ")+x.why;judgeIdx++;setTimeout(renderJudge,1400)})}
 const go=e=>{const g=e.target.closest("[data-v]");if(g)show(g.dataset.v)};
 box.addEventListener("click",go);
-box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
+box.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest("[data-v]");if(g&&(e.key==="Enter"||e.key===" ")&&!e.target.closest("input,textarea,button,select")){e.preventDefault();show(g.dataset.v)}});
 const oldShow=show;show=v=>{oldShow(v);if(v==="home")draw()};
 draw();lastMistakes=S.mistakes.length;let lastStory=S.storyDone;lastKnownSig=(S.known||[]).join(",");setInterval(()=>{const ks=(S.known||[]).join(",");if(S.mistakes.length!==lastMistakes||ks!==lastKnownSig||S.storyDone!==lastStory){lastMistakes=S.mistakes.length;lastKnownSig=ks;lastStory=S.storyDone;if(document.querySelector("#view-home").classList.contains("on")&&!box.querySelector("#llJudge:not([hidden])")&&document.activeElement!==box.querySelector("#llWorldInput"))draw()}},1000);

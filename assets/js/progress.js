@@ -7,7 +7,7 @@ ml.innerHTML=MISSIONS.map(m=>`<div class="mission${S.missions[m.id]?" done":""}"
 $("badgeGrid").innerHTML=BADGES.map(b=>`<div class="badge${S.badges.includes(b.id)?" got":""}">
 <div class="ic">${b.ic}</div><b>${b.t}</b><span>${b.d}</span></div>`).join("");
 $("perfSummary").innerHTML=`
-<p class="mut">امتیاز کل: <b style="color:var(--amber)">${S.points}</b> · سطح: <b style="color:var(--text)">${level()}</b></p>
+<p class="mut">امتیاز کل: <b style="color:var(--amber)">${S.points}</b> · سطح: <b style="color:var(--ink)">${level()}</b></p>
 <div class="bar"><i style="width:${S.points%100}%"></i></div>
 <p class="mut" style="margin-top:12px">لغت‌های یادگرفته: ${S.known.length} از ۷۲<br>
 درس‌های گرامر کامل: ${S.grammarDone.length} از ۶<br>
@@ -18,5 +18,5 @@ $("perfSummary").innerHTML=`
 function resetAll(){if(!confirm("همه پیشرفت پاک شود؟"))return;
 try{localStorage.removeItem(STORE_KEY)}catch(e){}
 S=freshState();
-save();renderWords();if(location.hash)show(location.hash.replace("#",""),true);renderListen();renderSpeak();renderStoryStart();renderTestSummary();hud();toast("پیشرفت پاک شد؛ از اول شروع کن")}
+save();renderWords();if(window.renderGrammar)renderGrammar();renderListen();renderSpeak();renderStoryStart();renderTestSummary();renderMistakes();hud();if(window.draw)draw();toast("پیشرفت پاک شد؛ از اول شروع کن")}
 

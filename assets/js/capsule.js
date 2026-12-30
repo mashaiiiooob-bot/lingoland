@@ -18,14 +18,19 @@ catch(e){msg.innerHTML="دسترسی میکروفون داده نشد. اشکا�
 function capsuleStop(){if(capsuleRecorder&&capsuleRecorder.state!=="inactive")capsuleRecorder.stop()}
 async function capsuleUpload(slot,input){const f=input.files&&input.files[0];if(!f)return;if(!capsuleConsent()){$("capsuleMsg").textContent="اول رضایت ذخیره محلی را تیک بزن.";input.value="";return}
 try{await capsulePut(slot,f,"file");toast("فایل صوتی در کپسول ذخیره شد")}catch(e){$("capsuleMsg").textContent="ذخیره فایل ممکن نشد."}renderCapsule()}
-async function capsuleText(slot){if(!capsuleConsent()){$("capsuleMsg").textContent="اول رضایت ذخیره محلی را تیک بزن.";return}const t=$("capsuleText").value.trim();if(!t)return;
+async function capsuleText(slot){if(!capsuleConsent()){$("capsuleMsg").textContent="اول رضایت ذخیره محلی را تیک بزن.";return}const t=$("capsuleText").value.trim();if(!t){$("capsuleMsg").textContent="اول بازتاب متنی را بنویس.";return}
 try{await capsulePut(slot,new Blob([t],{type:"text/plain"}),"text");toast("بازتاب متنی ذخیره شد")}catch(e){}renderCapsule()}
-async function capsuleRemove(slot){try{await capsuleDelete(slot)}catch(e){}renderCapsule()}
-async function renderCapsule(){const el=$("capsuleArea"),cmp=$("capsuleCompare");const base=await capsuleGet("baseline"),fin=await capsuleGet("final");
+async function capsuleRemove(slot){try{await capsuleDelete(slot);toast("ضبط حذف شد")}catch(e){toast("حذف ضبط انجام نشد")}renderCapsule()}
+async function renderCapsule(){const el=$("capsuleArea"),cmp=$("capsuleCompare");
+const base=await capsuleGet("baseline"),fin=await capsuleGet("final");
+for(const r of [base,fin])if(r&&r.source==="text"&&!r.text){try{r.text=await r.blob.text()}catch(e){r.text=""}}
 const player=(r,label)=>{if(!r)return `<div class="judgestat" style="background:var(--surface2);border-radius:12px;padding:12px"><b>${label}</b><p class="mut">هنوز ضبط نشده</p></div>`;
 if(capsuleUrls[r.slot])URL.revokeObjectURL(capsuleUrls[r.slot]);capsuleUrls[r.slot]=URL.createObjectURL(r.blob);
-const body=r.source==="text"?`<p class="mut">بازتاب متنی ذخیره شده است.</p>`:`<audio controls preload="metadata" style="width:100%" src="${capsuleUrls[r.slot]}"></audio>`;
+const body=r.source==="text"?`<p class="mut">${esc(r.text||"بازتاب متنی ذخیره شده است.")}</p>`:`<audio controls preload="metadata" style="width:100%" src="${capsuleUrls[r.slot]}"></audio>`;
 return `<div style="background:var(--surface2);border-radius:12px;padding:12px"><b>${label}</b><p class="meta">${new Date(r.date).toLocaleString("fa-IR")} · ${r.source==="text"?"متن":r.source==="file"?"فایل صوتی":"میکروفون"}</p>${body}<div class="row"><button class="iconbtn" onclick="capsuleRemove('${r.slot}')">حذف این ضبط</button></div></div>`};
+const keepConsent=!!($("capsuleConsent")&&$("capsuleConsent").checked);
+const keepDetails=!!(el&&el.querySelector("details")&&el.querySelector("details").open);
+const keepText=$("capsuleText")?$("capsuleText").value:"";
 if(el)el.innerHTML=`<span class="tag">کپسول زمان صوتی</span><h3 style="font-size:20px;margin:8px 0">صدای امروزت را برای آینده نگه دار</h3>
 <p class="sub">جمله ثابت را اول مسیر و بعد از آزمون پایانی ضبط کن تا پیشرفت گفتارت را با گوش خودت مقایسه کنی:</p><p class="en" dir="ltr" style="font-size:18px;font-weight:700">${CAPSULE_SENTENCE}</p>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><input type="checkbox" id="capsuleConsent" style="width:22px;height:22px;flex:0 0 auto"><span>رضایت می‌دهم صدایم فقط روی همین دستگاه و مرورگر در IndexedDB ذخیره شود؛ به سرور ارسال نمی‌شود و هر وقت بخواهم حذفش می‌کنم.</span></label>
@@ -34,9 +39,10 @@ if(el)el.innerHTML=`<span class="tag">کپسول زمان صوتی</span><h3 sty
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">${player(base,"صدای شروع")}${player(fin,"صدای پایانی")}</div>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">اگر میکروفون اجازه نداد: راه جایگزین</summary>
 <p class="mut">فایل صوتی از گوشی انتخاب کن یا بازتاب متنی بنویس؛ هر دو با همان رضایت و فقط محلی ذخیره می‌شوند.</p>
-<div class="row"><label class="iconbtn">فایل صدای شروع<input type="file" accept="audio/*" hidden onchange="capsuleUpload('baseline',this)"></label><label class="iconbtn">فایل صدای پایانی<input type="file" accept="audio/*" hidden onchange="capsuleUpload('final',this)"></label></div>
+<div class="row"><label class="iconbtn" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">فایل صدای شروع<input type="file" accept="audio/*" hidden onchange="capsuleUpload('baseline',this)"></label><label class="iconbtn" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">فایل صدای پایانی<input type="file" accept="audio/*" hidden onchange="capsuleUpload('final',this)"></label></div>
 <textarea id="capsuleText" rows="3" style="width:100%;margin-top:10px" placeholder="امروز چطور این جمله را می‌خوانم؟ کجاها سخت است؟"></textarea>
 <div class="row"><button class="iconbtn" onclick="capsuleText('baseline')">ذخیره متن شروع</button><button class="iconbtn" onclick="capsuleText('final')">ذخیره متن پایانی</button></div></details>`;
+if(el){const c=$("capsuleConsent");if(c)c.checked=keepConsent;const d=el.querySelector("details");if(d)d.open=keepDetails;const tx=$("capsuleText");if(tx)tx.value=keepText}
 if(cmp){const unlocked=!!(S.testResults&&S.testResults.post);cmp.innerHTML=`<h3 style="font-size:18px">مقایسه کپسول زمان صوتی</h3>`+(unlocked?
 `<p class="mut">آزمون پایانی انجام شده؛ صدای شروع و پایانی را کنار هم گوش کن و تفاوت روانی و اعتمادبه‌نفس را بسنج.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">${player(base,"قبل")}${player(fin,"بعد")}</div>`:
 `<p class="mut">مقایسه قبل و بعد بعد از انجام آزمون پایانی باز می‌شود. تا آن زمان صدای شروع را در بخش مکالمه ضبط کن.</p>`)}}

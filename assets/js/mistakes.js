@@ -17,12 +17,12 @@ S.correctedMistakes.map((m,i)=>`<div class="panel" style="margin-bottom:14px"><s
 <div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="retestMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>
 <div class="feedback" id="rf${i}"></div></div>`).join("")}
 a.innerHTML=h}
-function answerMistake(i,j,btn){const m=S.mistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
+function answerMistake(i,j,btn){if(btn.disabled)return;btn.closest(".panel").querySelectorAll(".opt").forEach(b=>b.disabled=true);const m=S.mistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
 btn.classList.add(ok?"right":"wrong");
 if(ok){$("mf"+i).textContent="درست شد! حذف نمی‌شود؛ به «اصلاح‌شده، در انتظار بازآزمایی» می‌رود. +۵ امتیاز";$("mf"+i).className="feedback ok";
 S.mistakes.splice(i,1);m.status="corrected";m.correctedAt=Date.now();m.nextReview=Date.now()+864e5;S.correctedMistakes.push(m);S.fixed++;addPoints(5);save();if(S.fixed>=5)completeMission("mistake");setTimeout(renderMistakes,1000)}
 else{m.attempts=(m.attempts||1)+1;m.difficulty=Math.min(5,(m.difficulty||2)+1);m.lastSeen=Date.now();m.nextReview=Date.now();save();$("mf"+i).textContent="هنوز نه؛ این سؤال سخت‌تر علامت خورد و زودتر دوباره می‌آید.";$("mf"+i).className="feedback no"}}
-function retestMistake(i,j,btn){const m=S.correctedMistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
+function retestMistake(i,j,btn){if(btn.disabled)return;btn.closest(".panel").querySelectorAll(".opt").forEach(b=>b.disabled=true);const m=S.correctedMistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
 btn.classList.add(ok?"right":"wrong");
 if(ok){$("rf"+i).textContent="بازآزمایی هم درست بود؛ یادگیری ماندگار شد و از فهرست خارج می‌شود. +۵ امتیاز";$("rf"+i).className="feedback ok";
 S.correctedMistakes.splice(i,1);addPoints(5);save();setTimeout(renderMistakes,1000)}

@@ -66,4 +66,4 @@ function completeMission(id){if(S.missions[id])return;const m=MISSIONS.find(x=>x
 const b=BADGES.find(x=>x.id===({pre:"start",words10:"words",grammar3:"grammar",listen5:"ear",speak5:"voice",story:"hero",game3:"gamer",mistake:"fixer",post:"finish"})[id]);
 if(b&&!S.badges.includes(b.id))S.badges.push(b.id);
 save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+m.pts+" امتیاز)")}
-function speak(text,rate){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}
+function speak(text,rate){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw new Error("unsupported");const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;u.onerror=()=>toast("پخش صدا انجام نشد؛ صدای گوشی و مرورگر را بررسی کن");speechSynthesis.cancel();speechSynthesis.resume&&speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}

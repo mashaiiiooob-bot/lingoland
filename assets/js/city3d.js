@@ -245,7 +245,7 @@
     attach();
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const still = { get matches(){ return reduce.matches || state.paused; } };
+    const still = { get matches(){ return reduce.matches || document.body.classList.contains('rm') || state.paused; } };
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
@@ -446,10 +446,10 @@
     };
 
     function resize(){
-      W = ui.clientWidth; H = ui.clientHeight;
+      W = host.clientWidth; H = host.clientHeight;
       if (!W || !H) return;
-      const dpr = Math.min(devicePixelRatio || 1, tier === 2 ? 2 : 1.25);
-      renderer.setPixelRatio(dpr); renderer.setSize(W,H,false);
+      const dpr = Math.min(devicePixelRatio || 1, tier === 2 ? 1.5 : 1.25);
+      renderer.setPixelRatio(dpr); renderer.setSize(W,H,true);
       if (composer) { composer.setPixelRatio(dpr); composer.setSize(W,H); }
       camera.aspect = W/H; camera.updateProjectionMatrix();
       k = Math.max(1.08, 1.55 / camera.aspect);
@@ -537,7 +537,7 @@
 
     host.classList.add('is-3d');
     status.remove();
-    new ResizeObserver(resize).observe(ui);
+    new ResizeObserver(resize).observe(host);
     new IntersectionObserver(e => {
       seen = e[0].isIntersecting; dirty = true;
     }).observe(host);
@@ -552,17 +552,21 @@
     .forEach(c => c.setAttribute('data-tilt',''));
   document.addEventListener('pointermove', e => {
     const c = e.target.closest?.('[data-tilt]');
-    if (!c || e.pointerType !== 'mouse' ||
+    if (!c ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = c.getBoundingClientRect();
-    c.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5) * 8 + 'deg');
-    c.style.setProperty('--rx', (.5 - (e.clientY - r.top)/r.height) * 8 + 'deg');
+    c.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5) * 10 + 'deg');
+    c.style.setProperty('--rx', (.5 - (e.clientY - r.top)/r.height) * 10 + 'deg');
   });
   document.addEventListener('pointerout', e => {
     const c = e.target.closest?.('[data-tilt]');
     if (c && !c.contains(e.relatedTarget)) {
       c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
     }
+  });
+  document.addEventListener('pointerup', e => {
+    const c = e.target.closest?.('[data-tilt]');
+    if (c) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
   });
   document.addEventListener('click', e => {
     const f = e.target.closest?.('.ll-flip');
@@ -574,5 +578,14 @@
   });
 
   window.__llClaude3D = { host, isDead:() => dead, sync, version:'claude-v2' };
-  init();
+  attach();
+  let initStarted = false;
+  const startInit = () => { if (!initStarted) { initStarted = true; init(); } };
+  if (window.IntersectionObserver) {
+    const io = new IntersectionObserver(e => {
+      if (e[0].isIntersecting) { io.disconnect(); startInit(); }
+    }, { rootMargin: '200px 0px' });
+    io.observe(host);
+  } else startInit();
+  controls.addEventListener('click', startInit, { once:true });
 })();

@@ -56,9 +56,8 @@ $("gameArea").innerHTML=`<div class="panel"><h3>حدس لغت</h3>
 <div class="row"><button class="iconbtn" onclick="speak(scrWord[0])">شنیدن تلفظ</button>
 <button class="btn small ghost" onclick="scrBuilt=[];gameScrambleKeep()">از اول</button>
 <button class="btn small ghost" onclick="gameScramble()">لغت جدید</button></div></div>`}
-function gameScrambleKeep(){const w=scrWord;gameScramble();scrWord=w;
-document.querySelector("#gameArea .mut b").textContent=w[1]}
-function scrPick(l,i){scrBuilt.push(l);$("scrT"+i).classList.add("used");
+function gameScrambleKeep(){scrBuilt=[];document.querySelectorAll("#gameArea .tile").forEach(t=>{t.classList.remove("used");t.disabled=false});$("scrLine").innerHTML="";$("scrFb").textContent=""}
+function scrPick(l,i){const tile=$("scrT"+i);if(!tile||tile.disabled)return;tile.disabled=true;scrBuilt.push(l);tile.classList.add("used");
 $("scrLine").innerHTML=scrBuilt.map(x=>`<span class="tile en">${x}</span>`).join("");
 if(scrBuilt.length<scrWord[0].length)return;
 if(scrBuilt.join("")===scrWord[0]){$("scrFb").textContent="درست ساختی: "+scrWord[0];$("scrFb").className="feedback ok";speak(scrWord[0]);gameWin(15)}
@@ -74,7 +73,7 @@ $("gameArea").innerHTML=`<div class="panel"><h3>جمله‌سازی</h3>
 <div class="tiles">${tiles.map((t,i)=>`<button class="tile en" id="ordT${i}" onclick="ordPick('${t}',${i})">${t}</button>`).join("")}</div>
 <div class="feedback" id="ordFb"></div>
 <div class="row"><button class="btn small ghost" onclick="gameOrder()">جمله جدید</button></div></div>`}
-function ordPick(t,i){ordBuilt.push(t);$("ordT"+i).classList.add("used");
+function ordPick(t,i){const tile=$("ordT"+i);if(!tile||tile.disabled)return;tile.disabled=true;ordBuilt.push(t);tile.classList.add("used");
 $("ordLine").innerHTML=ordBuilt.map(x=>`<span class="tile en">${x}</span>`).join("");
 if(ordBuilt.length<ordTarget.split(" ").length)return;
 if(ordBuilt.join(" ")===ordTarget){$("ordFb").textContent="جمله درست ساخته شد!";$("ordFb").className="feedback ok";speak(ordTarget);gameWin(15)}
