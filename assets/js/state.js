@@ -61,9 +61,12 @@ function level(){return Math.floor(S.points/100)+1}
 function hud(){if(window.renderDashboard)renderDashboard();if(window.renderReport)renderReport();$("hudPoints").textContent=faNum(S.points);$("hudLevel").textContent=faNum(level());$("hudBadges").textContent=faNum(S.badges.length);
 const done=MISSIONS.filter(m=>S.missions[m.id]).length,pct=Math.round(done/MISSIONS.length*100);
 $("stProg").textContent=faNum(pct)+"٪";$("homeBar").style.width=pct+"%";renderProgress()}
-function addPoints(n){S.points+=n;save();hud()}
+function addPoints(n){const before=level();S.points+=n;save();hud();
+document.dispatchEvent(new CustomEvent("ll:points",{detail:{points:n,total:S.points}}));
+if(level()>before){toast("سطح جدید باز شد: سطح "+faNum(level()));document.dispatchEvent(new CustomEvent("ll:level",{detail:{level:level()}}))}}
 function completeMission(id){if(S.missions[id])return;const m=MISSIONS.find(x=>x.id===id);if(!m)return;S.missions[id]=true;S.points+=m.pts;
 const b=BADGES.find(x=>x.id===({pre:"start",words10:"words",grammar3:"grammar",listen5:"ear",speak5:"voice",story:"hero",game3:"gamer",mistake:"fixer",post:"finish"})[id]);
 if(b&&!S.badges.includes(b.id))S.badges.push(b.id);
-save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+m.pts+" امتیاز)")}
+save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+faNum(m.pts)+" امتیاز)"+(b?" · نشان «"+b.t+"» گرفتی":""));
+document.dispatchEvent(new CustomEvent("ll:mission",{detail:{id,points:m.pts,badge:b?b.id:null}}))}
 function speak(text,rate){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw new Error("unsupported");const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;u.onerror=()=>toast("پخش صدا انجام نشد؛ صدای گوشی و مرورگر را بررسی کن");speechSynthesis.cancel();speechSynthesis.resume&&speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}

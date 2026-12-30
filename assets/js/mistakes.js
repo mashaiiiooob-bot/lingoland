@@ -7,7 +7,7 @@ const opts=shuffle(m.o.map((t,i)=>({t,ok:i===m.a})));
 S.mistakes.push({q:m.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),src:m.src||"تمرین",skill:skillOf(m.src),difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now()});save()}
 function renderMistakes(){const a=$("mistakeArea");
 let h="";
-if(!S.mistakes.length)h+=`<div class="panel center"><h3>اشتباه فعالی ثبت نشده</h3><p class="mut">در تست‌ها و تمرین‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا دوباره تمرینش کنی.</p></div>`;
+if(!S.mistakes.length)h+=`<div class="panel center empty-state"><h3>شهر فعلاً بدون مه است</h3><p class="mut">اشتباه فعالی نداری. در تمرین‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا آرام و هدفمند دوباره تمرینش کنی.</p></div>`;
 else h+=`<p class="sub">${S.mistakes.length} سؤال فعال برای تمرین مجدد داری؛ اول سؤال‌های سررسیدشده و سخت‌تر می‌آیند.</p>`+S.mistakes.map((m,i)=>({m,i})).sort((x,y)=>((x.m.nextReview||0)-(y.m.nextReview||0))||((y.m.difficulty||2)-(x.m.difficulty||2))).map(({m,i})=>
 `<div class="panel" style="margin-bottom:14px"><span class="tag">${esc(m.src)}</span> <span class="tag">مهارت: ${esc(m.skill||"عمومی")}</span> <span class="tag">سختی: ${"●".repeat(m.difficulty||2)}${"○".repeat(5-(m.difficulty||2))}</span><h3>${esc(m.q)}</h3><p class="meta">تلاش‌ها: ${m.attempts||1} · ${(m.nextReview||0)<=Date.now()?"سررسید مرور رسیده":"مرور بعدی: "+new Date(m.nextReview).toLocaleDateString("fa-IR")}</p>
 <div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="answerMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>

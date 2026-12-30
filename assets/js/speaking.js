@@ -3,7 +3,7 @@
 let speakIdx=0;
 function renderSpeak(){const p=SPEAK[speakIdx];
 $("speakArea").innerHTML=`<div class="panel"><span class="tag">جمله ${speakIdx+1} از ${SPEAK.length}</span>
-<div class="en" style="font-size:24px;font-weight:800;margin:8px 0">${p[0]}</div>
+<div class="en" dir="ltr" style="font-size:24px;font-weight:800;margin:8px 0;text-align:left">${p[0]}</div>
 <p class="mut">${p[1]}</p>
 <div class="row"><button class="btn" onclick="speak(SPEAK[${speakIdx}][0])">گوش کن</button>
 <button class="btn ghost" onclick="speak(SPEAK[${speakIdx}][0],0.62)">آهسته</button>
@@ -31,7 +31,7 @@ $("speakFb").className="feedback "+(pct>=70?"ok":"no");recordEvidence("مکال�
 r.onerror=()=>{$("speakFb").textContent="صدا دریافت نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"};
 try{r.start()}catch(e){$("speakFb").textContent="میکروفون شروع نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"}}
 $("dialogGrid").innerHTML=DIALOGS.map((d,i)=>`<div class="card"><h3>${d.title}</h3>
-${d.lines.map(l=>`<p class="en" style="text-align:left"><b style="color:var(--teal)">${l[0]}:</b> ${l[1]}</p>`).join("")}
+${d.lines.map(l=>`<p class="en" dir="ltr" style="text-align:left"><b style="color:var(--teal)">${l[0]}:</b> ${l[1]}</p>`).join("")}
 <div class="row"><button class="iconbtn" onclick="playDialog(${i})">پخش مکالمه</button></div></div>`).join("");
 function playDialog(i){const lines=DIALOGS[i].lines;let k=0;
 function next(){if(k>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[k][1]);
