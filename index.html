@@ -154,6 +154,47 @@ button{min-height:44px}
 .reviewitem:last-child{border:0}.due{color:var(--amber);font-weight:800;font-size:12.5px}.meta{color:var(--muted);font-size:12.5px;line-height:1.8}
 .reportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card:hover,.btn:hover{transform:none}}
+
+/* ===== Flat professional platform layer (ChatGPT must-fix) ===== */
+:root{--bg:#0B1220;--bg2:#0B1220;--panel:#111D2D;--panel2:#16263A;--line:#24344D;--text:#E7EDF5;--muted:#9FB0C3;--teal:#20BFA9;--cyan:#20BFA9;--violet:#20BFA9;--amber:#E7AE54;--green:#20BFA9;--radius:14px}
+body{background:var(--bg);letter-spacing:0}
+header{background:#0B1220;box-shadow:none;backdrop-filter:none}
+.mark{background:var(--teal);color:#06231E;box-shadow:none;border-radius:10px}
+.pill{background:var(--panel);backdrop-filter:none}
+nav{flex-wrap:wrap;overflow:visible;align-items:center;row-gap:8px}
+.navgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-inline-end:10px;border-inline-end:1px solid var(--line)}
+.navgroup:last-child{border-inline-end:0}
+.navgroup>span{font-size:11px;font-weight:800;color:var(--muted)}
+nav button{background:transparent;border-color:transparent;border-radius:9px;padding:8px 12px}
+nav button:hover{border-color:var(--line);color:var(--text)}
+nav button.on{background:var(--teal);color:#06231E;box-shadow:none}
+.hero{padding:38px 6px 18px}
+.kicker{border:1px solid var(--line);background:var(--panel);color:var(--teal)}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.35}
+.grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--teal)}
+.btn{background:var(--teal);color:#06231E;box-shadow:none;border-radius:10px}
+.btn:hover{transform:none;background:#1AA892}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.panel,.card{background:var(--panel);box-shadow:none;backdrop-filter:none;border:1px solid var(--line);border-radius:14px}
+.card:before{display:none}
+.card:hover{transform:none;box-shadow:none;border-color:#31506F}
+.stat{background:var(--panel2);border:1px solid var(--line)}
+.bar{background:#1B2B42}.bar i{background:var(--teal)}
+.bar.mastery i{background:var(--amber)}
+.tag{background:transparent;border-color:var(--line);color:var(--teal)}
+.face,.mcard{background:var(--panel2)}
+.badge{background:var(--panel)}.badge.got{background:var(--panel2);border-color:var(--amber)}
+#toast{background:var(--panel2);box-shadow:none}
+.opt:hover,.choice:hover{transform:none;border-color:#31506F}
+.chip.on{background:var(--teal);color:#06231E}
+.skillrow .lab{margin-bottom:4px}.skillrow .bar{margin:4px 0 8px}
+.mapwrap{overflow-x:auto;margin-top:14px}
+.mapwrap table{min-width:640px}
+.mapwrap th,.mapwrap td{direction:rtl;text-align:right;line-height:1.9}
+.srclinks a{color:var(--teal);text-decoration:none;font-weight:700}
+.srclinks a:hover{text-decoration:underline}
+.reviewbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:640px){nav{padding:0 10px 10px}.navgroup{border-inline-end:0;padding-inline-end:0;width:100%}nav button{padding:8px 10px;font-size:13px}.hero h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -172,12 +213,12 @@ button{min-height:44px}
 <section class="view on" id="view-home">
 <div class="hero">
 <div>
-<div class="kicker">پروژه جشنواره خوارزمی · طراحی و ساخت وب‌سایت تعاملی آموزش زبان</div>
-<h1>یادگیری زبان،<br><span class="grad">مثل یک مأموریت واقعی</span></h1>
-<p>LingoLand یک محیط تعاملی برای دانش‌آموزان پایه هشتم است: لغت با تلفظ صوتی، گرامر قدم‌به‌قدم، شنیداری و مکالمه، بازی‌های آموزشی، داستان تعاملی که خودت شخصیت اصلی آن هستی، و تمرین هوشمند بر اساس اشتباه‌های خودت.</p>
+<div class="kicker">پلتفرم یادگیری تطبیقی و قابل‌اندازه‌گیری · پایه هشتم · جشنواره خوارزمی</div>
+<h1>LingoLand؛ از یادگیری لغت<br><span class="grad">تا استفاده واقعی از زبان</span></h1>
+<p>یک پلتفرم آموزشی هم‌راستا با کتاب Prospect 2 که چرخه «یادگیری ← تمرین ← سازگاری با اشتباه‌ها ← سنجش» را اجرا می‌کند: واژگان و گرامر، شنیداری و مکالمه، داستان تعاملی، مرور فاصله‌دار و گزارش پیشرفت قبل و بعد.</p>
 <div class="cta">
-<button class="btn" onclick="show('story')">شروع داستان تعاملی</button>
-<button class="btn ghost" onclick="show('test')">آزمون ورودی</button>
+<button class="btn" onclick="show('test')">شروع با آزمون ورودی</button>
+<button class="btn ghost" onclick="show('story')">داستان تعاملی</button>
 <button class="btn ghost" onclick="show('vocab')">یادگیری لغت‌ها</button>
 </div>
 </div>
@@ -185,14 +226,14 @@ button{min-height:44px}
 <div class="stats">
 <div class="stat"><b>72</b><span>لغت با تلفظ و مثال</span></div>
 <div class="stat"><b>6</b><span>درس گرامر با تست</span></div>
-<div class="stat"><b>5</b><span>بازی آموزشی</span></div>
+<div class="stat"><b>5</b><span>تمرین تعاملی</span></div>
 <div class="stat"><b id="stProg">0٪</b><span>پیشرفت تو</span></div>
 </div>
-<div style="margin-top:16px"><div class="mut" style="font-size:13px">پیشرفت کلی مأموریت‌ها</div><div class="bar"><i id="homeBar"></i></div></div>
+<div style="margin-top:16px"><div class="mut" style="font-size:13px">پیشرفت کلی مسیر یادگیری</div><div class="bar"><i id="homeBar"></i></div></div>
 </div>
 </div>
 <div class="dashgrid">
-<div class="panel"><span class="tag">داشبورد یادگیری</span><h3 style="font-size:20px;margin-bottom:6px">تسلط مهارت‌ها</h3><p class="mut" style="font-size:13.5px">بر اساس فعالیت واقعی تو در هر بخش محاسبه می‌شود.</p><div id="skillBars"></div></div>
+<div class="panel"><span class="tag">داشبورد یادگیری</span><h3 style="font-size:20px;margin-bottom:6px">تکمیل و تسلط مهارت‌ها</h3><p class="mut" style="font-size:13.5px">«تکمیل» یعنی چه مقدار از محتوا را انجام داده‌ای؛ «تسلط» فقط از پاسخ‌های واقعی تو محاسبه می‌شود و تا وقتی داده کافی نباشد، عدد ساختگی نشان نمی‌دهیم.</p><div id="skillBars"></div></div>
 <div class="panel"><span class="tag">تمرین بعدی پیشنهادی</span><h3 style="font-size:20px;margin-bottom:8px" id="nextTitle">—</h3><p class="mut" id="nextDesc"></p><div class="row"><button class="btn small" id="nextBtn">شروع تمرین</button></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
 <h3 style="margin-bottom:6px">صف مرور فاصله‌دار</h3><p class="mut" style="font-size:13.5px">لغت‌ها و اشتباه‌ها در زمان مناسب دوباره برمی‌گردند تا در حافظه بلندمدت بمانند.</p><div id="reviewArea"></div></div>
@@ -202,7 +243,7 @@ button{min-height:44px}
 <div class="grid" id="homeCards"></div>
 <div class="panel" style="margin-top:22px">
 <h3 style="margin-bottom:8px">مسئله و راه‌حل پروژه</h3>
-<p class="mut">بسیاری از دانش‌آموزان در حفظ لغت، تمرین مکالمه و یکنواختی روش‌های آموزشی مشکل دارند. LingoLand با ترکیب آموزش و بازی، داستان تعاملی، تمرین متناسب با اشتباه‌های هر دانش‌آموز و سنجش پیشرفت با آزمون قبل و بعد، یادگیری را جذاب‌تر و ماندگارتر می‌کند.</p>
+<p class="mut">بسیاری از دانش‌آموزان در حفظ لغت، تمرین مکالمه و یکنواختی روش‌های آموزشی مشکل دارند. LingoLand با ترکیب آموزش چندمهارتی، داستان تعاملی، تمرین متناسب با اشتباه‌های هر دانش‌آموز و سنجش پیشرفت با آزمون قبل و بعد، یادگیری را جذاب‌تر و ماندگارتر می‌کند.</p>
 </div>
 </section>
 <section class="view" id="view-vocab">
@@ -237,22 +278,22 @@ button{min-height:44px}
 <div class="storybox panel" id="storyArea"></div>
 </section>
 <section class="view" id="view-games">
-<h2 class="sec">بازی‌های آموزشی</h2>
-<p class="sub">پنج بازی برای تثبیت لغت و جمله‌سازی. هر برد امتیاز دارد.</p>
+<h2 class="sec">تمرین‌های تعاملی</h2>
+<p class="sub">پنج تمرین تعاملی برای تثبیت لغت و جمله‌سازی؛ اشتباه‌ها به باشگاه اشتباه‌ها می‌روند تا دوباره تمرین شوند.</p>
 <div class="chips" id="gameChips"></div>
 <div id="gameArea"></div>
 </section>
 <section class="view" id="view-mistakes">
 <h2 class="sec">باشگاه اشتباه‌ها</h2>
-<p class="sub">هر سؤالی را اشتباه بزنی اینجا ذخیره می‌شود و دوباره برای تمرین جلویت می‌آید. با پاسخ درست، از فهرست حذف می‌شود.</p>
+<p class="sub">هر سؤالی را اشتباه بزنی اینجا ذخیره می‌شود. با پاسخ درست حذف نمی‌شود؛ به وضعیت «اصلاح‌شده، در انتظار بازآزمایی» می‌رود تا ماندگاری یادگیری دوباره سنجیده شود.</p>
 <div id="mistakeArea"></div>
 </section>
 <section class="view" id="view-test">
 <h2 class="sec">آزمون قبل و بعد</h2>
-<p class="sub">آزمون ورودی سطح شروع تو را مشخص می‌کند؛ بعد از یادگیری، آزمون پایانی پیشرفتت را نشان می‌دهد.</p>
+<p class="sub">آزمون ورودی سطح شروع تو را مشخص می‌کند؛ آزمون پایانی تا قبل از انجام آزمون ورودی قفل است تا مقایسه قبل و بعد معتبر بماند. نمره کلی و نمره هر مهارت همراه با تاریخ ذخیره می‌شود.</p>
 <div class="row">
 <button class="btn" onclick="startTest('pre')">آزمون ورودی (۱۵ سؤال)</button>
-<button class="btn ghost" onclick="startTest('post')">آزمون پایانی (۱۵ سؤال)</button>
+<button class="btn ghost" id="postTestBtn" onclick="startTest('post')">آزمون پایانی (۱۵ سؤال)</button>
 </div>
 <div id="testArea" style="margin-top:18px"></div>
 <div class="panel" id="testSummary" style="margin-top:18px"></div>
@@ -281,6 +322,28 @@ button{min-height:44px}
 <div class="card"><span class="tag">نوآوری</span><h3>دانش‌آموز، شخصیت داستان</h3><p>دانش‌آموز با نام خودش وارد داستان «سیگنال گمشده» می‌شود، انتخاب می‌کند، مسیر را تغییر می‌دهد و وسط ماجرا لغت و گرامر تمرین می‌کند.</p></div>
 <div class="card"><span class="tag">سنجش</span><h3>آزمون قبل و بعد</h3><p>آزمون ورودی و پایانی، داشبورد تسلط مهارت‌ها و گزارش یادگیری، پیشرفت را قابل مشاهده و قابل ارائه می‌کند.</p></div>
 <div class="card"><span class="tag">دسترس‌پذیری</span><h3>برای همه، روی موبایل</h3><p>رابط فارسی راست‌چین، طراحی واکنش‌گرا، دکمه‌های بزرگ لمسی، پشتیبانی از صفحه‌کلید و کاهش حرکت برای کاربران حساس به انیمیشن.</p></div>
+</div>
+<div class="panel" style="margin-top:20px"><span class="tag">هم‌راستایی با کتاب درسی</span><h3 style="font-size:20px">جدول تطبیق با Prospect 2 (پایه هشتم)</h3>
+<p class="mut">محتوای اصلی به درس‌های کتاب گره خورده است؛ هرجا از کتاب جلوتر رفته‌ایم، صریحاً «فراتر از کتاب / تقویتی» برچسب خورده تا داور بداند چه چیزی کتابی و چه چیزی افزوده پروژه است.</p>
+<div class="mapwrap"><table>
+<tr><th>بخش LingoLand</th><th>ارتباط با Prospect 2</th><th>وضعیت</th></tr>
+<tr><td>واژگان: مدرسه و روزمره</td><td>درس ۲ (My Week) — برنامه روزانه و قیدهای تکرار</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>واژگان: سفر و شهر</td><td>درس ۵ (My City) و درس ۶ (My Village)</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>واژگان: طبیعت و سلامت</td><td>درس ۴ (My Health)</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>واژگان: فناوری، احساس و شخصیت</td><td>واژگان عمومی سطح پایه هشتم</td><td>تقویتی / فراتر از کتاب</td></tr>
+<tr><td>گرامر: حال ساده و قید تکرار</td><td>درس ۲ (My Week)</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>گرامر: can / must / should</td><td>درس ۳ (My Abilities) و توصیه‌های سلامت درس ۴</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>گرامر: صفت تفضیلی و عالی</td><td>مقایسه مکان‌ها در درس‌های ۵ و ۶</td><td>هم‌راستا با کتاب</td></tr>
+<tr><td>گرامر: گذشته ساده، حال استمراری، آینده</td><td>مرور و آماده‌سازی برای پایه نهم</td><td>تقویتی / فراتر از کتاب</td></tr>
+<tr><td>شنیداری، مکالمه و داستان تعاملی</td><td>کاربرد همان واژگان و ساختارهای کتاب در بافت واقعی</td><td>کاربردی بر پایه کتاب</td></tr>
+</table></div></div>
+<div class="grid" style="margin-top:16px">
+<div class="card srclinks"><span class="tag">منابع</span><h3>منابع و مبنا</h3><p>
+• کتاب درسی Prospect 2 پایه هشتم — <a href="https://chap.sch.ir/" target="_blank" rel="noopener">سازمان پژوهش و برنامه‌ریزی آموزشی (chap.sch.ir)</a><br>
+• مرور فاصله‌دار و بازیابی فعال، مبنای علمی صف مرور و بازآزمایی اشتباه‌ها<br>
+• تلفظ و تشخیص گفتار با Web Speech API مرورگر — <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" target="_blank" rel="noopener">مستندات MDN</a><br>
+• دسترس‌پذیری بر پایه اصول <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG</a>: کنتراست، هدف لمسی بزرگ و کاهش حرکت</p></div>
+<div class="card"><span class="tag">محدودیت‌ها</span><h3>صادقانه بگوییم</h3><p>داده‌ها فقط در همین مرورگر و دستگاه ذخیره می‌شوند (localStorage) و حساب کاربری یا همگام‌سازی ابری وجود ندارد. نمره مکالمه «تطابق گفتار با متن» است، نه ارزیابی دقیق تلفظ. این سایت جایگزین رسمی کتاب درسی نیست و اثربخشی آن باید با اجرای آزمایشی روی دانش‌آموزان واقعی و آزمون قبل/بعد سنجیده شود؛ هیچ عدد نمونه‌ای به‌عنوان نتیجه واقعی ارائه نمی‌شود.</p></div>
 </div>
 <div class="panel" style="margin-top:20px"><h3 style="margin-bottom:8px">جمع‌بندی ارائه</h3><p class="mut">LingoLand فقط یک سایت آموزشی نیست؛ یک چرخه کامل یادگیری است: سنجش شروع، آموزش تعاملی، تمرین تطبیقی بر اساس اشتباه، مرور فاصله‌دار، و گزارش پیشرفت — همه در یک فایل سبک که روی گوشی دانش‌آموز اجرا می‌شود.</p></div>
 </section>
@@ -440,8 +503,12 @@ const BADGES=[
 ];
 let S;
 try{S=JSON.parse(localStorage.getItem("lingoland2"))||null}catch(e){S=null}
-if(!S)S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false,review:[]};
-S.review=S.review||[];S.mistakes=(S.mistakes||[]).map(m=>({skill:"عمومی",difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now(),...m}));
+function freshState(){return{points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],correctedMistakes:[],evidence:{},testResults:{pre:null,post:null},pre:null,post:null,gameWins:0,fixed:0,storyDone:false,review:[]}}
+if(!S)S=freshState();
+S.review=S.review||[];S.correctedMistakes=S.correctedMistakes||[];S.evidence=S.evidence||{};S.testResults=S.testResults||{pre:null,post:null};
+["pre","post"].forEach(k=>{if(!S.testResults[k]&&S[k]!==null&&S[k]!==undefined)S.testResults[k]={score:S[k],total:15,date:null,skills:{}}});
+S.mistakes=(S.mistakes||[]).map(m=>({skill:"عمومی",difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now(),status:"active",...m}));
+function recordEvidence(skill,ok){if(!skill)return;const e=S.evidence[skill]=S.evidence[skill]||{correct:0,total:0};e.total++;if(ok)e.correct++;save()}
 function save(){try{localStorage.setItem("lingoland2",JSON.stringify(S))}catch(e){}}
 let toastT;
 function toast(m){const t=$("toast");t.textContent=m;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",2600)}
@@ -455,19 +522,19 @@ const b=BADGES.find(x=>x.id===({pre:"start",words10:"words",grammar3:"grammar",l
 if(b&&!S.badges.includes(b.id))S.badges.push(b.id);
 save();hud();toast("مأموریت کامل شد: "+m.t+" (+"+m.pts+" امتیاز)")}
 function speak(text,rate){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||0.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود")}}
-const VIEWS=[["home","خانه"],["vocab","واژگان"],["grammar","گرامر"],["listen","شنیداری"],["speak","مکالمه"],["story","داستان تعاملی"],["games","بازی‌ها"],["mistakes","باشگاه اشتباه‌ها"],["test","آزمون"],["progress","پیشرفت من"],["about","درباره پروژه"]];
+const NAV_GROUPS=[["",["home","خانه"]],["یادگیری",["vocab","واژگان"],["grammar","گرامر"],["listen","شنیداری"],["speak","مکالمه"]],["تمرین",["story","داستان تعاملی"],["games","تمرین تعاملی"],["mistakes","باشگاه اشتباه‌ها"]],["سنجش",["test","آزمون"],["progress","پیشرفت من"]],["پروژه",["about","درباره پروژه"]]];
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");
 document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
 window.scrollTo({top:0,behavior:"smooth"});
 if(v==="mistakes")renderMistakes();if(v==="progress"){renderProgress();renderReport()}if(v==="test")renderTestSummary();if(v==="home")renderDashboard()}
-$("nav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join("");
+$("nav").innerHTML=NAV_GROUPS.map(g=>`<div class="navgroup">${g[0]?`<span>${g[0]}</span>`:""}${g.slice(1).map(v=>`<button data-v="${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join("")}</div>`).join("");
 document.querySelector('#nav button[data-v="home"]').classList.add("on");
 const CARDS=[["vocab","واژگان","۷۲ لغت در ۶ موضوع با معنی، فونتیک، جمله مثال و تلفظ صوتی + فلش‌کارت و تست."],
 ["grammar","گرامر","۶ درس کلیدی پایه هشتم با قاعده، جدول، مثال صوتی و تست با توضیح."],
 ["listen","شنیداری","۱۲ تمرین شنیداری با پخش عادی و آهسته و سؤال درک مطلب."],
 ["speak","مکالمه و تلفظ","تمرین مکالمه با میکروفون و سنجش تطابق گفتار با متن + مکالمه‌های روزمره."],
 ["story","داستان تعاملی","تو شخصیت اصلی هستی؛ انتخاب‌هایت مسیر و پایان داستان را می‌سازد."],
-["games","بازی‌های آموزشی","تطبیق، حافظه، حدس لغت، جمله‌سازی و چالش زمان‌دار."],
+["games","تمرین‌های تعاملی","تطبیق، حافظه، حدس لغت، جمله‌سازی و چالش زمان‌دار."],
 ["mistakes","باشگاه اشتباه‌ها","تمرین تطبیقی بر اساس مهارت، سختی و تعداد تلاش‌های خودت."],
 ["test","آزمون قبل و بعد","سنجش سطح شروع و نمایش پیشرفت واقعی تو."],
 ["progress","پیشرفت من","امتیاز، سطح، مأموریت‌ها و نشان‌ها."]];
@@ -500,6 +567,7 @@ $("vocabQuizArea").innerHTML=`<div class="panel" style="margin-top:16px"><h3>م�
 <div class="feedback" id="vqFb"></div></div>`;speak(w[0])}
 function answerVocab(btn,chosen,correct,mean){const ok=chosen===correct;
 btn.classList.add(ok?"right":"wrong");
+recordEvidence("واژگان",ok);
 if(ok){$("vqFb").textContent="آفرین! درست بود. +۵ امتیاز";$("vqFb").className="feedback ok";addPoints(5)}
 else{$("vqFb").textContent="نه، معنی درست «"+mean+"» است. این لغت به باشگاه اشتباه‌ها رفت.";$("vqFb").className="feedback no";
 addMistake({q:"معنی «"+correct+"» چیست؟",o:[mean,...pick(WORDS.filter(x=>x[1]!==mean),3).map(x=>x[1])],a:0,src:"واژگان"})}
@@ -511,16 +579,28 @@ if(ex){ex.attempts=(ex.attempts||1)+1;ex.difficulty=Math.min(5,(ex.difficulty||2
 const opts=shuffle(m.o.map((t,i)=>({t,ok:i===m.a})));
 S.mistakes.push({q:m.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),src:m.src||"تمرین",skill:skillOf(m.src),difficulty:2,attempts:1,lastSeen:Date.now(),nextReview:Date.now()});save()}
 function renderMistakes(){const a=$("mistakeArea");
-if(!S.mistakes.length){a.innerHTML=`<div class="panel center"><h3>هیچ اشتباهی ثبت نشده</h3><p class="mut">در تست‌ها و بازی‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا دوباره تمرینش کنی.</p></div>`;return}
-a.innerHTML=`<p class="sub">${S.mistakes.length} سؤال برای تمرین مجدد داری؛ اول سؤال‌های سررسیدشده و سخت‌تر می‌آیند.</p>`+S.mistakes.map((m,i)=>({m,i})).sort((x,y)=>((x.m.nextReview||0)-(y.m.nextReview||0))||((y.m.difficulty||2)-(x.m.difficulty||2))).map(({m,i})=>
+let h="";
+if(!S.mistakes.length)h+=`<div class="panel center"><h3>اشتباه فعالی ثبت نشده</h3><p class="mut">در تست‌ها و تمرین‌ها شرکت کن؛ هر اشتباه اینجا می‌آید تا دوباره تمرینش کنی.</p></div>`;
+else h+=`<p class="sub">${S.mistakes.length} سؤال فعال برای تمرین مجدد داری؛ اول سؤال‌های سررسیدشده و سخت‌تر می‌آیند.</p>`+S.mistakes.map((m,i)=>({m,i})).sort((x,y)=>((x.m.nextReview||0)-(y.m.nextReview||0))||((y.m.difficulty||2)-(x.m.difficulty||2))).map(({m,i})=>
 `<div class="panel" style="margin-bottom:14px"><span class="tag">${esc(m.src)}</span> <span class="tag">مهارت: ${esc(m.skill||"عمومی")}</span> <span class="tag">سختی: ${"●".repeat(m.difficulty||2)}${"○".repeat(5-(m.difficulty||2))}</span><h3>${esc(m.q)}</h3><p class="meta">تلاش‌ها: ${m.attempts||1} · ${(m.nextReview||0)<=Date.now()?"سررسید مرور رسیده":"مرور بعدی: "+new Date(m.nextReview).toLocaleDateString("fa-IR")}</p>
 <div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="answerMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>
-<div class="feedback" id="mf${i}"></div></div>`).join("")}
-function answerMistake(i,j,btn){const m=S.mistakes[i];if(!m)return;const ok=j===m.a;
+<div class="feedback" id="mf${i}"></div></div>`).join("");
+if(S.correctedMistakes.length){h+=`<h3 style="margin:24px 0 6px">اصلاح‌شده‌ها — در انتظار بازآزمایی (${S.correctedMistakes.length})</h3><p class="sub">این‌ها یک بار درست شده‌اند اما حذف نشده‌اند؛ در بازآزمایی دوباره سنجیده می‌شوند تا ماندگاری یادگیری ثابت شود.</p>`+
+S.correctedMistakes.map((m,i)=>`<div class="panel" style="margin-bottom:14px"><span class="tag">اصلاح‌شده · در انتظار بازآزمایی</span> <span class="tag">مهارت: ${esc(m.skill||"عمومی")}</span><h3>${esc(m.q)}</h3><p class="meta">اصلاح در ${m.correctedAt?new Date(m.correctedAt).toLocaleDateString("fa-IR"):"—"} · بازآزمایی: ${(m.nextReview||0)<=Date.now()?"همین حالا":"از "+new Date(m.nextReview).toLocaleDateString("fa-IR")}</p>
+<div class="opts">${m.o.map((o,j)=>`<button class="opt" onclick="retestMistake(${i},${j},this)">${esc(o)}</button>`).join("")}</div>
+<div class="feedback" id="rf${i}"></div></div>`).join("")}
+a.innerHTML=h}
+function answerMistake(i,j,btn){const m=S.mistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
 btn.classList.add(ok?"right":"wrong");
-if(ok){$("mf"+i).textContent="درست شد! از فهرست اشتباه‌ها حذف می‌شود. +۵ امتیاز";$("mf"+i).className="feedback ok";
-S.mistakes.splice(i,1);S.fixed++;addPoints(5);save();if(S.fixed>=5)completeMission("mistake");setTimeout(renderMistakes,900)}
+if(ok){$("mf"+i).textContent="درست شد! حذف نمی‌شود؛ به «اصلاح‌شده، در انتظار بازآزمایی» می‌رود. +۵ امتیاز";$("mf"+i).className="feedback ok";
+S.mistakes.splice(i,1);m.status="corrected";m.correctedAt=Date.now();m.nextReview=Date.now()+864e5;S.correctedMistakes.push(m);S.fixed++;addPoints(5);save();if(S.fixed>=5)completeMission("mistake");setTimeout(renderMistakes,1000)}
 else{m.attempts=(m.attempts||1)+1;m.difficulty=Math.min(5,(m.difficulty||2)+1);m.lastSeen=Date.now();m.nextReview=Date.now();save();$("mf"+i).textContent="هنوز نه؛ این سؤال سخت‌تر علامت خورد و زودتر دوباره می‌آید.";$("mf"+i).className="feedback no"}}
+function retestMistake(i,j,btn){const m=S.correctedMistakes[i];if(!m)return;const ok=j===m.a;recordEvidence(m.skill||"عمومی",ok);
+btn.classList.add(ok?"right":"wrong");
+if(ok){$("rf"+i).textContent="بازآزمایی هم درست بود؛ یادگیری ماندگار شد و از فهرست خارج می‌شود. +۵ امتیاز";$("rf"+i).className="feedback ok";
+S.correctedMistakes.splice(i,1);addPoints(5);save();setTimeout(renderMistakes,1000)}
+else{$("rf"+i).textContent="در بازآزمایی اشتباه شد؛ به فهرست اشتباه‌های فعال برمی‌گردد.";$("rf"+i).className="feedback no";
+S.correctedMistakes.splice(i,1);m.status="active";m.attempts=(m.attempts||1)+1;m.difficulty=Math.min(5,(m.difficulty||2)+1);m.nextReview=Date.now();S.mistakes.push(m);save();setTimeout(renderMistakes,1200)}}
 /* ---------- Grammar ---------- */
 $("grammarList").innerHTML=GRAMMAR.map((g,gi)=>`<div class="panel" style="margin-bottom:16px">
 <span class="tag">درس ${gi+1} از ۶</span><h3 style="font-size:20px">${g.title}</h3>
@@ -538,7 +618,7 @@ const q=g.quiz[idx];
 $("gq"+gi).innerHTML=`<div style="margin-top:14px"><b>سؤال ${idx+1} از ${g.quiz.length}:</b> <span class="en">${q.q}</span>
 <div class="opts">${q.o.map((o,j)=>`<button class="opt en" style="text-align:left" onclick="gAns(${j})">${o}</button>`).join("")}</div>
 <div class="feedback" id="gfb${gi}"></div></div>`;
-window.gAns=j=>{const ok=j===q.a;if(ok)score++;else addMistake({q:q.q,o:q.o,a:q.a,src:"گرامر: "+g.title});
+window.gAns=j=>{const ok=j===q.a;recordEvidence("گرامر",ok);if(ok)score++;else addMistake({q:q.q,o:q.o,a:q.a,src:"گرامر: "+g.title});
 $("gfb"+gi).textContent=(ok?"درست! ":"نه. ")+q.why;$("gfb"+gi).className="feedback "+(ok?"ok":"no");
 idx++;setTimeout(step,1600)}}
 step()}
@@ -554,7 +634,7 @@ $("listenArea").innerHTML=`<div class="panel"><span class="tag">تمرین ${lis
 <div class="feedback" id="listenFb"></div>
 <div class="row"><button class="btn small ghost" onclick="listenIdx=(listenIdx-1+LISTEN.length)%LISTEN.length;renderListen()">قبلی</button>
 <button class="btn small" onclick="listenIdx=(listenIdx+1)%LISTEN.length;renderListen()">بعدی</button></div></div>`}
-function answerListen(j,btn){const it=LISTEN[listenIdx];const ok=j===it.a;btn.classList.add(ok?"right":"wrong");
+function answerListen(j,btn){const it=LISTEN[listenIdx];const ok=j===it.a;recordEvidence("شنیداری",ok);btn.classList.add(ok?"right":"wrong");
 $("listenFb").innerHTML=(ok?"آفرین! درست شنیدی. +۱۰ امتیاز":"نه، پاسخ درست «"+it.o[it.a]+"» بود.")+`<br><span class="meta">متن شنیداری (Transcript):</span> <span class="en" style="color:var(--muted)">${it.t}</span>`;
 $("listenFb").className="feedback "+(ok?"ok":"no");
 if(ok&&!S.listenDone.includes(listenIdx)){S.listenDone.push(listenIdx);addPoints(10);save();
@@ -588,7 +668,7 @@ const target=SPEAK[speakIdx][0].toLowerCase().replace(/[^a-z ]/g,"").trim();
 const tw=target.split(" "),sw=new Set(said.split(" "));
 const hit=tw.filter(w=>sw.has(w)).length,pct=Math.round(hit/tw.length*100);
 $("speakFb").innerHTML=`شنیدم: <span class="en">“${esc(said)}”</span> — تطابق گفتار با متن: ${pct}٪ (نمره تشخیص گفتار مرورگر، نه ارزیابی دقیق تلفظ)`;
-$("speakFb").className="feedback "+(pct>=70?"ok":"no");if(pct>=70)speakDone(true)};
+$("speakFb").className="feedback "+(pct>=70?"ok":"no");recordEvidence("مکالمه",pct>=70);if(pct>=70)speakDone(true)};
 r.onerror=()=>{$("speakFb").textContent="صدا دریافت نشد؛ اجازه میکروفون را بررسی کن یا خودارزیابی کن.";$("speakFb").className="feedback no"};
 try{r.start()}catch(e){}}
 $("dialogGrid").innerHTML=DIALOGS.map((d,i)=>`<div class="card"><h3>${d.title}</h3>
@@ -624,7 +704,7 @@ if(n.choices)h+=n.choices.map(c=>`<button class="choice" onclick="storyGo('${c[1
 $("storyArea").innerHTML=h}
 function speakStory(){speak(fillName(STORY[storyNode].en))}
 function storyGo(next){storyNode=next;renderStoryNode()}
-function storyQuiz(j,btn){const n=STORY[storyNode];const ok=j===n.quiz.a;btn.classList.add(ok?"right":"wrong");
+function storyQuiz(j,btn){const n=STORY[storyNode];const ok=j===n.quiz.a;recordEvidence("داستان و تمرین",ok);btn.classList.add(ok?"right":"wrong");
 if(ok){storyScore+=10;$("storyFb").textContent="درست! +۱۰ امتیاز داستان";$("storyFb").className="feedback ok"}
 else{$("storyFb").textContent="نه، پاسخ درست «"+n.quiz.o[n.quiz.a]+"» بود. سؤال به باشگاه اشتباه‌ها رفت.";
 $("storyFb").className="feedback no";addMistake({q:n.quiz.q,o:n.quiz.o,a:n.quiz.a,src:"داستان تعاملی"})}
@@ -726,20 +806,23 @@ function timedNext(){timedQ=pick(WORDS,1)[0];
 const opts=shuffle([timedQ,...pick(WORDS.filter(x=>x[0]!==timedQ[0]),3)]);
 $("timedQ").innerHTML=`<h3 style="margin-top:14px">معنی «<span class="en">${timedQ[0]}</span>» چیست؟</h3>
 <div class="opts">${opts.map(o=>`<button class="opt" onclick="timedAns('${o[0]}')">${o[1]}</button>`).join("")}</div>`}
-function timedAns(w){if(timedLeft<=0)return;
+function timedAns(w){if(timedLeft<=0)return;recordEvidence("واژگان",w===timedQ[0]);
 if(w===timedQ[0]){timedScore++;$("timedScore").textContent=timedScore}
 else addMistake({q:"معنی «"+timedQ[0]+"» چیست؟",o:[timedQ[1],...pick(WORDS.filter(x=>x[1]!==timedQ[1]),3).map(x=>x[1])],a:0,src:"چالش زمان‌دار"});
 timedNext()}
 /* ---------- Tests ---------- */
-let testKind=null,testQs=[],testIdx=0,testScore=0;
-function startTest(kind){testKind=kind;testIdx=0;testScore=0;
+let testKind=null,testQs=[],testIdx=0,testScore=0,testSkills={};
+function testSkillOf(q){return q.q.startsWith("معنی")?"واژگان":"گرامر"}
+function startTest(kind){
+if(kind==="post"&&S.pre===null){toast("آزمون پایانی قفل است؛ اول آزمون ورودی را بده تا پیشرفت قابل سنجش باشد.");renderTestSummary();return}
+testKind=kind;testIdx=0;testScore=0;testSkills={};
 testQs=(kind==="pre"?TESTBANK.slice(0,15):TESTBANK.slice(15,30)).map(q=>{
 const opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
-return{q:q.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok)}});
+return{q:q.q,o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),skill:testSkillOf(q)}});
 testStep()}
 function testStep(){const a=$("testArea");
 if(testIdx>=testQs.length){const pct=Math.round(testScore/testQs.length*100);
-S[testKind]=testScore;save();
+S[testKind]=testScore;S.testResults[testKind]={score:testScore,total:testQs.length,date:Date.now(),skills:testSkills};save();
 a.innerHTML=`<div class="panel center"><h3>${testKind==="pre"?"نتیجه آزمون ورودی":"نتیجه آزمون پایانی"}</h3>
 <div class="scorebig grad">${testScore} / ${testQs.length}</div>
 <p class="mut">${pct}٪ پاسخ درست${testKind==="pre"?" — حالا در بخش‌های آموزشی تمرین کن و بعد آزمون پایانی را بده.":""}</p></div>`;
@@ -752,17 +835,27 @@ a.innerHTML=`<div class="panel"><span class="tag">${testKind==="pre"?"آزمون
 <div class="feedback" id="testFb"></div></div>`}
 function testAns(j,btn){const q=testQs[testIdx];const ok=j===q.a;btn.classList.add(ok?"right":"wrong");
 document.querySelectorAll("#testArea .opt").forEach(b=>b.disabled=true);
-if(ok)testScore++;else addMistake({q:q.q,o:q.o,a:q.a,src:testKind==="pre"?"آزمون ورودی":"آزمون پایانی"});
+const sk=testSkills[q.skill]=testSkills[q.skill]||{correct:0,total:0};sk.total++;if(ok){testScore++;sk.correct++}recordEvidence(q.skill,ok);
+if(!ok)addMistake({q:q.q,o:q.o,a:q.a,src:testKind==="pre"?"آزمون ورودی":"آزمون پایانی"});
 $("testFb").textContent=ok?"درست!":"پاسخ درست: "+q.o[q.a];
 $("testFb").className="feedback "+(ok?"ok":"no");
 testIdx++;setTimeout(testStep,1100)}
+function fmtTest(r){if(!r)return"هنوز داده نشده";const d=r.date?new Date(r.date).toLocaleDateString("fa-IR"):"تاریخ ثبت نشده";
+const sk=Object.entries(r.skills||{}).map(([k,v])=>k+": "+v.correct+"/"+v.total).join(" · ");
+return r.score+" از "+r.total+" ("+Math.round(r.score/r.total*100)+"٪) · "+d+(sk?"<br><span class='meta'>"+sk+"</span>":"")}
 function renderTestSummary(){const el=$("testSummary");if(!el)return;
+const btn=$("postTestBtn");if(btn){btn.disabled=S.pre===null;btn.textContent=S.pre===null?"آزمون پایانی (قفل — اول آزمون ورودی)":"آزمون پایانی (۱۵ سؤال)"}
 let h="<h3 style='margin-bottom:10px'>مقایسه قبل و بعد</h3>";
-h+=`<p class="mut">آزمون ورودی: <b style="color:var(--text)">${S.pre===null?"هنوز داده نشده":S.pre+" از ۱۵"}</b></p>`;
-h+=`<p class="mut">آزمون پایانی: <b style="color:var(--text)">${S.post===null?"هنوز داده نشده":S.post+" از ۱۵"}</b></p>`;
-if(S.pre!==null&&S.post!==null){const d=S.post-S.pre;
-h+=`<div class="bar"><i style="width:${Math.max(0,Math.min(100,S.post/15*100))}%"></i></div>
-<p class="mut" style="margin-top:10px">${d>0?"پیشرفت تو: "+d+" نمره بهتر از شروع. آفرین!":d===0?"نمره‌ات ثابت مانده؛ در باشگاه اشتباه‌ها بیشتر تمرین کن.":"این بار کمتر شد؛ اشتباه‌ها را تمرین کن و دوباره آزمون بده."}</p>`}
+h+=`<p class="mut">آزمون ورودی: <b style="color:var(--text)">${fmtTest(S.testResults.pre)}</b></p>`;
+h+=`<p class="mut">آزمون پایانی: <b style="color:var(--text)">${S.pre===null?"قفل است تا آزمون ورودی داده شود":fmtTest(S.testResults.post)}</b></p>`;
+const pre=S.testResults.pre,post=S.testResults.post;
+if(pre&&post){const d=post.score-pre.score;const pp=Math.round(post.score/post.total*100)-Math.round(pre.score/pre.total*100);
+h+=`<div class="bar"><i style="width:${Math.max(0,Math.min(100,post.score/post.total*100))}%"></i></div>
+<p class="mut" style="margin-top:10px">تغییر نمره: <b style="color:var(--text)">${d>0?"+":""}${d} نمره (${pp>0?"+":""}${pp} واحد درصد)</b>${d>0?" — پیشرفت نسبت به شروع.":d===0?" — نمره ثابت مانده؛ در باشگاه اشتباه‌ها بیشتر تمرین کن.":" — این بار کمتر شد؛ اشتباه‌ها را تمرین کن و دوباره آزمون بده."}</p>`;
+const skills=new Set([...Object.keys(pre.skills||{}),...Object.keys(post.skills||{})]);
+if(skills.size)h+=`<p class="mut">تغییر هر مهارت: ${[...skills].map(k=>{const a=(pre.skills||{})[k],b=(post.skills||{})[k];
+if(!a||!b)return k+": داده ناقص";const dd=Math.round(b.correct/b.total*100)-Math.round(a.correct/a.total*100);
+return k+" "+(dd>0?"+":"")+dd+" واحد درصد"}).join(" · ")}</p>`}
 el.innerHTML=h}
 /* ---------- Progress ---------- */
 function renderProgress(){const ml=$("missionList");if(!ml)return;
@@ -782,7 +875,7 @@ $("perfSummary").innerHTML=`
 آزمون ورودی: ${S.pre===null?"—":S.pre+"/۱۵"} · آزمون پایانی: ${S.post===null?"—":S.post+"/۱۵"}</p>`}
 function resetAll(){if(!confirm("همه پیشرفت پاک شود؟"))return;
 localStorage.removeItem("lingoland2");
-S={points:0,known:[],grammarDone:[],listenDone:[],speakDone:[],missions:{},badges:[],mistakes:[],pre:null,post:null,gameWins:0,fixed:0,storyDone:false,review:[]};
+S=freshState();
 save();renderWords();renderListen();renderSpeak();renderStoryStart();renderTestSummary();hud();toast("پیشرفت پاک شد؛ از اول شروع کن")}
 
 /* ---------- Dashboard, spaced repetition, report ---------- */
@@ -791,40 +884,57 @@ function scheduleReview(word){const ex=S.review.find(r=>r.word===word);
 if(ex){ex.stage=Math.min(SRS_DAYS.length-1,(ex.stage||0)+1);ex.due=Date.now()+SRS_DAYS[ex.stage]*864e5}
 else S.review.push({word,stage:0,due:Date.now()+864e5});save()}
 function dueReviews(){return S.review.filter(r=>r.due<=Date.now())}
-function skillMastery(){return[
-["واژگان",Math.round(S.known.length/72*100),"vocab"],
-["گرامر",Math.round(S.grammarDone.length/6*100),"grammar"],
-["شنیداری",Math.round(S.listenDone.length/12*100),"listen"],
-["مکالمه",Math.round(S.speakDone.length/12*100),"speak"],
-["داستان و بازی",Math.min(100,(S.storyDone?50:0)+Math.min(50,S.gameWins*17)),"story"]]}
+function skillRows(){const comp=[
+["واژگان",S.known.length,72,"vocab"],["گرامر",S.grammarDone.length,6,"grammar"],
+["شنیداری",S.listenDone.length,12,"listen"],["مکالمه",S.speakDone.length,12,"speak"],
+["داستان و تمرین",(S.storyDone?1:0)+Math.min(4,S.gameWins),5,"story"]];
+return comp.map(([name,done,total,view])=>{const e=S.evidence[name]||{correct:0,total:0};
+const mastery=e.total>=3?Math.round(e.correct/e.total*100):null;
+return{name,completion:Math.round(done/total*100),done,total,mastery,evidence:e.total,view}})}
 function renderDashboard(){const sb=$("skillBars");if(!sb)return;
-const skills=skillMastery();
-sb.innerHTML=skills.map(s=>`<div class="skillrow"><div class="lab"><b>${s[0]}</b><span>${s[1]}٪ تسلط</span></div><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join("");
-const weak=[...skills].sort((a,b)=>a[1]-b[1])[0];const due=dueReviews();
-let title,desc,view;
-if(S.pre===null){title="آزمون ورودی";desc="اول سطح شروع را مشخص کن تا پیشرفتت قابل سنجش شود.";view="test"}
-else if(due.length){title="مرور فاصله‌دار";desc=due.length+" لغت سررسید مرور دارد؛ همین حالا مرورشان کن تا فراموش نشوند.";view="home"}
+const skills=skillRows();
+sb.innerHTML=skills.map(s=>`<div class="skillrow"><div class="lab"><b>${s.name}</b><span>تکمیل ${s.completion}٪ (${s.done}/${s.total})</span></div>
+<div class="bar"><i style="width:${s.completion}%"></i></div>
+<div class="lab"><span>تسلط</span><span>${s.mastery===null?"داده کافی نیست ("+s.evidence+" پاسخ)":s.mastery+"٪ از "+s.evidence+" پاسخ"}</span></div>
+<div class="bar mastery"><i style="width:${s.mastery||0}%"></i></div></div>`).join("");
+const withData=skills.filter(x=>x.mastery!==null);
+const weak=withData.length?[...withData].sort((a,b)=>a.mastery-b.mastery)[0]:[...skills].sort((a,b)=>a.completion-b.completion)[0];
+const due=dueReviews();let title,desc,view;
+if(S.pre===null){title="آزمون ورودی";desc="اول سطح شروع را مشخص کن تا پیشرفتت قابل سنجش شود؛ آزمون پایانی تا آن زمان قفل است.";view="test"}
+else if(due.length){title="مرور فاصله‌دار";desc=due.length+" لغت سررسید مرور دارد؛ با پاسخ صادقانه (فراموش کردم / با تلاش / آسان بود) زمان مرور بعدی تنظیم می‌شود.";view="home"}
 else if(S.mistakes.length>=3){title="باشگاه اشتباه‌ها";desc=S.mistakes.length+" سؤال اشتباه منتظر تمرین تطبیقی است.";view="mistakes"}
-else{title="تقویت "+weak[0];desc="ضعیف‌ترین مهارت فعلی تو "+weak[0]+" با "+weak[1]+"٪ تسلط است؛ تمرین بعدی از همین بخش باشد.";view=weak[2]}
+else{title="تقویت "+weak.name;desc=weak.mastery!==null?"ضعیف‌ترین تسلط فعلی تو "+weak.name+" با "+weak.mastery+"٪ است؛ تمرین بعدی از همین بخش باشد.":"برای "+weak.name+" هنوز داده تسلط کافی نیست؛ چند سؤال از این بخش جواب بده تا سطح واقعی‌ات سنجیده شود.";view=weak.view}
 $("nextTitle").textContent=title;$("nextDesc").textContent=desc;
 $("nextBtn").onclick=()=>show(view);
 const ra=$("reviewArea");if(!ra)return;
 if(!S.review.length){ra.innerHTML='<p class="meta">هنوز لغتی در صف مرور نیست؛ در بخش واژگان چند لغت را «یاد گرفتم» علامت بزن.</p>';return}
 const items=[...S.review].sort((a,b)=>a.due-b.due).slice(0,5);
 ra.innerHTML=items.map(r=>{const w=WORDS.find(x=>x[0]===r.word);const isDue=r.due<=Date.now();
-return `<div class="reviewitem"><div><b class="en">${esc(r.word)}</b> <span class="meta">${w?esc(w[1]):""}</span><div class="${isDue?"due":"meta"}">${isDue?"سررسید مرور رسیده":"مرور بعدی: "+new Date(r.due).toLocaleDateString("fa-IR")} · مرحله ${(r.stage||0)+1}</div></div>
-${isDue?`<button class="iconbtn" onclick="reviewDone('${esc(r.word)}')">بلدم ✓</button>`:""}</div>`}).join("")}
-function reviewDone(word){scheduleReview(word);addPoints(3);toast("آفرین! مرور بعدی دیرتر برنامه‌ریزی شد. +۳ امتیاز");renderDashboard()}
+return `<div class="reviewitem"><div><b class="en">${esc(r.word)}</b> ${isDue&&w?`<button class="iconbtn" onclick="this.nextElementSibling.style.display='inline';this.style.display='none'">نمایش معنی</button><span class="meta" style="display:none">${esc(w[1])}</span>`:`<span class="meta">${w?esc(w[1]):""}</span>`}
+<div class="${isDue?"due":"meta"}">${isDue?"سررسید مرور رسیده":"مرور بعدی: "+new Date(r.due).toLocaleDateString("fa-IR")} · مرحله ${(r.stage||0)+1}</div></div>
+${isDue?`<div class="reviewbtns"><button class="iconbtn" onclick="reviewGrade('${esc(r.word)}','forgot')">فراموش کردم</button><button class="iconbtn" onclick="reviewGrade('${esc(r.word)}','effort')">با تلاش یادم آمد</button><button class="iconbtn" onclick="reviewGrade('${esc(r.word)}','easy')">آسان بود</button></div>`:""}</div>`}).join("")}
+function reviewGrade(word,grade){const r=S.review.find(x=>x.word===word);if(!r)return;
+recordEvidence("واژگان",grade!=="forgot");
+if(grade==="forgot"){r.stage=0;r.due=Date.now()+864e5;addPoints(1);toast("اشکالی ندارد؛ فردا دوباره مرور می‌شود تا تثبیت شود.")}
+else if(grade==="effort"){r.due=Date.now()+SRS_DAYS[Math.min(SRS_DAYS.length-1,r.stage||0)]*864e5;addPoints(3);toast("خوب بود؛ مرور بعدی در همان فاصله تکرار می‌شود. +۳ امتیاز")}
+else{r.stage=Math.min(SRS_DAYS.length-1,(r.stage||0)+1);r.due=Date.now()+SRS_DAYS[r.stage]*864e5;addPoints(5);toast("عالی؛ فاصله مرور بیشتر شد. +۵ امتیاز")}
+save();renderDashboard()}
 function renderReport(){const el=$("learningReport");if(!el)return;
-const skills=skillMastery();const best=[...skills].sort((a,b)=>b[1]-a[1])[0];const weak=[...skills].sort((a,b)=>a[1]-b[1])[0];
+const skills=skillRows();const withData=skills.filter(x=>x.mastery!==null);
+const best=withData.length?[...withData].sort((a,b)=>b.mastery-a.mastery)[0]:null;
+const weak=withData.length?[...withData].sort((a,b)=>a.mastery-b.mastery)[0]:null;
+const pre=S.testResults.pre,post=S.testResults.post;
+const change=(pre&&post)?((post.score-pre.score>0?"+":"")+(post.score-pre.score)+" نمره"):"هنوز قابل محاسبه نیست";
 el.innerHTML=`<div class="reportgrid">
 <div class="stat"><b>${S.points}</b><span>امتیاز کل · سطح ${level()}</span></div>
-<div class="stat"><b>${S.pre===null?"—":S.pre+"/۱۵"}</b><span>آزمون ورودی</span></div>
-<div class="stat"><b>${S.post===null?"—":S.post+"/۱۵"}</b><span>آزمون پایانی</span></div>
+<div class="stat"><b>${pre?pre.score+"/"+pre.total:"—"}</b><span>آزمون ورودی${pre&&pre.date?" · "+new Date(pre.date).toLocaleDateString("fa-IR"):""}</span></div>
+<div class="stat"><b>${post?post.score+"/"+post.total:"—"}</b><span>آزمون پایانی${post&&post.date?" · "+new Date(post.date).toLocaleDateString("fa-IR"):""}</span></div>
+<div class="stat"><b>${change}</b><span>تغییر نمره قبل و بعد</span></div>
 <div class="stat"><b>${dueReviews().length}</b><span>مرور سررسیدشده</span></div></div>
-<p class="mut">قوی‌ترین مهارت: <b style="color:var(--text)">${best[0]} (${best[1]}٪)</b> · نیازمند تمرین: <b style="color:var(--text)">${weak[0]} (${weak[1]}٪)</b><br>
-لغت یادگرفته: ${S.known.length} از ۷۲ · گرامر کامل: ${S.grammarDone.length} از ۶ · شنیداری: ${S.listenDone.length} از ۱۲ · مکالمه: ${S.speakDone.length} از ۱۲<br>
-اشتباه اصلاح‌شده: ${S.fixed} · اشتباه باقی‌مانده: ${S.mistakes.length} · برد بازی: ${S.gameWins} · نشان: ${S.badges.length} از ${BADGES.length}</p>`}
+<p class="mut">${best?"قوی‌ترین تسلط: <b style='color:var(--text)'>"+best.name+" ("+best.mastery+"٪)</b> · نیازمند تمرین: <b style='color:var(--text)'>"+weak.name+" ("+weak.mastery+"٪)</b>":"تسلط مهارت‌ها هنوز داده کافی ندارد؛ چند سؤال از هر بخش پاسخ بده."}<br>
+${skills.map(x=>x.name+": تکمیل "+x.completion+"٪ · تسلط "+(x.mastery===null?"داده کافی نیست":x.mastery+"٪")).join(" · ")}<br>
+${pre?"ورودی مهارتی: "+Object.entries(pre.skills||{}).map(([k,v])=>k+" "+v.correct+"/"+v.total).join(" · "):""}${post?"<br>پایانی مهارتی: "+Object.entries(post.skills||{}).map(([k,v])=>k+" "+v.correct+"/"+v.total).join(" · "):""}<br>
+اشتباه اصلاح‌شده: ${S.fixed} · در انتظار بازآزمایی: ${S.correctedMistakes.length} · اشتباه فعال: ${S.mistakes.length} · نشان: ${S.badges.length} از ${BADGES.length}</p>`}
 /* ---------- Init ---------- */
 renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();hud();
 </script>
