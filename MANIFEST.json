@@ -1,14 +1,14 @@
 {
  "version": "v7",
- "marker": "llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight",
+ "marker": "llV7Ecosystem · llV7EffectsFix · llV7TopNav · llV7LuxuryDelight · llV7DesignerResources",
  "files": [
   {
    "path": "MANIFEST.json",
-   "bytes": 4066
+   "bytes": 4082
   },
   {
    "path": "README.md",
-   "bytes": 16196
+   "bytes": 17274
   },
   {
    "path": "assets/css/accessibility.css",
@@ -24,7 +24,7 @@
   },
   {
    "path": "assets/css/delight.css",
-   "bytes": 23349
+   "bytes": 26206
   },
   {
    "path": "assets/css/ecosystem.css",
@@ -224,9 +224,9 @@
   },
   {
    "path": "index.html",
-   "bytes": 22048
+   "bytes": 22073
   }
  ],
  "fileCount": 56,
- "totalBytes": 1498166
+ "totalBytes": 1502142
 }
