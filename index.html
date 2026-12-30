@@ -1120,7 +1120,18 @@ if(cmp){const unlocked=!!(S.testResults&&S.testResults.post);cmp.innerHTML=`<h3 
 /* ---------- Init ---------- */
 renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();renderCapsule();hud();
 </script>
-<!-- LingoLand colorful theme: این کل متن را درست بالای </body> در index.html بگذار -->
+<!-- LingoLand colorful theme: این کل متن را درست بالای <style id="mobile-bottom-nav-fix">
+@media(max-width:768px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+ main{padding-bottom:28px!important}
+ #view-home.on{display:block!important;visibility:visible!important;opacity:1!important}
+ #bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;padding:0 0 env(safe-area-inset-bottom)!important;margin:0!important;z-index:1000!important;background:#fff!important;border-top:2px solid #DCD3F7!important;box-shadow:0 -6px 20px rgba(76,29,149,.12)}
+ #bottomNav button{height:64px!important;min-height:64px!important;max-height:64px!important;width:100%!important;padding:6px 2px!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ #moreSheet{bottom:calc(64px + env(safe-area-inset-bottom))!important;z-index:999!important}
+ #toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+</style>
+</body> در index.html بگذار -->
 <style>
 :root{--bg:#FBF7FF;--surface:#FFFFFF;--surface2:#F1ECFF;--surface3:#E5DEFA;--border:#DCD3F7;--border-soft:#E8E2FA;--text:#211A4D;--muted:#544D7D;--faint:#6A648F;--primary:#6D28D9;--primary-soft:#EFE6FF;--accent:#A34B00;--accent-soft:#FFF0D2;--error:#B81E45;--error-soft:#FFE3EA;--success:#0B6E4F;--success-soft:#D9F7EA}
 header{background:#fff;border-bottom:3px solid #FF5FA2}
