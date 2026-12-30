@@ -172,3 +172,14 @@ end of `<body>`, flush with the viewport edge, so its first glyph could clip
 on desktop. It is now a padded, wrapping, centered glass caption fixed clear
 of the viewport edges and the mobile dock, and judge-panel text wraps without
 clipping at its inline start. No features, content, or stored data changed.
+
+## v7 city redesign (llV7CityRedesign)
+
+Deep redesign of the 3D signal city with a small core skill set used properly:
+actual Three.js (physical clearcoat stone, gold cornices, island plaza with
+rings/trees/lamps/moon, additive signal beams, layered mistake mist, bloom),
+actual GSAP (staggered building rise), actual Lucide-style line icons in a
+liquid-glass control bar, dusk gradient sky with stars, ivory glass labels
+clamped inside the stage (no clipped labels), compact icon controls on
+mobile, and explicit RTL-safe padding for the judge panel caption line.
+Changed assets use `?v=14`. No features, content, or stored data changed.
