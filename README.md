@@ -146,3 +146,21 @@ states. boardui.com: calm board organization for dashboard/missions/cards.
 Stickman Studio / 3D toon ideas: translated into a minimal code-drawn
 signal-keeper line mascot that appears only for milestones; no childish
 permanent mascot and no untrusted code execution.
+
+
+## v7 designer resources (llV7DesignerResources)
+
+19 resources applied as ideas only, no copied code/assets: designbookmark.com
+(curated landing hierarchy), slidshift.com (presentation rhythm), neaticons.com
++ icones.js.org + svgrepo.com (consistent 1.8px line icons, no new icon assets),
+shotreel.app + djectstudio.com (framed dashboard preview), tweakcn.com
+(semantic theme tokens), lapa.ninja (landing composition), huemint.com +
+colorhunt.co (harmonious ivory/plum/gold palette and accessible muted text),
+easings.net + animista.net (named quint/expo/quart/back easings, Doherty-fast
+view transitions), collletttivo.it (type restraint/measure), lawsofux.com
+(Fitts 48px targets, Hick restraint, Von Restorff primary CTA, Jakob top nav,
+Zeigarnik progress, peak-end feedback), checklist.design (focus, contrast,
+reduced-motion, touch and hierarchy QA), blobmaker.app (organic hero blob),
+storyset.com (restrained empty-state illustration language, no stock asset),
+squoosh.app (asset economy: local woff2, no raster images, content-visibility).
+Changed asset uses `?v=12`.
