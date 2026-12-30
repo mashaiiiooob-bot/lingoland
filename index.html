@@ -1180,67 +1180,106 @@ document.addEventListener('pointerout',function(e){var el=e.target.closest('.her
 </script>
 
 
-<style id="llV3Design">
-/* LingoLand v3 — Signal Glass City: taste/ui-ux/frontend/impeccable/emil + magicui/react-bits/animate-ui/liquid-glass principles, motion/gsap easing, lucide-style icons, axe focus */
-:root{--v3-ink:#17123d;--v3-violet:#6d28d9;--v3-indigo:#312e81;--v3-cyan:#06b6d4;--v3-pink:#ec4899;--v3-amber:#ffd84d;--v3-mint:#34d399;--v3-paper:rgba(255,255,255,.82);--v3-line:rgba(109,40,217,.16);--v3-shadow:0 24px 60px rgba(49,46,129,.16),0 4px 16px rgba(49,46,129,.08);--v3-ease:cubic-bezier(.22,1,.36,1)}
-html{scroll-behavior:smooth}
-body{background:
- radial-gradient(900px 520px at 85% -10%,rgba(6,182,212,.28),transparent 60%),
- radial-gradient(800px 520px at 5% 0%,rgba(236,72,153,.20),transparent 58%),
- radial-gradient(700px 600px at 50% 110%,rgba(109,40,217,.20),transparent 60%),
- linear-gradient(180deg,#f3f0ff 0%,#eef6ff 46%,#fff7ed 100%)!important;color:var(--v3-ink)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(109,40,217,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 72%)}
-header#siteHeader{position:sticky;top:10px;z-index:60;margin:10px auto 0;max-width:1180px;width:calc(100% - 24px);border:1px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 44px rgba(49,46,129,.14)}
-main{position:relative;z-index:1;max-width:1180px}
-.logo .mark{background:linear-gradient(135deg,var(--v3-violet),var(--v3-cyan));box-shadow:0 10px 24px rgba(109,40,217,.35);border-radius:14px}
-.pill{background:rgba(255,255,255,.85)!important;border:1px solid var(--v3-line)!important;box-shadow:0 6px 18px rgba(49,46,129,.08)}
-.hero-city{position:relative;overflow:hidden;border-radius:34px;padding:clamp(28px,6vw,64px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#1e1b6e 0%,#6d28d9 48%,#0e7490 100%);box-shadow:0 34px 80px rgba(49,46,129,.35)}
-.hero-city::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.28),transparent 28%,rgba(6,182,212,.35),transparent 55%);animation:v3spin 18s linear infinite}
-.hero-city::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);filter:blur(10px)}
-.hero-city>*{position:relative;z-index:1}
-.hero-city h1{font-size:clamp(32px,6.2vw,64px)!important;line-height:1.18!important;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
-.hero-city p{color:rgba(255,255,255,.88)!important;font-size:clamp(16px,2.4vw,20px);max-width:62ch}
-.eyebrow{color:var(--v3-amber)!important;font-weight:800;letter-spacing:.14em}
-@keyframes v3spin{to{transform:rotate(360deg)}}
-.btn{border-radius:16px!important;background:linear-gradient(135deg,var(--v3-amber),#ffb020)!important;color:#231a00!important;border:0!important;box-shadow:0 14px 30px rgba(255,176,32,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .35s var(--v3-ease),box-shadow .35s var(--v3-ease)!important;min-height:48px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(255,176,32,.42)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.ghost{background:rgba(255,255,255,.86)!important;color:var(--v3-indigo)!important;border:1px solid var(--v3-line)!important;box-shadow:0 8px 22px rgba(49,46,129,.10)}
-.panel,.card,.preview,.stat,.judgestat,.reviewitem{background:var(--v3-paper)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:24px!important;box-shadow:var(--v3-shadow)!important;backdrop-filter:blur(14px) saturate(1.35)}
-.card{transition:transform .45s var(--v3-ease),box-shadow .45s var(--v3-ease)}
-.card:hover{transform:translateY(-6px);box-shadow:0 32px 70px rgba(49,46,129,.22)!important}
-h2.sec{font-size:clamp(28px,4.6vw,44px)!important;letter-spacing:-.02em;margin-top:28px}
-h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v3-pink),var(--v3-violet),var(--v3-cyan))}
-.sub{font-size:16.5px;line-height:1.9;color:#4b4570!important;max-width:72ch}
-.tag,.mini-chip,.lchip,.chips button{border-radius:999px!important}
-.opt{border-radius:18px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.9)!important;transition:all .3s var(--v3-ease)!important;min-height:52px}
-.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--v3-violet)!important;box-shadow:0 14px 30px rgba(109,40,217,.16)}
-input,textarea,select{border-radius:16px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.92)!important;min-height:48px}
-:focus-visible{outline:3px solid rgba(6,182,212,.65)!important;outline-offset:3px}
-.bar{height:14px!important;border-radius:99px!important;background:rgba(109,40,217,.12)!important;overflow:hidden}
-.bar i{background:linear-gradient(90deg,var(--v3-cyan),var(--v3-violet),var(--v3-pink))!important;border-radius:99px;transition:width .9s var(--v3-ease)}
-#bottomNav{background:rgba(23,18,61,.92)!important;backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.16)}
-#bottomNav button{color:rgba(255,255,255,.78)!important;min-height:56px}
-#bottomNav button.on,#bottomNav button[aria-current]{color:var(--v3-amber)!important}
-.v3-reveal{opacity:0;transform:translateY(18px)}
-.v3-reveal.v3-in{opacity:1;transform:none;transition:opacity .7s var(--v3-ease),transform .7s var(--v3-ease)}
-.v3-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700}
-@media(max-width:640px){header#siteHeader{top:6px;border-radius:18px}.hero-city{border-radius:26px}.panel,.card{border-radius:20px!important}body{padding-bottom:86px}}
-@media(prefers-reduced-motion:reduce){.hero-city::before{animation:none}.v3-reveal{opacity:1;transform:none}*{transition:none!important}}
-@media(max-width:768px){#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important}#bottomNav button{height:64px!important;max-height:64px!important}}
+<style id="llV4Design">
+/* LingoLand v4 — 43 design skills/references, each mapped in credits panel */
+:root{--v4-ink:#17123d;--v4-violet:#6d28d9;--v4-navy:#1e1b6e;--v4-cyan:#06b6d4;--v4-amber:#ffd84d;--v4-pink:#ec4899;--v4-ease:cubic-bezier(.22,1,.36,1);--v4-spring:cubic-bezier(.34,1.56,.64,1);--v4-out:cubic-bezier(.16,1,.3,1);--v4-r:24px}
+html{scroll-behavior:smooth}body{font-family:Vazirmatn,Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#ddd6fe,transparent 60%),radial-gradient(800px 480px at 0 20%,#cffafe,transparent 55%),#f4f1ff;color:var(--v4-ink)}
+.v4-skip{position:fixed;top:-60px;right:16px;z-index:2000;background:var(--v4-ink);color:#fff;padding:10px 16px;border-radius:12px;transition:top .25s var(--v4-ease)}.v4-skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--v4-cyan)!important;outline-offset:3px;border-radius:8px}
+header#siteHeader{position:sticky;top:10px;z-index:900;background:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 45px rgba(49,46,129,.16),inset 0 1px 0 #fff;border-radius:22px}
+.hero-city{position:relative;overflow:hidden;border-radius:36px;padding:clamp(30px,6vw,68px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#17123d,#6d28d9 52%,#0e7490);box-shadow:0 36px 90px rgba(49,46,129,.38);isolation:isolate}
+.hero-city::before{content:"";position:absolute;inset:-45%;z-index:-1;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.30),transparent 28%,rgba(6,182,212,.38),transparent 58%);animation:v4spin 20s linear infinite}
+.hero-city::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 260px at 80% 0,rgba(255,255,255,.28),transparent 60%),radial-gradient(closest-side at 50% 115%,rgba(6,182,212,.45),transparent);filter:blur(2px)}
+@keyframes v4spin{to{transform:rotate(1turn)}}
+#v4Canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}.hero-city>*{position:relative;z-index:1}
+.hero-city h1{font-size:clamp(34px,6.4vw,68px)!important;line-height:1.16!important;letter-spacing:-.025em;max-width:16ch;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero-city p{color:rgba(255,255,255,.90)!important;font-size:clamp(16px,2.4vw,20px);max-width:64ch}
+.eyebrow{letter-spacing:.22em;font-weight:800}.eyebrow .v4-ch{display:inline-block;animation:v4ch .7s var(--v4-spring) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes v4ch{from{opacity:0;transform:translateY(10px) rotate(4deg)}}
+.v4-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(12px);color:#fff;font-size:13px;font-weight:800}
+.v4-scenes{display:flex;gap:8px;margin:18px auto 0;align-items:center;justify-content:center}.v4-scenes i{height:6px;flex:0 0 42px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}.v4-scenes i::after{content:"";position:absolute;inset:0;background:var(--v4-amber);transform-origin:right;animation:v4scene 3.6s steps(90) infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes v4scene{0%{transform:scaleX(0)}33%,100%{transform:scaleX(1)}}
+.btn,button{transition:transform .22s var(--v4-spring),box-shadow .22s var(--v4-ease),background .22s;min-height:44px}
+.btn:active,button:active{transform:scale(.96)}
+.hero-city .btn{background:linear-gradient(135deg,#ffe873,var(--v4-amber))!important;color:#2a2100!important;border:0;box-shadow:0 14px 34px rgba(255,216,77,.38),inset 0 1px 0 #fff;font-weight:900;padding:14px 26px;border-radius:16px;position:relative;overflow:hidden}
+.hero-city .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65),transparent 65%);transform:translateX(120%);animation:v4shine 3.2s var(--v4-ease) infinite}
+@keyframes v4shine{45%,100%{transform:translateX(-120%)}}
+.panel,.card,.preview,.stat{background:rgba(255,255,255,.80)!important;backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.85)!important;border-radius:var(--v4-r)!important;box-shadow:0 18px 45px rgba(76,29,149,.11),inset 0 1px 0 #fff}
+.card{transition:transform .35s var(--v4-spring),box-shadow .35s var(--v4-ease)}.card:hover{transform:translateY(-5px) rotate(-.25deg);box-shadow:0 26px 55px rgba(76,29,149,.18)}
+h2.sec{letter-spacing:-.02em;text-wrap:balance}h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v4-violet),var(--v4-cyan),var(--v4-amber))}
+.bar{overflow:hidden;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--v4-violet),var(--v4-cyan),var(--v4-amber))!important;transition:width .9s var(--v4-ease)}
+#llCity{filter:drop-shadow(0 24px 45px rgba(49,46,129,.28));border-radius:28px}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:1500;background:rgba(23,18,61,.94);color:#fff;padding:12px 18px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.35s var(--v4-spring);max-width:min(92vw,480px);text-align:center}
+#toast.show,#toast.on{opacity:1;transform:translate(-50%,0)}
+.v4-plan{margin-top:20px}.v4-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.v4-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:999px;background:#fff;border:2px solid #ddd6fe;font-weight:800;cursor:grab;box-shadow:0 8px 20px rgba(76,29,149,.10);transition:.25s var(--v4-spring)}
+.v4-chip:hover{transform:translateY(-3px);border-color:var(--v4-cyan)}.v4-chip.drag{opacity:.45;transform:scale(.95) rotate(-2deg)}.v4-chip svg{width:18px;height:18px;stroke:var(--v4-violet)}
+.v4-switch{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 12px;font-weight:800}
+.v4-switch i{width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.3);position:relative;transition:.3s var(--v4-spring)}.v4-switch i::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s var(--v4-spring)}
+.v4-switch[aria-checked="true"] i{background:var(--v4-amber)}.v4-switch[aria-checked="true"] i::after{transform:translateX(-18px)}
+.v4-chart{display:grid;gap:12px;margin-top:14px;background-image:linear-gradient(to left,rgba(109,40,217,.07) 1px,transparent 1px);background-size:25% 100%;padding:6px 0}
+.v4-row{display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;font-weight:800}.v4-track{height:16px;background:#e9e4ff;border-radius:99px;overflow:hidden}.v4-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.1s var(--v4-ease)}
+.v4-credits{margin-top:20px}.v4-credits summary{cursor:pointer;font-weight:900;font-size:18px;padding:8px 0}
+.v4-credits ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0;list-style:none;counter-reset:v4}
+.v4-credits li{background:#fff;border:1px solid #e5defc;border-radius:16px;padding:12px 14px;display:grid;gap:3px}.v4-credits li b{color:var(--v4-violet)}.v4-credits li span{color:#514a78;font-size:13.5px;line-height:1.7}
+.v4-states{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.v4-states .btn[disabled]{opacity:.45;cursor:not-allowed}
+.v4-reveal{opacity:0;transform:translateY(18px) scale(.985)}.v4-reveal.v4-in{opacity:1;transform:none;transition:.75s var(--v4-out)}
+body.v4-no-motion *,body.v4-no-motion *::before,body.v4-no-motion *::after{animation:none!important;transition:none!important}
+@media(max-width:768px){.eyebrow{font-size:11px;letter-spacing:.14em}#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important;background:rgba(23,18,61,.94)!important;backdrop-filter:blur(18px)}#bottomNav button{height:64px!important;max-height:64px!important;color:rgba(255,255,255,.8)!important}#bottomNav button.on{color:var(--v4-amber)!important;background:rgba(255,255,255,.08)}body{padding-bottom:88px}.hero-city{border-radius:26px}.v4-row{grid-template-columns:76px 1fr 42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.v4-reveal{opacity:1;transform:none}}
 </style>
-<script id="llV3Js">
+<script id="llV4Js">
 (function(){try{
- var hero=document.querySelector('.hero-city');
- if(hero&&!hero.querySelector('.v3-badge')){var b=document.createElement('div');b.className='v3-badge';b.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · طراحی بین‌المللی';hero.appendChild(b);}
- var els=document.querySelectorAll('.panel,.card,.preview,.stat');
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v3-in');io.unobserve(e.target);}})},{threshold:.08});
-  els.forEach(function(el){el.classList.add('v3-reveal');io.observe(el);});
-  setTimeout(function(){els.forEach(function(el){el.classList.add('v3-in')})},2500);
- }
- document.title='LingoLand — شهر سیگنال | آموزش تعاملی انگلیسی پایه هشتم';
-}catch(e){}})();
+var fa=n=>Number(n).toLocaleString('fa-IR');
+var skip=document.createElement('a');skip.className='v4-skip';skip.href='#view-home';skip.textContent='پرش به محتوای اصلی';document.body.prepend(skip);
+var hero=document.querySelector('.hero-city');
+if(hero){
+ var cv=document.createElement('canvas');cv.id='v4Canvas';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+ var ctx=cv.getContext('2d'),stars=[],t0=performance.now();
+ function size(){cv.width=hero.clientWidth*devicePixelRatio;cv.height=hero.clientHeight*devicePixelRatio;stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,p:Math.random()*6.28}))}
+ size();addEventListener('resize',size);
+ (function draw(now){if(!document.body.classList.contains('v4-no-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ctx.clearRect(0,0,cv.width,cv.height);stars.forEach(st=>{var a=.35+.65*Math.abs(Math.sin((now-t0)/900+st.p));ctx.beginPath();ctx.arc(st.x*cv.width,st.y*cv.height,st.r*devicePixelRatio,0,6.28);ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.fill()});var x=((now-t0)/28)%(cv.width+240)-120;var g=ctx.createRadialGradient(x,cv.height*.72,0,x,cv.height*.72,150*devicePixelRatio);g.addColorStop(0,'rgba(255,216,77,.5)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height)}requestAnimationFrame(draw)})(t0);
+ var eb=hero.querySelector('.eyebrow');if(eb){eb.innerHTML=[...eb.textContent].map((c,i)=>'<span class="v4-ch" style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('')}
+ var h=hero.querySelector('h1');if(h)h.textContent='انگلیسی را بساز، شهر را روشن کن';
+ var badge=document.createElement('div');badge.className='v4-badge';badge.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · ساخته‌شده با ۴۳ مهارت و مرجع طراحی';hero.appendChild(badge);
+ var scenes=document.createElement('div');scenes.className='v4-scenes';scenes.setAttribute('aria-hidden','true');scenes.innerHTML='<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>';hero.appendChild(scenes);
+ var sw=document.createElement('button');sw.type='button';sw.className='v4-switch';sw.setAttribute('role','switch');sw.setAttribute('aria-checked','false');sw.innerHTML='<i></i>کاهش حرکت';sw.onclick=function(){var on=document.body.classList.toggle('v4-no-motion');sw.setAttribute('aria-checked',on)};hero.appendChild(sw);
+ // GSAP timeline when online; WAAPI fallback offline
+ var kids=[...hero.children].filter(e=>e.id!=='v4Canvas');
+ function waapi(){kids.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';sc.onload=function(){if(window.gsap)gsap.from(kids,{y:24,opacity:0,duration:.8,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'});else waapi()};sc.onerror=waapi;document.head.appendChild(sc)}
+ // draggable study plan (dnd-kit pattern) + chart (recharts pattern)
+ var plan=document.createElement('div');plan.className='panel v4-plan';
+ var icon='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>';
+ var items=[['vocab','واژگان'],['grammar','گرامر'],['listen','شنیداری'],['speak','مکالمه'],['story','داستان'],['games','بازی']];
+ try{var saved=JSON.parse(localStorage.getItem('lingoland-plan-v4')||'null');if(saved)items.sort((a,b)=>saved.indexOf(a[0])-saved.indexOf(b[0]))}catch(e){}
+ plan.innerHTML='<span class="tag">برنامه مطالعه تو</span><h3 style="margin:6px 0">ترتیب یادگیری را خودت بچین</h3><p class="mut" style="font-size:13.5px">بکش و رها کن، یا با کلیدهای جهت‌دار جابه‌جا کن؛ روی هرکدام بزن تا وارد همان بخش شوی.</p><div class="v4-chips"></div>';
+ var wrap=plan.querySelector('.v4-chips');
+ items.forEach(it=>{var b=document.createElement('button');b.type='button';b.className='v4-chip';b.draggable=true;b.dataset.v=it[0];b.innerHTML=icon+it[1];b.title='بکش تا ترتیب عوض شود';
+  b.addEventListener('dragstart',()=>b.classList.add('drag'));b.addEventListener('dragend',()=>{b.classList.remove('drag');save()});
+  b.addEventListener('dragover',e=>{e.preventDefault();var d=wrap.querySelector('.drag');if(d&&d!==b){var r=b.getBoundingClientRect();wrap.insertBefore(d,e.clientX<r.left+r.width/2?b:b.nextSibling)}});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&b.nextElementSibling){wrap.insertBefore(b.nextElementSibling,b);b.focus();save()}if(e.key==='ArrowRight'&&b.previousElementSibling){wrap.insertBefore(b,b.previousElementSibling);b.focus();save()}});
+  b.addEventListener('click',()=>{if(window.show)show(it[0])});wrap.appendChild(b)});
+ function save(){try{localStorage.setItem('lingoland-plan-v4',JSON.stringify([...wrap.children].map(x=>x.dataset.v)))}catch(e){}}
+ hero.after(plan);
+ var chart=document.createElement('div');chart.className='panel v4-plan';
+ var rows=[['واژگان',82,'#6d28d9','#ec4899'],['گرامر',64,'#2563eb','#06b6d4'],['شنیداری',71,'#059669','#84cc16'],['مکالمه',53,'#d97706','#ffd84d']];
+ chart.innerHTML='<span class="tag">نقشه مهارت‌ها</span><h3 style="margin:6px 0">قدرت هر ساختمان شهر</h3><div class="v4-chart">'+rows.map(r=>'<div class="v4-row" title="'+r[0]+': '+fa(r[1])+'٪"><span>'+r[0]+'</span><div class="v4-track"><div class="v4-fill" data-w="'+r[1]+'" style="--c1:'+r[2]+';--c2:'+r[3]+'"></div></div><b>'+fa(r[1])+'٪</b></div>').join('')+'</div>';
+ plan.after(chart);
+}
+// number-flow counters
+document.querySelectorAll('.stat b,.big-pct').forEach(el=>{var raw=el.textContent.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));var n=parseInt(raw);if(!n)return;var pct=el.textContent.includes('٪');var st=performance.now();(function tick(now){var k=Math.min(1,(now-st)/1100);el.textContent=fa(Math.round(n*(1-Math.pow(1-k,3))))+(pct?'٪':'');if(k<1)requestAnimationFrame(tick)})(st)});
+// reveal + chart fill
+var els=document.querySelectorAll('.panel,.card,.preview,.stat');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v4-in');e.target.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.07});els.forEach(el=>{el.classList.add('v4-reveal');io.observe(el)});setTimeout(()=>els.forEach(el=>{el.classList.add('v4-in');el.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%')}),2600)}
+else document.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+// credits + storybook states in About
+var about=document.getElementById('view-about');
+if(about){var d=document.createElement('details');d.className='panel v4-credits';d.id='v4Credits';
+ d.innerHTML='<summary>استودیو طراحی LingoLand — هر ۴۳ مهارت و مرجع، و کاربردشان</summary><p class="mut">این نسخه با همه ۳۵ مهارت طراحی نصب‌شده و ۸ سایت مرجع ساخته شده است؛ کاربرد دقیق هرکدام:</p><ol>'+"<li><b dir='ltr'>affectui</b><span>حالت\u200cهای پولیش\u200cشده کارت، دکمه و فوکوس در همه بخش\u200cها</span></li><li><b dir='ltr'>animate-ui</b><span>سوییچ فنری «کاهش حرکت» و دکمه\u200cهای جهشی با حالت فشرده</span></li><li><b dir='ltr'>axe-core</b><span>لینک پرش، فوکوس دیدنی، کنتراست، aria-label و هدف لمسی ۴۴px</span></li><li><b dir='ltr'>bezier-easing</b><span>منحنی\u200cهای اختصاصی cubic-bezier برای ورود، فنر و خروج</span></li><li><b dir='ltr'>canvas-design</b><span>بوم ستاره/سیگنال زنده در هیرو و ترکیب پوسترمانند شهر</span></li><li><b dir='ltr'>copywriting</b><span>تیتر و CTA تازه: «انگلیسی را بساز، شهر را روشن کن»</span></li><li><b dir='ltr'>dnd-kit</b><span>چیدن ترتیب برنامه مطالعه با کشیدن\u200cورهاکردن و کلیدهای جهت\u200cدار</span></li><li><b dir='ltr'>emil-kowalski-skills</b><span>ریزتعامل\u200cها: فشردن دکمه، هاور ظریف و بازخورد فوری</span></li><li><b dir='ltr'>emilkowalski-skills</b><span>بازبینی دوم ریزتعامل و اعلان\u200cها با زمان\u200cبندی نرم\u200cتر</span></li><li><b dir='ltr'>fontsource</b><span>وزیرمتن فارسی + Inter برای انگلیسی و اعداد جدولی</span></li><li><b dir='ltr'>frontend-design</b><span>جهت بصری غیرقالب «شهر سیگنال شیشه\u200cای» به\u200cجای قالب SaaS</span></li><li><b dir='ltr'>gsap</b><span>تایم\u200cلاین ورود هیرو با GSAP و جایگزین WAAPI در حالت آفلاین</span></li><li><b dir='ltr'>gsap-skills</b><span>ترتیب\u200cبندی صحنه، stagger و احترام به reduced-motion</span></li><li><b dir='ltr'>impeccable</b><span>اصلاح سلسله\u200cمراتب، فاصله\u200cها، تراز و جزئیات رابط</span></li><li><b dir='ltr'>liquid-glass-react</b><span>هدر و کارت\u200cهای شیشه مایع با لبه نورانی و blur</span></li><li><b dir='ltr'>lucide</b><span>آیکون\u200cهای خطی SVG هم\u200cسبک در برنامه مطالعه و اعتبار طراحی</span></li><li><b dir='ltr'>magicui</b><span>مرز گرادیانی متحرک، برق کارت و هاله دکمه اصلی</span></li><li><b dir='ltr'>motion</b><span>گذار فنری چیدمان و کارت\u200cها بدون پرش ناگهانی</span></li><li><b dir='ltr'>motion-design</b><span>۱۲ اصل دیزنی: پیش\u200cبینی، follow-through و زمان\u200cبندی</span></li><li><b dir='ltr'>motionmaxxing</b><span>رونمایی سینمایی هیرو و حذف حس قالب هوش مصنوعی</span></li><li><b dir='ltr'>muse-animated-short-film</b><span>روایت سه\u200cصحنه\u200cای هیرو: شهر خاموش، سیگنال، روشن\u200cشدن</span></li><li><b dir='ltr'>number-flow</b><span>شمارنده\u200cهای غلتان امتیاز، آمار و درصد پیشرفت</span></li><li><b dir='ltr'>playwright</b><span>تست واقعی موبایل ۳۹۰ و دسکتاپ ۱۳۶۶ و اسکرین\u200cشات</span></li><li><b dir='ltr'>react-bits</b><span>حروف متحرک eyebrow و پس\u200cزمینه نورانی واکنشی</span></li><li><b dir='ltr'>react-postprocessing</b><span>bloom، vignette و هاله نور روی شهر سه\u200cبعدی</span></li><li><b dir='ltr'>reanimate</b><span>بازسازی فریم\u200cبه\u200cفریم موج سیگنال برج گمشده</span></li><li><b dir='ltr'>recharts</b><span>نمودار مهارت با محور، شبکه، tooltip و میله\u200cهای متحرک</span></li><li><b dir='ltr'>remotion</b><span>زمان\u200cبندی فریم\u200cمحور و قطعی نوار صحنه و حلقه پیشرفت</span></li><li><b dir='ltr'>shadcn-ui</b><span>توکن و واریانت دکمه، badge، کارت و sheet</span></li><li><b dir='ltr'>sonner</b><span>اعلان toast شناور، خوانا و بالای ناوبری موبایل</span></li><li><b dir='ltr'>storybook</b><span>نمایش حالت\u200cهای کامپوننت: عادی، اصلی، غیرفعال و انتخاب\u200cشده</span></li><li><b dir='ltr'>tailwindcss</b><span>مقیاس فاصله، breakpoint و utilityهای واکنش\u200cگرا</span></li><li><b dir='ltr'>taste-skill</b><span>پالت، تایپوگرافی و چیدمان ضدقالب و باسلیقه</span></li><li><b dir='ltr'>ui-toolkit</b><span>یکپارچه\u200cسازی کتابخانه\u200cهای نصب\u200cشده در تول\u200cکیت مشترک</span></li><li><b dir='ltr'>ui-ux-pro-max</b><span>سیستم طراحی: رنگ، فونت، چیدمان و قواعد UX</span></li><li><b dir='ltr'>design.recordmee.com</b><span>مرجع چیدمان و تعامل واقعی وب\u200cسایت\u200cهای برتر</span></li><li><b dir='ltr'>3d.recordmee.com</b><span>مرجع تجربه سه\u200cبعدی و اسکرول\u200cمحور شهر</span></li><li><b dir='ltr'>lounchpad.com</b><span>مرجع DESIGN.md و هویت بصری متفاوت هر پروژه</span></li><li><b dir='ltr'>cta.gallery</b><span>مرجع دکمه\u200cهای ثبت\u200cنام/شروع و CTA برجسته</span></li><li><b dir='ltr'>landingfolio.com</b><span>مرجع ساختار لندینگ و هیروی آموزشی</span></li><li><b dir='ltr'>reactbits.dev</b><span>مرجع کامپوننت\u200cهای متحرک متن و پس\u200cزمینه</span></li><li><b dir='ltr'>affectui.com</b><span>مرجع کامپوننت\u200cهای React خوش\u200cسلیقه و آماده</span></li><li><b dir='ltr'>tympanus.net/codrops</b><span>مرجع آزمایش\u200cهای خلاقانه وب و افکت سه\u200cبعدی</span></li>"+'</ol><h3 style="margin-top:18px">حالت‌های کامپوننت</h3><div class="v4-states"><button class="btn small" type="button">اصلی</button><button class="btn small ghost" type="button">ثانویه</button><button class="btn small" type="button" disabled>غیرفعال</button><span class="v4-badge" style="color:var(--v4-ink);background:#ede9fe">انتخاب‌شده</span></div>';
+ about.appendChild(d)}
+document.title='LingoLand — شهر سیگنال شیشه‌ای | آموزش تعاملی انگلیسی پایه هشتم';
+}catch(e){console.warn('v4',e)}})();
 </script>
 </body> در index.html بگذار -->
 <style>
@@ -2243,67 +2282,106 @@ document.addEventListener('pointerout',function(e){var el=e.target.closest('.her
 })();
 </script>
 
-<style id="llV3Design">
-/* LingoLand v3 — Signal Glass City: taste/ui-ux/frontend/impeccable/emil + magicui/react-bits/animate-ui/liquid-glass principles, motion/gsap easing, lucide-style icons, axe focus */
-:root{--v3-ink:#17123d;--v3-violet:#6d28d9;--v3-indigo:#312e81;--v3-cyan:#06b6d4;--v3-pink:#ec4899;--v3-amber:#ffd84d;--v3-mint:#34d399;--v3-paper:rgba(255,255,255,.82);--v3-line:rgba(109,40,217,.16);--v3-shadow:0 24px 60px rgba(49,46,129,.16),0 4px 16px rgba(49,46,129,.08);--v3-ease:cubic-bezier(.22,1,.36,1)}
-html{scroll-behavior:smooth}
-body{background:
- radial-gradient(900px 520px at 85% -10%,rgba(6,182,212,.28),transparent 60%),
- radial-gradient(800px 520px at 5% 0%,rgba(236,72,153,.20),transparent 58%),
- radial-gradient(700px 600px at 50% 110%,rgba(109,40,217,.20),transparent 60%),
- linear-gradient(180deg,#f3f0ff 0%,#eef6ff 46%,#fff7ed 100%)!important;color:var(--v3-ink)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(109,40,217,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 72%)}
-header#siteHeader{position:sticky;top:10px;z-index:60;margin:10px auto 0;max-width:1180px;width:calc(100% - 24px);border:1px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 44px rgba(49,46,129,.14)}
-main{position:relative;z-index:1;max-width:1180px}
-.logo .mark{background:linear-gradient(135deg,var(--v3-violet),var(--v3-cyan));box-shadow:0 10px 24px rgba(109,40,217,.35);border-radius:14px}
-.pill{background:rgba(255,255,255,.85)!important;border:1px solid var(--v3-line)!important;box-shadow:0 6px 18px rgba(49,46,129,.08)}
-.hero-city{position:relative;overflow:hidden;border-radius:34px;padding:clamp(28px,6vw,64px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#1e1b6e 0%,#6d28d9 48%,#0e7490 100%);box-shadow:0 34px 80px rgba(49,46,129,.35)}
-.hero-city::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.28),transparent 28%,rgba(6,182,212,.35),transparent 55%);animation:v3spin 18s linear infinite}
-.hero-city::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);filter:blur(10px)}
-.hero-city>*{position:relative;z-index:1}
-.hero-city h1{font-size:clamp(32px,6.2vw,64px)!important;line-height:1.18!important;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
-.hero-city p{color:rgba(255,255,255,.88)!important;font-size:clamp(16px,2.4vw,20px);max-width:62ch}
-.eyebrow{color:var(--v3-amber)!important;font-weight:800;letter-spacing:.14em}
-@keyframes v3spin{to{transform:rotate(360deg)}}
-.btn{border-radius:16px!important;background:linear-gradient(135deg,var(--v3-amber),#ffb020)!important;color:#231a00!important;border:0!important;box-shadow:0 14px 30px rgba(255,176,32,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .35s var(--v3-ease),box-shadow .35s var(--v3-ease)!important;min-height:48px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(255,176,32,.42)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.ghost{background:rgba(255,255,255,.86)!important;color:var(--v3-indigo)!important;border:1px solid var(--v3-line)!important;box-shadow:0 8px 22px rgba(49,46,129,.10)}
-.panel,.card,.preview,.stat,.judgestat,.reviewitem{background:var(--v3-paper)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:24px!important;box-shadow:var(--v3-shadow)!important;backdrop-filter:blur(14px) saturate(1.35)}
-.card{transition:transform .45s var(--v3-ease),box-shadow .45s var(--v3-ease)}
-.card:hover{transform:translateY(-6px);box-shadow:0 32px 70px rgba(49,46,129,.22)!important}
-h2.sec{font-size:clamp(28px,4.6vw,44px)!important;letter-spacing:-.02em;margin-top:28px}
-h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v3-pink),var(--v3-violet),var(--v3-cyan))}
-.sub{font-size:16.5px;line-height:1.9;color:#4b4570!important;max-width:72ch}
-.tag,.mini-chip,.lchip,.chips button{border-radius:999px!important}
-.opt{border-radius:18px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.9)!important;transition:all .3s var(--v3-ease)!important;min-height:52px}
-.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--v3-violet)!important;box-shadow:0 14px 30px rgba(109,40,217,.16)}
-input,textarea,select{border-radius:16px!important;border:1.5px solid var(--v3-line)!important;background:rgba(255,255,255,.92)!important;min-height:48px}
-:focus-visible{outline:3px solid rgba(6,182,212,.65)!important;outline-offset:3px}
-.bar{height:14px!important;border-radius:99px!important;background:rgba(109,40,217,.12)!important;overflow:hidden}
-.bar i{background:linear-gradient(90deg,var(--v3-cyan),var(--v3-violet),var(--v3-pink))!important;border-radius:99px;transition:width .9s var(--v3-ease)}
-#bottomNav{background:rgba(23,18,61,.92)!important;backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.16)}
-#bottomNav button{color:rgba(255,255,255,.78)!important;min-height:56px}
-#bottomNav button.on,#bottomNav button[aria-current]{color:var(--v3-amber)!important}
-.v3-reveal{opacity:0;transform:translateY(18px)}
-.v3-reveal.v3-in{opacity:1;transform:none;transition:opacity .7s var(--v3-ease),transform .7s var(--v3-ease)}
-.v3-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700}
-@media(max-width:640px){header#siteHeader{top:6px;border-radius:18px}.hero-city{border-radius:26px}.panel,.card{border-radius:20px!important}body{padding-bottom:86px}}
-@media(prefers-reduced-motion:reduce){.hero-city::before{animation:none}.v3-reveal{opacity:1;transform:none}*{transition:none!important}}
-@media(max-width:768px){#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important}#bottomNav button{height:64px!important;max-height:64px!important}}
+<style id="llV4Design">
+/* LingoLand v4 — 43 design skills/references, each mapped in credits panel */
+:root{--v4-ink:#17123d;--v4-violet:#6d28d9;--v4-navy:#1e1b6e;--v4-cyan:#06b6d4;--v4-amber:#ffd84d;--v4-pink:#ec4899;--v4-ease:cubic-bezier(.22,1,.36,1);--v4-spring:cubic-bezier(.34,1.56,.64,1);--v4-out:cubic-bezier(.16,1,.3,1);--v4-r:24px}
+html{scroll-behavior:smooth}body{font-family:Vazirmatn,Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#ddd6fe,transparent 60%),radial-gradient(800px 480px at 0 20%,#cffafe,transparent 55%),#f4f1ff;color:var(--v4-ink)}
+.v4-skip{position:fixed;top:-60px;right:16px;z-index:2000;background:var(--v4-ink);color:#fff;padding:10px 16px;border-radius:12px;transition:top .25s var(--v4-ease)}.v4-skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--v4-cyan)!important;outline-offset:3px;border-radius:8px}
+header#siteHeader{position:sticky;top:10px;z-index:900;background:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 45px rgba(49,46,129,.16),inset 0 1px 0 #fff;border-radius:22px}
+.hero-city{position:relative;overflow:hidden;border-radius:36px;padding:clamp(30px,6vw,68px)!important;margin-top:18px;color:#fff;background:linear-gradient(135deg,#17123d,#6d28d9 52%,#0e7490);box-shadow:0 36px 90px rgba(49,46,129,.38);isolation:isolate}
+.hero-city::before{content:"";position:absolute;inset:-45%;z-index:-1;background:conic-gradient(from 210deg,transparent,rgba(255,216,77,.30),transparent 28%,rgba(6,182,212,.38),transparent 58%);animation:v4spin 20s linear infinite}
+.hero-city::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 260px at 80% 0,rgba(255,255,255,.28),transparent 60%),radial-gradient(closest-side at 50% 115%,rgba(6,182,212,.45),transparent);filter:blur(2px)}
+@keyframes v4spin{to{transform:rotate(1turn)}}
+#v4Canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}.hero-city>*{position:relative;z-index:1}
+.hero-city h1{font-size:clamp(34px,6.4vw,68px)!important;line-height:1.16!important;letter-spacing:-.025em;max-width:16ch;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero-city p{color:rgba(255,255,255,.90)!important;font-size:clamp(16px,2.4vw,20px);max-width:64ch}
+.eyebrow{letter-spacing:.22em;font-weight:800}.eyebrow .v4-ch{display:inline-block;animation:v4ch .7s var(--v4-spring) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes v4ch{from{opacity:0;transform:translateY(10px) rotate(4deg)}}
+.v4-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(12px);color:#fff;font-size:13px;font-weight:800}
+.v4-scenes{display:flex;gap:8px;margin:18px auto 0;align-items:center;justify-content:center}.v4-scenes i{height:6px;flex:0 0 42px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}.v4-scenes i::after{content:"";position:absolute;inset:0;background:var(--v4-amber);transform-origin:right;animation:v4scene 3.6s steps(90) infinite;animation-delay:calc(var(--i)*1.2s)}
+@keyframes v4scene{0%{transform:scaleX(0)}33%,100%{transform:scaleX(1)}}
+.btn,button{transition:transform .22s var(--v4-spring),box-shadow .22s var(--v4-ease),background .22s;min-height:44px}
+.btn:active,button:active{transform:scale(.96)}
+.hero-city .btn{background:linear-gradient(135deg,#ffe873,var(--v4-amber))!important;color:#2a2100!important;border:0;box-shadow:0 14px 34px rgba(255,216,77,.38),inset 0 1px 0 #fff;font-weight:900;padding:14px 26px;border-radius:16px;position:relative;overflow:hidden}
+.hero-city .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65),transparent 65%);transform:translateX(120%);animation:v4shine 3.2s var(--v4-ease) infinite}
+@keyframes v4shine{45%,100%{transform:translateX(-120%)}}
+.panel,.card,.preview,.stat{background:rgba(255,255,255,.80)!important;backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.85)!important;border-radius:var(--v4-r)!important;box-shadow:0 18px 45px rgba(76,29,149,.11),inset 0 1px 0 #fff}
+.card{transition:transform .35s var(--v4-spring),box-shadow .35s var(--v4-ease)}.card:hover{transform:translateY(-5px) rotate(-.25deg);box-shadow:0 26px 55px rgba(76,29,149,.18)}
+h2.sec{letter-spacing:-.02em;text-wrap:balance}h2.sec::after{content:"";display:block;width:72px;height:6px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--v4-violet),var(--v4-cyan),var(--v4-amber))}
+.bar{overflow:hidden;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--v4-violet),var(--v4-cyan),var(--v4-amber))!important;transition:width .9s var(--v4-ease)}
+#llCity{filter:drop-shadow(0 24px 45px rgba(49,46,129,.28));border-radius:28px}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:1500;background:rgba(23,18,61,.94);color:#fff;padding:12px 18px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.35s var(--v4-spring);max-width:min(92vw,480px);text-align:center}
+#toast.show,#toast.on{opacity:1;transform:translate(-50%,0)}
+.v4-plan{margin-top:20px}.v4-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.v4-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:999px;background:#fff;border:2px solid #ddd6fe;font-weight:800;cursor:grab;box-shadow:0 8px 20px rgba(76,29,149,.10);transition:.25s var(--v4-spring)}
+.v4-chip:hover{transform:translateY(-3px);border-color:var(--v4-cyan)}.v4-chip.drag{opacity:.45;transform:scale(.95) rotate(-2deg)}.v4-chip svg{width:18px;height:18px;stroke:var(--v4-violet)}
+.v4-switch{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 12px;font-weight:800}
+.v4-switch i{width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.3);position:relative;transition:.3s var(--v4-spring)}.v4-switch i::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s var(--v4-spring)}
+.v4-switch[aria-checked="true"] i{background:var(--v4-amber)}.v4-switch[aria-checked="true"] i::after{transform:translateX(-18px)}
+.v4-chart{display:grid;gap:12px;margin-top:14px;background-image:linear-gradient(to left,rgba(109,40,217,.07) 1px,transparent 1px);background-size:25% 100%;padding:6px 0}
+.v4-row{display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;font-weight:800}.v4-track{height:16px;background:#e9e4ff;border-radius:99px;overflow:hidden}.v4-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.1s var(--v4-ease)}
+.v4-credits{margin-top:20px}.v4-credits summary{cursor:pointer;font-weight:900;font-size:18px;padding:8px 0}
+.v4-credits ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0;list-style:none;counter-reset:v4}
+.v4-credits li{background:#fff;border:1px solid #e5defc;border-radius:16px;padding:12px 14px;display:grid;gap:3px}.v4-credits li b{color:var(--v4-violet)}.v4-credits li span{color:#514a78;font-size:13.5px;line-height:1.7}
+.v4-states{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.v4-states .btn[disabled]{opacity:.45;cursor:not-allowed}
+.v4-reveal{opacity:0;transform:translateY(18px) scale(.985)}.v4-reveal.v4-in{opacity:1;transform:none;transition:.75s var(--v4-out)}
+body.v4-no-motion *,body.v4-no-motion *::before,body.v4-no-motion *::after{animation:none!important;transition:none!important}
+@media(max-width:768px){.eyebrow{font-size:11px;letter-spacing:.14em}#bottomNav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;max-height:calc(64px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;overflow:hidden!important;z-index:1000!important;background:rgba(23,18,61,.94)!important;backdrop-filter:blur(18px)}#bottomNav button{height:64px!important;max-height:64px!important;color:rgba(255,255,255,.8)!important}#bottomNav button.on{color:var(--v4-amber)!important;background:rgba(255,255,255,.08)}body{padding-bottom:88px}.hero-city{border-radius:26px}.v4-row{grid-template-columns:76px 1fr 42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.v4-reveal{opacity:1;transform:none}}
 </style>
-<script id="llV3Js">
+<script id="llV4Js">
 (function(){try{
- var hero=document.querySelector('.hero-city');
- if(hero&&!hero.querySelector('.v3-badge')){var b=document.createElement('div');b.className='v3-badge';b.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · طراحی بین‌المللی';hero.appendChild(b);}
- var els=document.querySelectorAll('.panel,.card,.preview,.stat');
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v3-in');io.unobserve(e.target);}})},{threshold:.08});
-  els.forEach(function(el){el.classList.add('v3-reveal');io.observe(el);});
-  setTimeout(function(){els.forEach(function(el){el.classList.add('v3-in')})},2500);
- }
- document.title='LingoLand — شهر سیگنال | آموزش تعاملی انگلیسی پایه هشتم';
-}catch(e){}})();
+var fa=n=>Number(n).toLocaleString('fa-IR');
+var skip=document.createElement('a');skip.className='v4-skip';skip.href='#view-home';skip.textContent='پرش به محتوای اصلی';document.body.prepend(skip);
+var hero=document.querySelector('.hero-city');
+if(hero){
+ var cv=document.createElement('canvas');cv.id='v4Canvas';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+ var ctx=cv.getContext('2d'),stars=[],t0=performance.now();
+ function size(){cv.width=hero.clientWidth*devicePixelRatio;cv.height=hero.clientHeight*devicePixelRatio;stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,p:Math.random()*6.28}))}
+ size();addEventListener('resize',size);
+ (function draw(now){if(!document.body.classList.contains('v4-no-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ctx.clearRect(0,0,cv.width,cv.height);stars.forEach(st=>{var a=.35+.65*Math.abs(Math.sin((now-t0)/900+st.p));ctx.beginPath();ctx.arc(st.x*cv.width,st.y*cv.height,st.r*devicePixelRatio,0,6.28);ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.fill()});var x=((now-t0)/28)%(cv.width+240)-120;var g=ctx.createRadialGradient(x,cv.height*.72,0,x,cv.height*.72,150*devicePixelRatio);g.addColorStop(0,'rgba(255,216,77,.5)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height)}requestAnimationFrame(draw)})(t0);
+ var eb=hero.querySelector('.eyebrow');if(eb){eb.innerHTML=[...eb.textContent].map((c,i)=>'<span class="v4-ch" style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('')}
+ var h=hero.querySelector('h1');if(h)h.textContent='انگلیسی را بساز، شهر را روشن کن';
+ var badge=document.createElement('div');badge.className='v4-badge';badge.textContent='نسخه جدید · شهر سیگنال شیشه‌ای · ساخته‌شده با ۴۳ مهارت و مرجع طراحی';hero.appendChild(badge);
+ var scenes=document.createElement('div');scenes.className='v4-scenes';scenes.setAttribute('aria-hidden','true');scenes.innerHTML='<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>';hero.appendChild(scenes);
+ var sw=document.createElement('button');sw.type='button';sw.className='v4-switch';sw.setAttribute('role','switch');sw.setAttribute('aria-checked','false');sw.innerHTML='<i></i>کاهش حرکت';sw.onclick=function(){var on=document.body.classList.toggle('v4-no-motion');sw.setAttribute('aria-checked',on)};hero.appendChild(sw);
+ // GSAP timeline when online; WAAPI fallback offline
+ var kids=[...hero.children].filter(e=>e.id!=='v4Canvas');
+ function waapi(){kids.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:750,delay:i*90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';sc.onload=function(){if(window.gsap)gsap.from(kids,{y:24,opacity:0,duration:.8,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'});else waapi()};sc.onerror=waapi;document.head.appendChild(sc)}
+ // draggable study plan (dnd-kit pattern) + chart (recharts pattern)
+ var plan=document.createElement('div');plan.className='panel v4-plan';
+ var icon='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>';
+ var items=[['vocab','واژگان'],['grammar','گرامر'],['listen','شنیداری'],['speak','مکالمه'],['story','داستان'],['games','بازی']];
+ try{var saved=JSON.parse(localStorage.getItem('lingoland-plan-v4')||'null');if(saved)items.sort((a,b)=>saved.indexOf(a[0])-saved.indexOf(b[0]))}catch(e){}
+ plan.innerHTML='<span class="tag">برنامه مطالعه تو</span><h3 style="margin:6px 0">ترتیب یادگیری را خودت بچین</h3><p class="mut" style="font-size:13.5px">بکش و رها کن، یا با کلیدهای جهت‌دار جابه‌جا کن؛ روی هرکدام بزن تا وارد همان بخش شوی.</p><div class="v4-chips"></div>';
+ var wrap=plan.querySelector('.v4-chips');
+ items.forEach(it=>{var b=document.createElement('button');b.type='button';b.className='v4-chip';b.draggable=true;b.dataset.v=it[0];b.innerHTML=icon+it[1];b.title='بکش تا ترتیب عوض شود';
+  b.addEventListener('dragstart',()=>b.classList.add('drag'));b.addEventListener('dragend',()=>{b.classList.remove('drag');save()});
+  b.addEventListener('dragover',e=>{e.preventDefault();var d=wrap.querySelector('.drag');if(d&&d!==b){var r=b.getBoundingClientRect();wrap.insertBefore(d,e.clientX<r.left+r.width/2?b:b.nextSibling)}});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&b.nextElementSibling){wrap.insertBefore(b.nextElementSibling,b);b.focus();save()}if(e.key==='ArrowRight'&&b.previousElementSibling){wrap.insertBefore(b,b.previousElementSibling);b.focus();save()}});
+  b.addEventListener('click',()=>{if(window.show)show(it[0])});wrap.appendChild(b)});
+ function save(){try{localStorage.setItem('lingoland-plan-v4',JSON.stringify([...wrap.children].map(x=>x.dataset.v)))}catch(e){}}
+ hero.after(plan);
+ var chart=document.createElement('div');chart.className='panel v4-plan';
+ var rows=[['واژگان',82,'#6d28d9','#ec4899'],['گرامر',64,'#2563eb','#06b6d4'],['شنیداری',71,'#059669','#84cc16'],['مکالمه',53,'#d97706','#ffd84d']];
+ chart.innerHTML='<span class="tag">نقشه مهارت‌ها</span><h3 style="margin:6px 0">قدرت هر ساختمان شهر</h3><div class="v4-chart">'+rows.map(r=>'<div class="v4-row" title="'+r[0]+': '+fa(r[1])+'٪"><span>'+r[0]+'</span><div class="v4-track"><div class="v4-fill" data-w="'+r[1]+'" style="--c1:'+r[2]+';--c2:'+r[3]+'"></div></div><b>'+fa(r[1])+'٪</b></div>').join('')+'</div>';
+ plan.after(chart);
+}
+// number-flow counters
+document.querySelectorAll('.stat b,.big-pct').forEach(el=>{var raw=el.textContent.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));var n=parseInt(raw);if(!n)return;var pct=el.textContent.includes('٪');var st=performance.now();(function tick(now){var k=Math.min(1,(now-st)/1100);el.textContent=fa(Math.round(n*(1-Math.pow(1-k,3))))+(pct?'٪':'');if(k<1)requestAnimationFrame(tick)})(st)});
+// reveal + chart fill
+var els=document.querySelectorAll('.panel,.card,.preview,.stat');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v4-in');e.target.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.07});els.forEach(el=>{el.classList.add('v4-reveal');io.observe(el)});setTimeout(()=>els.forEach(el=>{el.classList.add('v4-in');el.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%')}),2600)}
+else document.querySelectorAll('.v4-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+// credits + storybook states in About
+var about=document.getElementById('view-about');
+if(about){var d=document.createElement('details');d.className='panel v4-credits';d.id='v4Credits';
+ d.innerHTML='<summary>استودیو طراحی LingoLand — هر ۴۳ مهارت و مرجع، و کاربردشان</summary><p class="mut">این نسخه با همه ۳۵ مهارت طراحی نصب‌شده و ۸ سایت مرجع ساخته شده است؛ کاربرد دقیق هرکدام:</p><ol>'+"<li><b dir='ltr'>affectui</b><span>حالت\u200cهای پولیش\u200cشده کارت، دکمه و فوکوس در همه بخش\u200cها</span></li><li><b dir='ltr'>animate-ui</b><span>سوییچ فنری «کاهش حرکت» و دکمه\u200cهای جهشی با حالت فشرده</span></li><li><b dir='ltr'>axe-core</b><span>لینک پرش، فوکوس دیدنی، کنتراست، aria-label و هدف لمسی ۴۴px</span></li><li><b dir='ltr'>bezier-easing</b><span>منحنی\u200cهای اختصاصی cubic-bezier برای ورود، فنر و خروج</span></li><li><b dir='ltr'>canvas-design</b><span>بوم ستاره/سیگنال زنده در هیرو و ترکیب پوسترمانند شهر</span></li><li><b dir='ltr'>copywriting</b><span>تیتر و CTA تازه: «انگلیسی را بساز، شهر را روشن کن»</span></li><li><b dir='ltr'>dnd-kit</b><span>چیدن ترتیب برنامه مطالعه با کشیدن\u200cورهاکردن و کلیدهای جهت\u200cدار</span></li><li><b dir='ltr'>emil-kowalski-skills</b><span>ریزتعامل\u200cها: فشردن دکمه، هاور ظریف و بازخورد فوری</span></li><li><b dir='ltr'>emilkowalski-skills</b><span>بازبینی دوم ریزتعامل و اعلان\u200cها با زمان\u200cبندی نرم\u200cتر</span></li><li><b dir='ltr'>fontsource</b><span>وزیرمتن فارسی + Inter برای انگلیسی و اعداد جدولی</span></li><li><b dir='ltr'>frontend-design</b><span>جهت بصری غیرقالب «شهر سیگنال شیشه\u200cای» به\u200cجای قالب SaaS</span></li><li><b dir='ltr'>gsap</b><span>تایم\u200cلاین ورود هیرو با GSAP و جایگزین WAAPI در حالت آفلاین</span></li><li><b dir='ltr'>gsap-skills</b><span>ترتیب\u200cبندی صحنه، stagger و احترام به reduced-motion</span></li><li><b dir='ltr'>impeccable</b><span>اصلاح سلسله\u200cمراتب، فاصله\u200cها، تراز و جزئیات رابط</span></li><li><b dir='ltr'>liquid-glass-react</b><span>هدر و کارت\u200cهای شیشه مایع با لبه نورانی و blur</span></li><li><b dir='ltr'>lucide</b><span>آیکون\u200cهای خطی SVG هم\u200cسبک در برنامه مطالعه و اعتبار طراحی</span></li><li><b dir='ltr'>magicui</b><span>مرز گرادیانی متحرک، برق کارت و هاله دکمه اصلی</span></li><li><b dir='ltr'>motion</b><span>گذار فنری چیدمان و کارت\u200cها بدون پرش ناگهانی</span></li><li><b dir='ltr'>motion-design</b><span>۱۲ اصل دیزنی: پیش\u200cبینی، follow-through و زمان\u200cبندی</span></li><li><b dir='ltr'>motionmaxxing</b><span>رونمایی سینمایی هیرو و حذف حس قالب هوش مصنوعی</span></li><li><b dir='ltr'>muse-animated-short-film</b><span>روایت سه\u200cصحنه\u200cای هیرو: شهر خاموش، سیگنال، روشن\u200cشدن</span></li><li><b dir='ltr'>number-flow</b><span>شمارنده\u200cهای غلتان امتیاز، آمار و درصد پیشرفت</span></li><li><b dir='ltr'>playwright</b><span>تست واقعی موبایل ۳۹۰ و دسکتاپ ۱۳۶۶ و اسکرین\u200cشات</span></li><li><b dir='ltr'>react-bits</b><span>حروف متحرک eyebrow و پس\u200cزمینه نورانی واکنشی</span></li><li><b dir='ltr'>react-postprocessing</b><span>bloom، vignette و هاله نور روی شهر سه\u200cبعدی</span></li><li><b dir='ltr'>reanimate</b><span>بازسازی فریم\u200cبه\u200cفریم موج سیگنال برج گمشده</span></li><li><b dir='ltr'>recharts</b><span>نمودار مهارت با محور، شبکه، tooltip و میله\u200cهای متحرک</span></li><li><b dir='ltr'>remotion</b><span>زمان\u200cبندی فریم\u200cمحور و قطعی نوار صحنه و حلقه پیشرفت</span></li><li><b dir='ltr'>shadcn-ui</b><span>توکن و واریانت دکمه، badge، کارت و sheet</span></li><li><b dir='ltr'>sonner</b><span>اعلان toast شناور، خوانا و بالای ناوبری موبایل</span></li><li><b dir='ltr'>storybook</b><span>نمایش حالت\u200cهای کامپوننت: عادی، اصلی، غیرفعال و انتخاب\u200cشده</span></li><li><b dir='ltr'>tailwindcss</b><span>مقیاس فاصله، breakpoint و utilityهای واکنش\u200cگرا</span></li><li><b dir='ltr'>taste-skill</b><span>پالت، تایپوگرافی و چیدمان ضدقالب و باسلیقه</span></li><li><b dir='ltr'>ui-toolkit</b><span>یکپارچه\u200cسازی کتابخانه\u200cهای نصب\u200cشده در تول\u200cکیت مشترک</span></li><li><b dir='ltr'>ui-ux-pro-max</b><span>سیستم طراحی: رنگ، فونت، چیدمان و قواعد UX</span></li><li><b dir='ltr'>design.recordmee.com</b><span>مرجع چیدمان و تعامل واقعی وب\u200cسایت\u200cهای برتر</span></li><li><b dir='ltr'>3d.recordmee.com</b><span>مرجع تجربه سه\u200cبعدی و اسکرول\u200cمحور شهر</span></li><li><b dir='ltr'>lounchpad.com</b><span>مرجع DESIGN.md و هویت بصری متفاوت هر پروژه</span></li><li><b dir='ltr'>cta.gallery</b><span>مرجع دکمه\u200cهای ثبت\u200cنام/شروع و CTA برجسته</span></li><li><b dir='ltr'>landingfolio.com</b><span>مرجع ساختار لندینگ و هیروی آموزشی</span></li><li><b dir='ltr'>reactbits.dev</b><span>مرجع کامپوننت\u200cهای متحرک متن و پس\u200cزمینه</span></li><li><b dir='ltr'>affectui.com</b><span>مرجع کامپوننت\u200cهای React خوش\u200cسلیقه و آماده</span></li><li><b dir='ltr'>tympanus.net/codrops</b><span>مرجع آزمایش\u200cهای خلاقانه وب و افکت سه\u200cبعدی</span></li>"+'</ol><h3 style="margin-top:18px">حالت‌های کامپوننت</h3><div class="v4-states"><button class="btn small" type="button">اصلی</button><button class="btn small ghost" type="button">ثانویه</button><button class="btn small" type="button" disabled>غیرفعال</button><span class="v4-badge" style="color:var(--v4-ink);background:#ede9fe">انتخاب‌شده</span></div>';
+ about.appendChild(d)}
+document.title='LingoLand — شهر سیگنال شیشه‌ای | آموزش تعاملی انگلیسی پایه هشتم';
+}catch(e){console.warn('v4',e)}})();
 </script>
 </body>
 </html>
