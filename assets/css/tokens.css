@@ -1,0 +1,28 @@
+/* LingoLand OS v7 · llV7Ecosystem · design tokens: shadcn-ui + tailwindcss scale + ui-ux-pro-max + taste-skill */
+/* ===== LingoLand OS v6 — llV6Ecosystem =====
+   Design system: shadcn-ui tokens + tailwindcss spacing scale + ui-ux-pro-max palette
+   + taste-skill anti-template art direction + impeccable hierarchy polish. */
+:root{
+ --ink:#14102e;--ink2:#3d3866;--mut:#5c5785;--paper:#f6f3ff;--card:#ffffff;
+ --line:#e3ddfb;--vio:#6d28d9;--vio2:#8b5cf6;--teal:#0d9488;--amber:#f59e0b;
+ --pink:#ec4899;--sky:#0284c7;--green:#16a34a;--red:#dc2626;--yel:#ffd84d;
+ --r:20px;--r-sm:14px;--shadow:0 18px 45px -18px rgba(76,29,149,.35);
+ --ease-out:cubic-bezier(.22,1,.36,1);            /* bezier-easing */
+ --ease-spring:cubic-bezier(.34,1.56,.64,1);      /* bezier-easing */
+ --ease-exit:cubic-bezier(.55,0,1,.45);
+ --font:'Vazirmatn',system-ui,sans-serif;--font-en:'Inter','Vazirmatn',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:
+ radial-gradient(900px 500px at 110% -10%,#ddd6fe 0,transparent 60%),
+ radial-gradient(800px 480px at -10% 30%,#ccfbf1 0,transparent 55%),
+ radial-gradient(700px 500px at 50% 115%,#fce7f3 0,transparent 55%),var(--paper);
+ color:var(--ink);line-height:1.85;overflow-x:hidden}
+::selection{background:var(--yel)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px} /* axe-core */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:fixed;top:-60px;right:16px;z-index:200;background:var(--ink);color:#fff;
+ padding:10px 18px;border-radius:12px;transition:top .25s var(--ease-out)}
+.skip:focus{top:12px}
+.en,[dir=ltr]{font-family:var(--font-en)}

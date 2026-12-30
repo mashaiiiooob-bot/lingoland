@@ -1,0 +1,14 @@
+/* LingoLand OS v7 · llV7Ecosystem · accessibility: axe-core rules, reduced motion, focus, print */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+}
+body.rm *,body.rm *::before,body.rm *::after{animation-duration:.001s!important;transition-duration:.001s!important}
+@media print{#siteHeader,#bottomNav,.marquee{display:none}main{margin:0;padding:10px}}
+
+/* v7 additions */
+:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+button,.chip,.opt,.plan-chip{min-height:44px}
+body.rm *,body.rm *::before,body.rm *::after{animation-duration:.001s!important;transition-duration:.001s!important}
+.lucide{width:20px;height:20px;vertical-align:-4px}
+.arch-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.arch-strip span{background:#efe9ff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}

@@ -1,0 +1,55 @@
+/* LingoLand OS v7 · llV7Ecosystem · city: 2D/3D frame, judge, fog (3d.recordmee, react-postprocessing vignette/bloom) */
+/* city 2D + 3D frame (3d.recordmee pattern, react-postprocessing vignette/bloom) */
+#llCity,#ll3dCity{position:relative;border-radius:30px;overflow:hidden;margin-top:22px;
+ background:linear-gradient(180deg,#0f0c33,#2a1a6e 60%,#134e4a);box-shadow:var(--shadow);
+ border:1px solid rgba(255,255,255,.25)}
+#llCity svg{width:100%;height:auto;display:block}
+#llCity::after,#ll3dCity::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(5,2,30,.55));} /* vignette */
+.citytop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;color:#fff;position:relative;z-index:2}
+.citynav{display:flex;gap:9px;flex-wrap:wrap;padding:16px 20px 22px;position:relative;z-index:2}
+.citynav button{min-height:46px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+ background:rgba(255,255,255,.12);color:#fff;font:600 14px var(--font);cursor:pointer;backdrop-filter:blur(8px)}
+.citynav button:hover{background:rgba(255,255,255,.28)}
+.citynav button.next{border-color:var(--yel);box-shadow:0 0 18px rgba(255,216,77,.65)}
+.cityactions{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 20px;position:relative;z-index:2}
+.judgebtn{background:linear-gradient(120deg,var(--yel),#ffb020);color:#241a00;border:0;border-radius:999px;
+ min-height:50px;padding:11px 24px;font:800 15.5px var(--font);cursor:pointer}
+.living,.worldbuilder{margin:0 20px 20px;background:rgba(255,255,255,.94);border-radius:22px;padding:20px;position:relative;z-index:2}
+.lchips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lchip{background:#ede9fe;border-radius:999px;padding:5px 13px;font-size:13px}
+.wrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.wrow input{flex:1;min-width:200px}
+.wmsg{font-weight:600;color:var(--ink2)}
+.built{display:flex;gap:8px;flex-wrap:wrap}
+.built button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-family:var(--font)}
+.llcrooked{animation:crook 1.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes crook{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.rainline{animation:rain .9s linear infinite}.snowflake{animation:snow 3.4s linear infinite}
+@keyframes rain{to{transform:translateY(46px);opacity:0}}
+@keyframes snow{to{transform:translateY(60px);opacity:0}}
+.sunrays{animation:spin 26s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.riverflow{stroke-dasharray:14 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.llplane{animation:floaty 3.6s ease-in-out infinite}.lltrain{animation:floaty 2.8s ease-in-out infinite}
+.llfloat{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fogblob{animation:fog 6s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+.wave{animation:wave 3s ease-out infinite;transform-origin:center}
+@keyframes wave{from{opacity:.85;transform:scale(.4)}to{opacity:0;transform:scale(1.5)}}
+.win{transition:fill .6s}.nexthalo{animation:halo 2s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.35}50%{opacity:.95}}
+.judgegrid{display:grid;gap:11px;margin:14px 0}
+.ll3d-ui{position:absolute;inset:auto 0 0 0;z-index:3;padding:14px}
+.ll3d-controls{display:flex;gap:8px;flex-wrap:wrap}
+.ll3d-controls button{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+ background:rgba(10,6,40,.55);color:#fff;font:600 13.5px var(--font);cursor:pointer;backdrop-filter:blur(8px)}
+.ll3d-label{position:absolute;transform:translate(-50%,-100%);min-height:44px;padding:7px 13px;border-radius:999px;
+ border:1px solid rgba(255,255,255,.5);background:rgba(10,6,40,.62);color:#fff;font:700 13px var(--font);
+ cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+.ll3d-label.is-next{border-color:var(--yel);box-shadow:0 0 20px rgba(255,216,77,.8)}
+.ll3d-status{color:#fff;font-size:13px;margin-top:8px;text-shadow:0 1px 8px #000}
+.ll-flip{transform:scaleX(-1)}
+#llCity .citytop h3{color:#fff}#llJudge{margin:0 20px 20px;background:rgba(255,255,255,.96);border-radius:22px;padding:20px;position:relative;z-index:2}

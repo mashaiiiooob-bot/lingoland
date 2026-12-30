@@ -1,0 +1,18 @@
+/* LingoLand OS v7 · llV7Ecosystem · responsive breakpoints (tailwindcss scale), mobile dock 64px */
+@media(max-width:900px){
+ #siteHeader{inset:0 0 auto 0;width:auto;padding:12px 16px}
+ .hwrap{flex-direction:row;align-items:center;justify-content:space-between}
+ #nav{display:none}.hud{margin:0}.logo small{display:none}
+ .logo .mark{width:44px;height:44px;font-size:21px}
+ main{margin:0;padding:96px 14px 118px} /* dock never covers content */
+ .dashgrid{grid-template-columns:1fr}
+ .hero-stats{grid-template-columns:repeat(2,1fr)}
+ .mem{grid-template-columns:repeat(3,1fr)}
+ #bottomNav{display:flex;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:12px;left:12px;
+  height:64px;z-index:110;background:rgba(20,16,46,.88);backdrop-filter:blur(18px);
+  border-radius:24px;padding:7px;gap:4px;box-shadow:0 22px 45px -16px rgba(0,0,0,.55)}
+ #bottomNav button{flex:1;border:0;border-radius:17px;background:transparent;color:#cdc6f5;
+  font:700 13px var(--font);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px}
+ #bottomNav button.on{background:linear-gradient(130deg,var(--vio2),var(--pink));color:#fff}
+ #toast{bottom:96px}
+}

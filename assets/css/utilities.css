@@ -1,0 +1,5 @@
+/* LingoLand OS v7 · llV7Ecosystem · tailwindcss spacing/utility scale subset (native, values from Tailwind v4 scale) */
+
+.flex{display:flex}.items-center{align-items:center}.flex-wrap{flex-wrap:wrap}
+.gap-2{gap:.5rem}.mt-3{margin-top:.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}
+.font-bold{font-weight:700}.rounded-full{border-radius:9999px}.px-3{padding-inline:.75rem}.py-1{padding-block:.25rem}
