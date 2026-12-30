@@ -58,12 +58,13 @@
   status.setAttribute('role','status'); status.textContent = 'در حال ساخت شهر سه‌بعدی…';
   ui.append(status);
   const controls = document.createElement('div'); controls.className = 'll3d-controls';
+  const ico = d => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
   controls.innerHTML =
-    '<button type="button" data-ll-tour aria-pressed="false">تور ۶۰ ثانیه‌ای · 60s tour</button>' +
-    '<button type="button" data-ll-pause aria-pressed="false">توقف حرکت · Pause</button>' +
+    '<button type="button" data-ll-tour aria-label="تور داور ۶۰ ثانیه‌ای" aria-pressed="false">' + ico('M6 4l14 8-14 8z') + '<span>تور داور · 60s</span></button>' +
+    '<button type="button" data-ll-pause aria-label="توقف حرکت" aria-pressed="false">' + ico('M9 5v14M15 5v14') + '<span>توقف</span></button>' +
     '<button type="button" data-ll-lang="fa" aria-pressed="true">فارسی</button>' +
-    '<button type="button" data-ll-lang="en" lang="en" aria-pressed="false">English</button>' +
-    '<button type="button" data-ll-sound aria-pressed="false">صدا و لرزش · Sound</button>';
+    '<button type="button" data-ll-lang="en" lang="en" aria-pressed="false">EN</button>' +
+    '<button type="button" data-ll-sound aria-label="صدا و لرزش" aria-pressed="false">' + ico('M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7') + '<span>صدا</span></button>';
   host.append(ui, controls);
 
   const caption = document.createElement('div');
@@ -75,9 +76,9 @@
     if (dead) return;
     const box = document.getElementById('llCity');
     if (!box) return;
-    const svg = box.querySelector('svg');
+    const svg = box.querySelector(':scope > svg');
     if (host.parentNode !== box || (svg && host.nextSibling !== svg))
-      box.insertBefore(host, svg || null);
+      box.insertBefore(host, svg && svg.parentNode === box ? svg : null);
   }
 
   const skillKey = t => {
@@ -226,7 +227,7 @@
     let T, renderer;
     try {
       T = await import('three');
-      renderer = new T.WebGLRenderer({ antialias:true, powerPreference:'low-power' });
+      renderer = new T.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'low-power' });
     } catch (e) { dead = true; host.remove(); caption.remove(); return; }
     if (dead) return;
 
@@ -247,7 +248,7 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const still = { get matches(){ return reduce.matches || document.body.classList.contains('rm') || state.paused; } };
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.domElement.setAttribute('aria-hidden','true');
@@ -255,15 +256,15 @@
 
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(32, 1, .1, 100);
-    scene.background = new T.Color(0x0B1220);
-    scene.fog = new T.Fog(0x0B1220, 26, 54);
+    scene.background = null; // CSS dusk gradient sky (canvas-design layer)
+    scene.fog = new T.Fog(0x241b4d, 24, 52);
     if (envMod?.RoomEnvironment) {
       const pmrem = new T.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new envMod.RoomEnvironment(), .04).texture;
       pmrem.dispose();
     }
-    const hemi = new T.HemisphereLight(0xDBEAFE, 0x1E293B, .75);
-    const sun = new T.DirectionalLight(0xFFF4E5, 2);
+    const hemi = new T.HemisphereLight(0xffe9c9, 0x2a2150, .95);
+    const sun = new T.DirectionalLight(0xffd9a0, 2.6);
     sun.position.set(6, 11, 7); sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.bias = -.0005; sun.shadow.normalBias = .02;
@@ -282,25 +283,58 @@
       parent.add(m); return m;
     };
 
-    add(rounded(13,.4,10,.18), pbr(0x172033,.9,0), 0,-.2,-1);
+    // Floating island: stone disc, gold plaza rings, glowing paths, trees, lamps
+    const island = add(new T.CylinderGeometry(7.6,6.2,.9,72), pbr(0x241c48,.85,.05), 0,-.45,-.6);
+    island.castShadow = false;
+    const plaza = add(new T.CylinderGeometry(7.35,7.35,.12,72), pbr(0x332a5e,.72,.08), 0,.02,-.6);
+    plaza.castShadow = false;
+    [2.1,4.4,6.6].forEach((r,i)=>{
+      const ring = add(new T.TorusGeometry(r,.022,8,110),
+        new T.MeshBasicMaterial({color:i===1?0xd9b36c:0x8f7fd6,transparent:true,opacity:.55}),0,.1,-.6);
+      ring.rotation.x = Math.PI/2; ring.castShadow = ring.receiveShadow = false;
+    });
+    const moon = add(new T.SphereGeometry(.55,32,16),
+      new T.MeshBasicMaterial({color:0xfff3d6}), -7.5,7.6,-9);
+    moon.castShadow = moon.receiveShadow = false;
+    const trunkM = pbr(0x4a3428,.9,0), leafM = pbr(0x2e7d6b,.8,0), leafM2 = pbr(0x3f9d7a,.8,0);
+    [[-6.2,1.8],[-5.4,-3.4],[6.3,1.6],[5.6,-3.6],[-3.4,3.4],[3.6,3.5],[0,4.1],[-6.6,-.8],[6.7,-.6]].forEach(([x,z],i)=>{
+      const t = new T.Group(); t.position.set(x,0,z); scene.add(t);
+      add(new T.CylinderGeometry(.05,.08,.55,8), trunkM, 0,.28,0,t);
+      add(new T.SphereGeometry(.34+(i%3)*.07,18,12), i%2?leafM:leafM2, 0,.82,0,t);
+      add(new T.SphereGeometry(.24,16,10), leafM2, .22,.62,.1,t);
+    });
+    const lampGlow = new T.MeshBasicMaterial({color:new T.Color(0xffd98a).multiplyScalar(1.8)});
+    [[-4.6,2.6],[4.6,2.6],[-4.6,-4.2],[4.6,-4.2],[0,3.2]].forEach(([x,z])=>{
+      add(new T.CylinderGeometry(.03,.03,1.05,8), pbr(0x191430,.5,.6), x,.52,z);
+      const bulb = add(new T.SphereGeometry(.09,14,10), lampGlow, x,1.1,z);
+      bulb.castShadow = false;
+    });
     const dummy = new T.Object3D(), C = new T.Color(), picks = [];
     const city = B.map(([key,name,fa,en,color,h], i) => {
       const g = new T.Group();
-      g.position.set(4.2 - (i % 4) * 2.8, 0, i < 4 ? -1.9 : 1.7);
+      const pos = [[-4.7,-2.7],[-1.6,-3.5],[1.6,-3.5],[4.7,-2.7],[-4.9,.9],[-1.7,1.9],[1.7,1.9],[4.9,.9]][i];
+      g.position.set(pos[0], 0, pos[1]); g.rotation.y = -pos[0] * .045;
       scene.add(g);
-      const body = add(rounded(1.6,h,1.6,.1), pbr(0x3B4761,.55,.1), 0,h/2,0,g);
-      const roof = add(rounded(1.74,.16,1.74,.06), pbr(color,.35,.35), 0,h+.08,0,g);
+      const stone = [0xe8e0d2,0xded4ea,0xe6dcc8,0xdcd2e8,0xe9dfd0,0xd8d0ec,0xe4dbc9,0xdcd6ea][i];
+      const body = add(rounded(1.55,h,1.55,.07),
+        new T.MeshPhysicalMaterial({color:stone,roughness:.42,metalness:.05,clearcoat:.55,clearcoatRoughness:.35,envMapIntensity:.8}), 0,h/2,0,g);
+      add(rounded(1.72,.14,1.72,.04), pbr(0x2a2150,.5,.25), 0,.07,0,g); // plinth
+      add(rounded(1.66,.09,1.66,.03), pbr(0xd9b36c,.32,.75), 0,h+.02,0,g); // gold cornice
+      const roof = add(rounded(1.5,.13,1.5,.05), pbr(0x352a63,.45,.3), 0,h+.13,0,g);
+      const strip = add(new T.BoxGeometry(1.56,.045,1.56),
+        new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(1.35)}), 0,h-.16,0,g);
+      strip.castShadow = false;
       const win = new T.InstancedMesh(
-        new T.PlaneGeometry(.25,.2), new T.MeshBasicMaterial(), 12);
+        new T.PlaneGeometry(.3,.4), new T.MeshBasicMaterial(), 12);
       for (let n = 0; n < 12; n++) {
-        dummy.position.set(.45 - (n % 3) * .45,
+        dummy.position.set(.46 - (n % 3) * .46,
                            (Math.floor(n/3) + .7) * h/4.4, .806);
         dummy.updateMatrix(); win.setMatrixAt(n, dummy.matrix);
       }
       g.add(win);
       const mist = new T.Mesh(new T.SphereGeometry(1.35,24,16),
         new T.MeshBasicMaterial({ color:0x94A3B8, transparent:true,
-                                  opacity:.2, depthWrite:false }));
+                                  opacity:.13, depthWrite:false }));
       mist.position.y = h/2; mist.scale.y = Math.max(1, h/2); g.add(mist);
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'll3d-label';
@@ -312,10 +346,16 @@
                front:i >= 4, labelText:'' };
     });
 
-    const tower = add(new T.CylinderGeometry(.1,.42,4.8,24),
-                      pbr(0x94A3B8,.3,.8), 0,2.4,-4.6);
+    add(new T.CylinderGeometry(1.05,1.3,.35,40), pbr(0xe8e0d2,.5,.1), 0,.18,-.6);
+    const tower = add(new T.CylinderGeometry(.09,.34,5.2,24),
+                      pbr(0xd9b36c,.28,.85), 0,2.6,-.6);
+    [.9,2.1,3.3].forEach(y=>{
+      const r = add(new T.TorusGeometry(.34-y*.045,.028,10,48),
+        new T.MeshBasicMaterial({color:new T.Color(0xffd98a).multiplyScalar(1.4)}),0,y,-.6);
+      r.rotation.x = Math.PI/2; r.castShadow = false;
+    });
     const lamp = add(new T.SphereGeometry(.28,32,16),
-                     new T.MeshBasicMaterial(), 0,5,-4.6);
+                     new T.MeshBasicMaterial(), 0,5.45,-.6);
     tower.userData = lamp.userData = { key:'story' };
     picks.push(tower, lamp);
     const halo = add(new T.TorusGeometry(1.35,.045,12,80),
@@ -335,7 +375,7 @@
 
     /* Signature: every skill sends a signal beam to the lost tower;
        beam brightness and spark speed follow real progress. */
-    const top = new T.Vector3(0,5,-4.6);
+    const top = new T.Vector3(0,5.45,-.6);
     const crowns = [
       rounded(.8,.35,.8,.05), new T.ConeGeometry(.55,.7,4),
       new T.SphereGeometry(.5,32,12,0,Math.PI*2,0,Math.PI/2),
@@ -351,9 +391,9 @@
       const from = new T.Vector3(b.g.position.x, b.h + .3, b.g.position.z);
       b.curve = new T.QuadraticBezierCurve3(from,
         new T.Vector3(from.x * .55, 6.4, (from.z + top.z)/2), top);
-      b.beam = new T.Mesh(new T.TubeGeometry(b.curve,48,.022,6),
+      b.beam = new T.Mesh(new T.TubeGeometry(b.curve,48,.03,6),
         new T.MeshBasicMaterial({ color:b.color, transparent:true,
-                                  depthWrite:false }));
+                                  blending:T.AdditiveBlending, depthWrite:false }));
       b.spark = new T.Mesh(new T.SphereGeometry(.075,12,8),
         new T.MeshBasicMaterial({
           color:new T.Color(b.color).multiplyScalar(2) }));
@@ -366,14 +406,14 @@
       const rt = new T.WebGLRenderTarget(1,1,{ type:T.HalfFloatType, samples:4 });
       composer = new composerMod.EffectComposer(renderer, rt);
       composer.addPass(new renderMod.RenderPass(scene,camera));
-      bloom = new bloomMod.UnrealBloomPass(new T.Vector2(1,1), .45, .4, 1);
+      bloom = new bloomMod.UnrealBloomPass(new T.Vector2(1,1), .55, .55, .82);
       composer.addPass(bloom);
       composer.addPass(new outputMod.OutputPass());
     }
 
     /* Camera framing: HOME + aspect factor keeps the whole 13-wide city,
        tower and edge labels inside the frame on desktop and phones. */
-    const HOME = new T.Vector3(0,9.5,15.5), LOOK = new T.Vector3(0,1,-1);
+    const HOME = new T.Vector3(0,8.2,14.2), LOOK = new T.Vector3(0,1.15,-.7);
     const cam = HOME.clone(), look = LOOK.clone(), v = new T.Vector3();
     let k = 1.1, W = 0, H = 0, px = 0, py = 0, seen = true;
     let last = 0, sum = 0, count = 0, tween = null, dirty = true;
@@ -405,15 +445,14 @@
         const lit = Math.round(value * 12);
         for (let n = 0; n < 12; n++)
           b.win.setColorAt(n, n < lit
-            ? C.set(b.color).multiplyScalar(1.6) : C.set(0x1B2438));
+            ? C.set(0xffb84d).multiplyScalar(2.3) : C.set(0x4a4470));
         if (b.win.instanceColor) b.win.instanceColor.needsUpdate = true;
         b.beam.visible = value > 0;
         b.beam.material.opacity = .15 + .65 * value;
         b.spark.visible = value > 0;
         b.spark.position.copy(b.curve.getPoint(.5));
         b.mist.visible = state.mistakes.includes(b.key);
-        const text = (fa ? b.fa : b.en) + (W && W < 600 ? '\n' : ' ') +
-                     pct.format(value);
+        const text = (fa ? b.fa : b.en) + ' · ' + pct.format(value);
         if (text !== b.labelText) {
           b.labelText = text; b.btn.textContent = text;
           b.btn.lang = state.lang; b.btn.dir = fa ? 'rtl' : 'ltr';
@@ -452,7 +491,7 @@
       renderer.setPixelRatio(dpr); renderer.setSize(W,H,true);
       if (composer) { composer.setPixelRatio(dpr); composer.setSize(W,H); }
       camera.aspect = W/H; camera.updateProjectionMatrix();
-      k = Math.max(1.08, 1.55 / camera.aspect);
+      k = Math.max(1.08, 1.62 / camera.aspect);
       scene.fog.near = 26 * k; scene.fog.far = 54 * k;
       city.forEach(b => b.labelText = '');
       paintStatic(); dirty = true;
@@ -526,9 +565,10 @@
       city.forEach(b => {
         v.set(b.g.position.x, b.front ? 0 : b.h + .7,
               b.g.position.z + (b.front ? 1.3 : 0)).project(camera);
+        const lx = Math.max(62, Math.min(W - 62, (v.x + 1) * W/2));
+        const ly = Math.max(30, Math.min(H - 86, (1 - v.y) * H/2));
         b.btn.style.transform =
-          'translate(-50%,-50%) translate(' + ((v.x + 1) * W/2) + 'px,' +
-          ((1 - v.y) * H/2) + 'px)';
+          'translate(-50%,-50%) translate(' + lx + 'px,' + ly + 'px)';
       });
       if (composer && bloom?.enabled) composer.render();
       else renderer.render(scene,camera);
@@ -543,6 +583,9 @@
     }).observe(host);
     reduce.addEventListener?.('change', refresh);
     resize(); refresh();
+    if (window.gsap && !still.matches) {
+      gsap.from(city.map(b=>b.g.scale), {y:.02, duration:1.15, stagger:.09, ease:'back.out(1.4)', clearProps:'scale'});
+    }
     if (!still.matches) { cam.set(0,15,23); fly(HOME.clone(), LOOK.clone(), 1600); }
     requestAnimationFrame(frame);
   }
