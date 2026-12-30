@@ -1065,5 +1065,72 @@ ${pre?"ورودی مهارتی:<br>"+fmtSkills(pre.skills):""}${post?"<br>پای
 /* ---------- Init ---------- */
 renderWords();renderListen();renderSpeak();renderStoryStart();gameMatch();renderTestSummary();renderDashboard();renderReport();hud();
 </script>
+<!-- LingoLand colorful theme: این کل متن را درست بالای </body> در index.html بگذار -->
+<style>
+:root{--bg:#FBF7FF;--surface:#FFFFFF;--surface2:#F1ECFF;--surface3:#E5DEFA;--border:#DCD3F7;--border-soft:#E8E2FA;--text:#211A4D;--muted:#544D7D;--faint:#6A648F;--primary:#6D28D9;--primary-soft:#EFE6FF;--accent:#A34B00;--accent-soft:#FFF0D2;--error:#B81E45;--error-soft:#FFE3EA;--success:#0B6E4F;--success-soft:#D9F7EA}
+header{background:#fff;border-bottom:3px solid #FF5FA2}
+.mark{background:linear-gradient(135deg,#6D28D9,#FF5FA2);color:#fff}
+::selection{background:#FFD84D;color:#211A4D}
+nav button.on,.chip.on,.live,.tag,.mini-chip.t{border-color:#C9B2FF}
+.btn{background:#6D28D9;border-color:#6D28D9;color:#fff;border-radius:40px}
+.btn:hover{background:#5B1FC0;border-color:#5B1FC0}
+.btn.ghost{background:#fff;color:#211A4D;border-color:#C9B2FF}
+.btn.ghost:hover{background:#F1ECFF}
+.hero{background:linear-gradient(120deg,#5B21B6,#A21CAF 55%,#BE185D);border:0;color:#fff}
+.hero h1,.hero p,.hero .eyebrow,.hero .trust,.hero .trust span:before{color:#fff}
+.hero .hero-tags span{background:#fff;color:#4C1D95;border:0}
+.hero .cta .btn{background:#FFD84D;border-color:#FFD84D;color:#2B1B00}
+.hero .cta .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.preview{color:var(--text)}
+.bar i{background:linear-gradient(90deg,#0EA5A4,#6D28D9,#FF5FA2)}
+.grid>.card,.badgegrid>.badge{border-top:6px solid #6D28D9}
+.grid>.card:nth-child(5n+2),.badge:nth-child(5n+2){border-top-color:#E11D74}
+.grid>.card:nth-child(5n+3),.badge:nth-child(5n+3){border-top-color:#0E9F8E}
+.grid>.card:nth-child(5n+4),.badge:nth-child(5n+4){border-top-color:#F59E0B}
+.grid>.card:nth-child(5n),.badge:nth-child(5n){border-top-color:#2563EB}
+h2.sec{color:#4C1D95}
+.panel,.card{box-shadow:0 10px 28px rgba(76,29,149,.08)}
+.badge.got{border-color:#F59E0B}
+#llCity{margin-top:16px;border-radius:20px;background:linear-gradient(#1E1B6E,#6D28D9);padding:18px;text-align:center;color:#fff}
+#llCity svg{width:100%;max-width:760px;height:auto}
+#llCity g[role=button]{cursor:pointer}
+#llCity g[role=button]:focus-visible .pill2,#llCity g[role=button]:hover .pill2{fill:#FFD84D}
+</style>
+<script>
+(function(){
+const box=document.createElement("div");box.id="llCity";
+document.querySelector("#view-home .hero").after(box);
+const P=(a,f)=>`<polygon points="${a.map(p=>p.join(",")).join(" ")}" fill="${f}"/>`;
+const mix=(a,b,k,dy)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-dy];
+function draw(){
+const B=[["vocab","کتابخانه",-1,-1,.9,"#14B8A6",S.known.length/72],
+["grammar","مدرسه",0,-1,.85,"#F59E0B",S.grammarDone.length/6],
+["speak","میدان گفتگو",-1,0,.9,"#EC4899",S.speakDone.length/12],
+["listen","ایستگاه شنیدن",1,-1,.9,"#3B82F6",S.listenDone.length/12],
+["tower"],
+["games","سالن بازی",-1,1,.9,"#8B5CF6",Math.min(1,S.gameWins/3)],
+["story","خانه داستان",1,0,.95,"#F97316",S.storyDone?1:0],
+["mistakes","باشگاه اشتباه",0,1,.85,"#EF4444",Math.min(1,S.fixed/5)],
+["test","سالن آزمون",1,1,.9,"#22C55E",((S.pre!==null)+(S.post!==null))/2]];
+const t=100,s=62,cx=350,cy=290;
+const all=B.reduce((n,b)=>n+(b[6]||0),0)/8;
+let body="",tags="";
+B.forEach(([id,name,gx,gy,h,col,p])=>{
+if(id==="tower"){body+=`<path d="M${cx-30} ${cy}L${cx} ${cy-300}L${cx+30} ${cy}M${cx-20} ${cy-100}H${cx+20}M${cx-11} ${cy-190}H${cx+11}" stroke="#fff" stroke-width="5" fill="none"/>`+[24,40,56].map((r,i)=>`<circle cx="${cx}" cy="${cy-300}" r="${r}" fill="none" stroke="#FFD84D" stroke-width="3" opacity="${Math.max(.12,all-i*.2)}"/>`).join("")+`<circle cx="${cx}" cy="${cy-300}" r="13" fill="#FFD84D"/>`;return}
+const x=cx+(gx-gy)*t,y=cy+(gx+gy)*t/2,H=h*t,L=[x-s,y],F=[x,y+s/2],R=[x+s,y],K=[x,y-s/2],up=q=>[q[0],q[1]-H];
+let g=P([L,F,up(F),up(L)],col)+P([F,R,up(R),up(F)],col)+P([F,R,up(R),up(F)],"rgba(0,0,0,.22)")+P([up(L),up(F),up(R),up(K)],col)+P([up(L),up(F),up(R),up(K)],"rgba(255,255,255,.35)");
+let n=0;[[L,F],[F,R]].forEach(([a,b])=>{for(let r=0;r<3;r++)for(let k=0;k<3;k++){const u=.14+k*.3,y0=H*(.16+r*.27),y1=y0+H*.15;
+g+=P([mix(a,b,u,y0),mix(a,b,u+.16,y0),mix(a,b,u+.16,y1),mix(a,b,u,y1)],p*18>n++?"#FFF7AE":"rgba(20,10,60,.45)")}});
+const ly=y-H-s/2-4;
+body+=`<g data-v="${id}">${g}</g>`;
+tags+=`<g data-v="${id}" role="button" tabindex="0" aria-label="${name}، ${Math.round(p*100)} درصد"><rect class="pill2" x="${x-66}" y="${ly-17}" width="132" height="34" rx="17" fill="#fff"/><text x="${x}" y="${ly+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#211A4D">${name}</text></g>`});
+box.innerHTML=`<b style="font-size:22px">شهر LingoLand</b><div>با پیشرفت تو، چراغ‌ها روشن می‌شوند: ${Math.round(all*100)}٪</div><svg viewBox="70 -70 560 500" role="group" aria-label="نقشه بخش‌ها">${body}${tags}</svg>`}
+const go=e=>{const g=e.target.closest("[data-v]");if(g)show(g.dataset.v)};
+box.addEventListener("click",go);
+box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
+const oldShow=show;show=v=>{oldShow(v);if(v==="home")draw()};
+draw();
+})();
+</script>
 </body>
 </html>
